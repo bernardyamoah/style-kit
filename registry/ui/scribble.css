@@ -1,0 +1,58 @@
+/* The mark's drawing and boil (the rest is utilities in scribble.tsx). */
+
+.sk-scribble__mark {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sk-scribble--circle .sk-scribble__mark {
+  inset: -18% -10%;
+  width: 120%;
+  height: 136%;
+  stroke: var(--scribble, var(--mark));
+  stroke-width: 2.4;
+}
+
+.sk-scribble--underline .sk-scribble__mark {
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  width: 100%;
+  height: 12px;
+  stroke: var(--scribble-underline, var(--mark));
+  stroke-width: 4;
+}
+
+.sk-scribble__mark path {
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  /* a hand speeding up */
+  transition: stroke-dashoffset 600ms var(--ease-pen);
+}
+
+.sk-scribble[data-drawn] .sk-scribble__mark path {
+  stroke-dashoffset: 0;
+}
+
+/* the boil: desk sets --scribble-boil to sk-boil; quiet leaves it as none.
+   It only runs while the scribble is on screen. */
+.sk-scribble[data-drawn][data-visible] .sk-scribble__mark {
+  animation: var(--scribble-boil, none) 375ms steps(1) 600ms infinite;
+}
+
+@keyframes sk-boil {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(0.6px, -0.4px) rotate(0.4deg); }
+  66% { transform: translate(-0.5px, 0.5px) rotate(-0.3deg); }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-scribble__mark path { transition: none; stroke-dashoffset: 0; }
+  .sk-scribble[data-drawn][data-visible] .sk-scribble__mark { animation: none; }
+}

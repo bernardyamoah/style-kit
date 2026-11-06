@@ -1,0 +1,818 @@
+{
+  "components": [
+    {
+      "name": "button",
+      "title": "Button",
+      "description": "The one thing on a screen you want people to do.",
+      "files": [
+        "button.tsx"
+      ],
+      "dependencies": [
+        "cn",
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "card",
+      "title": "Card",
+      "description": "A thing you can pick up: a project, a subscription, a note.",
+      "files": [
+        "card.tsx"
+      ],
+      "dependencies": [
+        "cn"
+      ]
+    },
+    {
+      "name": "field",
+      "title": "Field",
+      "description": "A label, the control, a line of help, and the error that replaces it.",
+      "files": [
+        "field.tsx",
+        "label.tsx"
+      ],
+      "dependencies": [
+        "cn",
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "description": "A text field in the style’s shape.",
+      "files": [
+        "input.tsx"
+      ],
+      "dependencies": [
+        "cn"
+      ]
+    },
+    {
+      "name": "label",
+      "title": "Label",
+      "description": "A label in the style’s field-label type.",
+      "files": [
+        "label.tsx"
+      ],
+      "dependencies": [
+        "cn"
+      ]
+    },
+    {
+      "name": "badge",
+      "title": "Badge",
+      "description": "A word of status: new, draft, picked, online.",
+      "files": [
+        "badge.tsx",
+        "badge.css"
+      ],
+      "dependencies": [
+        "cn",
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "segmented",
+      "title": "Segmented",
+      "description": "Two to four choices, one on.",
+      "files": [
+        "segmented.tsx",
+        "segmented.css"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "sheet",
+      "title": "Sheet",
+      "description": "Slides in from an edge; from the bottom, a bottom sheet on phones and a dialog on wider screens.",
+      "files": [
+        "sheet.tsx",
+        "sheet.css"
+      ],
+      "dependencies": [
+        "cn"
+      ]
+    },
+    {
+      "name": "toast",
+      "title": "Toast",
+      "description": "A short note that something worked, with one way to undo it.",
+      "files": [
+        "toast.tsx",
+        "toast.css"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "skeleton",
+      "title": "Skeleton",
+      "description": "shadcn's block, or the shape of what's coming, drawn by skullet from the real layout.",
+      "files": [
+        "skeleton.tsx"
+      ],
+      "dependencies": [
+        "cn",
+        "skullet"
+      ]
+    },
+    {
+      "name": "line",
+      "title": "Line & stops",
+      "description": "A line down the margin, inked to where you are, with a pencil.",
+      "files": [
+        "line.tsx",
+        "line.css"
+      ],
+      "dependencies": [],
+      "home": "quiet-serif"
+    },
+    {
+      "name": "sticker",
+      "title": "Sticker",
+      "description": "A sticky note in one of the six colours, slightly tilted.",
+      "files": [
+        "sticker.tsx",
+        "sticker.css"
+      ],
+      "dependencies": [],
+      "home": "desk"
+    },
+    {
+      "name": "scribble",
+      "title": "Scribble",
+      "description": "A hand-drawn circle or underline, with an optional note.",
+      "files": [
+        "scribble.tsx",
+        "scribble.css"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "accordion",
+      "title": "Accordion",
+      "description": "Questions that open one at a time.",
+      "files": [
+        "accordion.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "alert-dialog",
+      "title": "Alert dialog",
+      "description": "Asks before something can’t be undone.",
+      "files": [
+        "alert-dialog.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "requires": [
+        "button"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "alert",
+      "title": "Alert",
+      "description": "Something to know, in the page.",
+      "files": [
+        "alert.tsx"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "aspect-ratio",
+      "title": "Aspect ratio",
+      "description": "Keeps media to a shape.",
+      "files": [
+        "aspect-ratio.tsx"
+      ],
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "avatar",
+      "title": "Avatar",
+      "description": "A person, as a picture or initials.",
+      "files": [
+        "avatar.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "breadcrumb",
+      "title": "Breadcrumb",
+      "description": "Where this page sits.",
+      "files": [
+        "breadcrumb.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "button-group",
+      "title": "Button group",
+      "description": "Buttons that belong together.",
+      "files": [
+        "button-group.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "requires": [
+        "separator"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "calendar",
+      "title": "Calendar",
+      "description": "Pick a date.",
+      "files": [
+        "calendar.tsx"
+      ],
+      "dependencies": [
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0",
+        "react-day-picker@^10.0.2"
+      ],
+      "requires": [
+        "button"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "carousel",
+      "title": "Carousel",
+      "description": "Swipe through a few things.",
+      "files": [
+        "carousel.tsx"
+      ],
+      "dependencies": [
+        "cn@^0.5.2",
+        "embla-carousel-react@^8.6.0",
+        "lucide-react@^1.67.0"
+      ],
+      "requires": [
+        "button"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "chart",
+      "title": "Chart",
+      "description": "Numbers over time, with Recharts.",
+      "files": [
+        "chart.tsx"
+      ],
+      "dependencies": [
+        "cn@^0.5.2",
+        "recharts@^3.8.0"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "description": "Yes or no, for one thing.",
+      "files": [
+        "checkbox.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "collapsible",
+      "title": "Collapsible",
+      "description": "Show more, in place.",
+      "files": [
+        "collapsible.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "combobox",
+      "title": "Combobox",
+      "description": "A select you can type into.",
+      "files": [
+        "combobox.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "requires": [
+        "button",
+        "input-group"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "command",
+      "title": "Command",
+      "description": "Search, then act.",
+      "files": [
+        "command.tsx"
+      ],
+      "dependencies": [
+        "cmdk@^1.1.1",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "requires": [
+        "dialog",
+        "input-group"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "context-menu",
+      "title": "Context menu",
+      "description": "Actions on right-click.",
+      "files": [
+        "context-menu.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "dialog",
+      "title": "Dialog",
+      "description": "A short task over the page.",
+      "files": [
+        "dialog.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "requires": [
+        "button"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "drawer",
+      "title": "Drawer",
+      "description": "A panel from the edge you can drag.",
+      "files": [
+        "drawer.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "dropdown-menu",
+      "title": "Dropdown menu",
+      "description": "A short list of actions.",
+      "files": [
+        "dropdown-menu.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "empty",
+      "title": "Empty",
+      "description": "What to show when there’s nothing yet.",
+      "files": [
+        "empty.tsx"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "hover-card",
+      "title": "Hover card",
+      "description": "A preview on hover.",
+      "files": [
+        "hover-card.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "input-group",
+      "title": "Input group",
+      "description": "An input with things around it.",
+      "files": [
+        "input-group.tsx"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "requires": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "input-otp",
+      "title": "Input otp",
+      "description": "A one-time code, a box per digit.",
+      "files": [
+        "input-otp.tsx"
+      ],
+      "dependencies": [
+        "cn@^0.5.2",
+        "input-otp@^1.5.0",
+        "lucide-react@^1.67.0"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "item",
+      "title": "Item",
+      "description": "A row with a title, a line and actions.",
+      "files": [
+        "item.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "requires": [
+        "separator"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "kbd",
+      "title": "Kbd",
+      "description": "A key to press.",
+      "files": [
+        "kbd.tsx"
+      ],
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "menubar",
+      "title": "Menubar",
+      "description": "Menus along the top, like a desktop app.",
+      "files": [
+        "menubar.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "requires": [
+        "dropdown-menu"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "native-select",
+      "title": "Native select",
+      "description": "The browser’s own select, styled.",
+      "files": [
+        "native-select.tsx"
+      ],
+      "dependencies": [
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "navigation-menu",
+      "title": "Navigation menu",
+      "description": "Site links with panels.",
+      "files": [
+        "navigation-menu.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "pagination",
+      "title": "Pagination",
+      "description": "Pages of results.",
+      "files": [
+        "pagination.tsx"
+      ],
+      "dependencies": [
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "requires": [
+        "button"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "popover",
+      "title": "Popover",
+      "description": "A small panel by its trigger.",
+      "files": [
+        "popover.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "progress",
+      "title": "Progress",
+      "description": "How far along.",
+      "files": [
+        "progress.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "radio-group",
+      "title": "Radio group",
+      "description": "One choice from a few.",
+      "files": [
+        "radio-group.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "resizable",
+      "title": "Resizable",
+      "description": "Panels you drag to size.",
+      "files": [
+        "resizable.tsx"
+      ],
+      "dependencies": [
+        "cn@^0.5.2",
+        "react-resizable-panels@^4.17.0"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "scroll-area",
+      "title": "Scroll area",
+      "description": "A scrolling box with a quiet bar.",
+      "files": [
+        "scroll-area.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "description": "Pick one from a list.",
+      "files": [
+        "select.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "separator",
+      "title": "Separator",
+      "description": "A line between things.",
+      "files": [
+        "separator.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "sidebar",
+      "title": "Sidebar",
+      "description": "An app’s side navigation.",
+      "files": [
+        "sidebar.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "requires": [
+        "button",
+        "input",
+        "separator",
+        "sheet",
+        "skeleton",
+        "tooltip"
+      ],
+      "hooks": [
+        "use-mobile.ts"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "description": "A value along a range.",
+      "files": [
+        "slider.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "sonner",
+      "title": "Sonner",
+      "description": "Emil Kowalski’s toasts.",
+      "files": [
+        "sonner.tsx"
+      ],
+      "dependencies": [
+        "lucide-react@^1.67.0",
+        "next-themes@^0.4.6",
+        "sonner@^2.0.8"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "spinner",
+      "title": "Spinner",
+      "description": "Busy, for a moment.",
+      "files": [
+        "spinner.tsx"
+      ],
+      "dependencies": [
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "description": "On or off, right away.",
+      "files": [
+        "switch.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "table",
+      "title": "Table",
+      "description": "Rows and columns.",
+      "files": [
+        "table.tsx"
+      ],
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs",
+      "description": "Views of the same thing.",
+      "files": [
+        "tabs.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "description": "Longer text.",
+      "files": [
+        "textarea.tsx"
+      ],
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "toggle-group",
+      "title": "Toggle group",
+      "description": "A few toggles, one or many on.",
+      "files": [
+        "toggle-group.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "requires": [
+        "toggle"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "toggle",
+      "title": "Toggle",
+      "description": "A button that stays pressed.",
+      "files": [
+        "toggle.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "description": "A name for an icon.",
+      "files": [
+        "tooltip.tsx"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "source": "shadcn"
+    }
+  ]
+}

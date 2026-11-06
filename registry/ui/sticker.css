@@ -1,0 +1,31 @@
+/* Sticker tilt and motion (the look is utilities in sticker.tsx). It drops in
+   once on the desk's drop spring; one corner lifts on hover. */
+
+.sk-sticker {
+  transform: rotate(var(--tilt));
+  transition:
+    transform var(--spring-drop-dur) var(--spring-drop),
+    opacity 200ms ease,
+    box-shadow var(--spring-drop-dur) var(--spring-drop);
+}
+
+.sk-sticker[data-state='entering'] {
+  opacity: 0;
+  transform: rotate(var(--tilt)) translateY(-10px) scale(1.03);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sk-sticker:hover {
+    transform: rotate(calc(var(--tilt) * 0.5)) translateY(-3px);
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-sticker,
+  .sk-sticker[data-state='entering'],
+  .sk-sticker:hover {
+    transform: rotate(var(--tilt));
+    transition: opacity 200ms ease;
+  }
+}

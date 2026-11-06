@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sticker",
+  "title": "Sticker",
+  "description": "A sticky note in one of the six colours, slightly tilted.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/ui/sticker.tsx",
+      "content": "'use client'\n\nimport { useEffect, useRef, useState } from 'react'\nimport type { CSSProperties, ReactNode } from 'react'\nimport './sticker.css'\n\n// Desk's signature: a sticky note in one of the six colours, a little tilted,\n// with a handwritten line. It drops in once on the desk's drop spring.\n\ntype Colour = 'sun' | 'tomato' | 'mint' | 'sky' | 'grape' | 'bubble'\n\nexport function Sticker({ colour = 'sun', eyebrow, tilt = -3, children }: { colour?: Colour; eyebrow?: string; tilt?: number; children?: ReactNode }) {\n  const [shown, setShown] = useState(false)\n  const el = useRef<HTMLElement>(null)\n  // flush the entering styles, then show, so it drops in\n  useEffect(() => {\n    el.current?.getBoundingClientRect()\n    setShown(true)\n  }, [])\n  return (\n    <aside ref={el} className=\"sk-sticker grid gap-2.5 w-[220px] p-[18px] bg-(--sticker-bg) text-[#1e1712] border-2 border-[#1e1712] rounded-sticker shadow-rest\" data-state={shown ? 'shown' : 'entering'} style={{ '--sticker-bg': `var(--${colour})`, '--tilt': `${tilt}deg` } as CSSProperties}>\n      {eyebrow && <span className=\"[font:800_11px/1_var(--f-body)] tracking-[1px] uppercase\">{eyebrow}</span>}\n      <p className=\"m-0 [font:700_24px/1.05_var(--f-hand)]\">{children}</p>\n    </aside>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/sticker.tsx"
+    },
+    {
+      "path": "registry/ui/sticker.css",
+      "content": "/* Sticker tilt and motion (the look is utilities in sticker.tsx). It drops in\n   once on the desk's drop spring; one corner lifts on hover. */\n\n.sk-sticker {\n  transform: rotate(var(--tilt));\n  transition:\n    transform var(--spring-drop-dur) var(--spring-drop),\n    opacity 200ms ease,\n    box-shadow var(--spring-drop-dur) var(--spring-drop);\n}\n\n.sk-sticker[data-state='entering'] {\n  opacity: 0;\n  transform: rotate(var(--tilt)) translateY(-10px) scale(1.03);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .sk-sticker:hover {\n    transform: rotate(calc(var(--tilt) * 0.5)) translateY(-3px);\n    box-shadow: var(--shadow-lift);\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .sk-sticker,\n  .sk-sticker[data-state='entering'],\n  .sk-sticker:hover {\n    transform: rotate(var(--tilt));\n    transition: opacity 200ms ease;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/sticker.css"
+    }
+  ],
+  "type": "registry:ui"
+}

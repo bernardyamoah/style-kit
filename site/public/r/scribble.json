@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scribble",
+  "title": "Scribble",
+  "description": "A hand-drawn circle or underline, with an optional note.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/ui/scribble.tsx",
+      "content": "'use client'\n\nimport { useEffect, useRef, useState } from 'react'\nimport type { ReactNode } from 'react'\nimport './scribble.css'\n\n// Handwriting over the page: a circle round a word or an underline, plus an\n// optional note. It draws itself in once, with the pen ease, when it scrolls into\n// view. On the desk it then boils at 8 fps; the quiet styles stay still.\n\ntype Kind = 'circle' | 'underline'\n\nconst PATHS: Record<Kind, string> = {\n  circle: 'M 10 52 C 6 22, 70 4, 140 8 C 205 12, 236 30, 230 52 C 224 78, 160 94, 100 92 C 40 90, 6 78, 14 46 C 18 30, 40 18, 70 14',\n  underline: 'M 4 12 C 40 4, 70 18, 110 10 S 180 4, 236 12',\n}\n\nexport function Scribble({ kind = 'circle', note, children }: { kind?: Kind; note?: string; children?: ReactNode }) {\n  const ref = useRef<HTMLSpanElement>(null)\n  const [drawn, setDrawn] = useState(false)\n  const [visible, setVisible] = useState(false)\n  // draws once when it comes into view; the desk boil only runs while it's on screen\n  useEffect(() => {\n    const el = ref.current\n    if (!el) return\n    const io = new IntersectionObserver(([e]) => {\n      setVisible(e.isIntersecting)\n      if (e.intersectionRatio >= 0.6) setDrawn(true)\n    }, { threshold: [0, 0.6] })\n    io.observe(el)\n    return () => io.disconnect()\n  }, [])\n  return (\n    <span className={`sk-scribble sk-scribble--${kind} relative inline-block`} ref={ref} data-drawn={drawn ? '' : undefined} data-visible={visible ? '' : undefined}>\n      {children}\n      <svg className=\"sk-scribble__mark\" viewBox={kind === 'circle' ? '0 0 240 100' : '0 0 240 20'} preserveAspectRatio=\"none\" aria-hidden=\"true\">\n        <path d={PATHS[kind]} pathLength={1} />\n      </svg>\n      {note && <span className=\"absolute left-[60%] top-full mt-1.5 t-hand text-scribble-note whitespace-nowrap\">{note}</span>}\n    </span>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/scribble.tsx"
+    },
+    {
+      "path": "registry/ui/scribble.css",
+      "content": "/* The mark's drawing and boil (the rest is utilities in scribble.tsx). */\n\n.sk-scribble__mark {\n  position: absolute;\n  overflow: visible;\n  pointer-events: none;\n  fill: none;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n\n.sk-scribble--circle .sk-scribble__mark {\n  inset: -18% -10%;\n  width: 120%;\n  height: 136%;\n  stroke: var(--scribble, var(--mark));\n  stroke-width: 2.4;\n}\n\n.sk-scribble--underline .sk-scribble__mark {\n  left: 0;\n  right: 0;\n  bottom: -10px;\n  width: 100%;\n  height: 12px;\n  stroke: var(--scribble-underline, var(--mark));\n  stroke-width: 4;\n}\n\n.sk-scribble__mark path {\n  vector-effect: non-scaling-stroke;\n  stroke-dasharray: 1;\n  stroke-dashoffset: 1;\n  /* a hand speeding up */\n  transition: stroke-dashoffset 600ms var(--ease-pen);\n}\n\n.sk-scribble[data-drawn] .sk-scribble__mark path {\n  stroke-dashoffset: 0;\n}\n\n/* the boil: desk sets --scribble-boil to sk-boil; quiet leaves it as none.\n   It only runs while the scribble is on screen. */\n.sk-scribble[data-drawn][data-visible] .sk-scribble__mark {\n  animation: var(--scribble-boil, none) 375ms steps(1) 600ms infinite;\n}\n\n@keyframes sk-boil {\n  0% { transform: translate(0, 0) rotate(0deg); }\n  33% { transform: translate(0.6px, -0.4px) rotate(0.4deg); }\n  66% { transform: translate(-0.5px, 0.5px) rotate(-0.3deg); }\n}\n\n\n@media (prefers-reduced-motion: reduce) {\n  .sk-scribble__mark path { transition: none; stroke-dashoffset: 0; }\n  .sk-scribble[data-drawn][data-visible] .sk-scribble__mark { animation: none; }\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/scribble.css"
+    }
+  ],
+  "type": "registry:ui"
+}

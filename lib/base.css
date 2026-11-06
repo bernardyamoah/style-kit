@@ -1,0 +1,38 @@
+/* The base layer: page, type roles and the few helpers every component leans on.
+   Everything reads the style's variables, so it looks right in any data-style. */
+
+/* In @layer base, like shadcn's, so a component's own utilities (outline-none on a
+   menu, say) win over these defaults. */
+@layer base {
+  .sk-page {
+    background: var(--paper);
+    color: var(--ink);
+    font: var(--t-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .t-display { font: var(--t-display); letter-spacing: var(--t-display-track); text-transform: var(--t-display-case); }
+  .t-h1 { font: var(--t-h1); letter-spacing: var(--t-h1-track); text-transform: var(--t-h1-case); }
+  .t-h2 { font: var(--t-h2); letter-spacing: var(--t-h2-track); text-transform: var(--t-h2-case); }
+  .t-title { font: var(--t-title); letter-spacing: var(--t-title-track); text-transform: var(--t-title-case); }
+  .t-body { font: var(--t-body); letter-spacing: var(--t-body-track); text-transform: var(--t-body-case); }
+  .t-small { font: var(--t-small); letter-spacing: var(--t-small-track); text-transform: var(--t-small-case); }
+  .t-ui { font: var(--t-ui); letter-spacing: var(--t-ui-track); text-transform: var(--t-ui-case); }
+  .t-eyebrow { font: var(--t-eyebrow); letter-spacing: var(--t-eyebrow-track); text-transform: var(--t-eyebrow-case); }
+  .t-hand { font: var(--t-hand); letter-spacing: var(--t-hand-track); text-transform: var(--t-hand-case); }
+  .t-mono { font: var(--t-mono); letter-spacing: var(--t-mono-track); text-transform: var(--t-mono-case); }
+
+  .sk-eyebrow { font: var(--t-eyebrow); letter-spacing: var(--t-eyebrow-track); text-transform: var(--t-eyebrow-case); color: var(--ink-soft); }
+  .sk-soft { color: var(--ink-soft); }
+  .sk-link { color: var(--accent-text); text-decoration: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .sk-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  }
+  .sk-rule { border: 0; border-top: var(--hairline); margin: 0; }
+
+  .sk-page :focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+}

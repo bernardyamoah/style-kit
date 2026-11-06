@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "title": "Input",
+  "description": "A text field in the style’s shape.",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/input.tsx",
+      "content": "import type { ComponentProps } from 'react'\nimport { cn } from 'cn'\n\n// shadcn's Input, in the style's tokens. 16px or more (font-input), so iOS\n// doesn't zoom into the field.\n\nfunction Input({ className, type, ...props }: ComponentProps<'input'>) {\n  return (\n    <input\n      type={type}\n      data-slot=\"input\"\n      className={cn(\n        'w-full min-w-0 font-input text-ink bg-surface border-input rounded-input shadow-input px-3.5 py-[11px] outline-none',\n        'transition-[border-color] duration-(--dur-fast) ease-[ease] placeholder:text-ink-soft placeholder:opacity-80',\n        'file:border-0 file:bg-transparent file:font-input file:text-ink',\n        'focus-visible:border-input-focus focus-visible:outline-1 focus-visible:outline-input-focus',\n        'aria-invalid:border-danger disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-wash disabled:opacity-50',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Input }\n",
+      "type": "registry:ui",
+      "target": "@ui/input.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,8 @@
+/* Compiles the registry's Tailwind classes into plain CSS (css/components.css),
+   so projects without Tailwind get the same components. Used by scripts/build.mjs. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import 'tw-animate-css';
+@import '../css/tailwind.css';
+@source '../registry/**/*.tsx';

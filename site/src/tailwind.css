@@ -1,0 +1,6 @@
+/* Tailwind for the docs: the kit's theme, the registry's classes and the site's own. */
+@import 'tailwindcss' source(none);
+@import 'tw-animate-css';
+@import '../../css/tailwind.css';
+@source '../../registry/**/*.tsx';
+@source './**/*.tsx';

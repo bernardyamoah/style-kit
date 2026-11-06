@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "title": "Skeleton",
+  "description": "shadcn's block, or the shape of what's coming, drawn by skullet from the real layout.",
+  "dependencies": [
+    "cn",
+    "skullet"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/skeleton.tsx",
+      "content": "'use client'\n\nimport type { ComponentProps, ReactElement } from 'react'\nimport { Skeleton as Measured } from 'skullet/react'\nimport type { SkeletonProps as MeasuredProps } from 'skullet/react'\nimport { cn } from 'cn'\n\n// shadcn's Skeleton: a block you size with classes, <Skeleton className=\"h-4 w-48\" />.\n// Give it data or loading and skullet draws the skeleton from the real layout\n// instead, so nothing moves when the content arrives:\n//   <Skeleton data={user} sample={SAMPLE}>{(user) => <Profile user={user} />}</Skeleton>\n// Colours come from --skullet-base, --skullet-highlight and --skullet-radius,\n// which every style sets (dark mode included).\n\nfunction Skeleton(props: ComponentProps<'div'>): ReactElement\nfunction Skeleton<T>(props: MeasuredProps<T>): ReactElement\nfunction Skeleton(props: ComponentProps<'div'> | MeasuredProps<unknown>) {\n  if ('data' in props || 'loading' in props) return <Measured {...(props as MeasuredProps<unknown>)} />\n  const { className, ...rest } = props as ComponentProps<'div'>\n  return <div data-slot=\"skeleton\" className={cn('animate-pulse rounded-(--skullet-radius) bg-(--skullet-base) motion-reduce:animate-none', className)} {...rest} />\n}\n\nexport { Skeleton }\n",
+      "type": "registry:ui",
+      "target": "@ui/skeleton.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

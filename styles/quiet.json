@@ -1,0 +1,535 @@
+{
+  "name": "quiet",
+  "label": "Quiet",
+  "tagline": "Grey paper, near-black Geist, hairlines and one biro blue.",
+  "mood": "The same desk, tidied and turned down. Grey paper, white cards on hairlines with a soft lift, Geist for everything, and a single biro-blue pen for the things that matter. Colour comes only from content: photos, app icons, album art.",
+  "source": {
+    "pencil": "portfolio/design/portfolio.pen: quiet-* variables, frames Z3QHj (v1) and BzD7i (v2)",
+    "code": "none yet; motion follows portfolio/site/src/lib/motion.ts"
+  },
+  "colors": {
+    "paper": "#F7F7F7",
+    "surface": "#FFFFFF",
+    "wash": "#EFEFEF",
+    "ink": "#1F1F1F",
+    "inkSoft": "#6C6C6C",
+    "inkFaint": "#8F8F8F",
+    "line": "#E5E5E5",
+    "accent": "#2A2AF5",
+    "accentText": "#2A2AF5",
+    "accentInk": "#FFFFFF",
+    "accentWash": "#ECEBFF",
+    "mark": "#2A2AF5",
+    "markInk": "#FFFFFF",
+    "live": "#22C55E",
+    "danger": "#C81E1E"
+  },
+  "dark": {
+    "note": "New for the style kit, approved by Bernard on 3 Nov 2026: neutral near-black paper; the biro lifted to #5555FF for the button (white label 5.1:1), #8585FF for links and #7878FF for the line and stops, so text on dark still passes AA.",
+    "colors": {
+      "paper": "#121212",
+      "surface": "#1B1B1B",
+      "wash": "#242424",
+      "ink": "#EDEDED",
+      "inkSoft": "#A3A3A3",
+      "inkFaint": "#737373",
+      "line": "#2A2A2A",
+      "accent": "#5555FF",
+      "accentText": "#8585FF",
+      "accentWash": "#1D1D3D",
+      "live": "#4ADE80",
+      "mark": "#7878FF",
+      "markInk": "#0E0E2A",
+      "danger": "#F87171"
+    },
+    "extras": {
+      "pencil": "#737373",
+      "biro": "#5555FF",
+      "solid": "#EDEDED",
+      "solid-ink": "#121212",
+      "pencil-body": "#2E2E2E",
+      "pencil-facet": "#3D3D3D",
+      "pencil-ferrule": "#8F8F8F",
+      "pencil-wood": "#CDBFA6",
+      "pencil-eraser": "#242424",
+      "control-line": "#A3A3A3",
+      "switch-off": "#3F3F3F"
+    },
+    "shadows": {
+      "rest": "0 1px 2px #00000080, 0 10px 24px -6px #00000066",
+      "lift": "0 2px 4px #00000080, 0 18px 36px -8px #00000099",
+      "pressed": "0 1px 2px #00000080, 0 10px 24px -6px #00000066",
+      "sheet": "0 18px 40px #00000099, 0 2px 6px #00000066"
+    }
+  },
+  "extras": {
+    "pencil": "#8F8F8F",
+    "biro": "#2A2AF5",
+    "solid": "#1F1F1F",
+    "solid-ink": "#F7F7F7",
+    "pencil-body": "#1F1F1F",
+    "pencil-facet": "#3A3A3A",
+    "pencil-ferrule": "#D4D4D4",
+    "pencil-wood": "#EDE4D6",
+    "pencil-eraser": "#EFEFEF",
+    "control-line": "#6C6C6C",
+    "switch-off": "#D4D4D4"
+  },
+  "fonts": {
+    "display": {
+      "family": "Geist Variable",
+      "alias": "Geist",
+      "fallback": "system-ui, sans-serif",
+      "weights": [
+        400,
+        500
+      ],
+      "fontsource": [
+        "@fontsource-variable/geist"
+      ],
+      "package": "@fontsource-variable/geist",
+      "google": "Geist:wght@400;500"
+    },
+    "body": {
+      "same": "display"
+    },
+    "hand": {
+      "family": "Caveat",
+      "fallback": "cursive",
+      "weights": [
+        500
+      ],
+      "fontsource": [
+        "@fontsource/caveat/latin-500.css"
+      ],
+      "package": "@fontsource/caveat",
+      "google": "Caveat:wght@500"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "fallback": "ui-monospace, monospace",
+      "weights": [
+        400
+      ],
+      "fontsource": [
+        "@fontsource/jetbrains-mono/latin-400.css"
+      ],
+      "package": "@fontsource/jetbrains-mono",
+      "google": "JetBrains+Mono:wght@400"
+    },
+    "ui": {
+      "same": "display"
+    }
+  },
+  "type": {
+    "display": {
+      "font": "display",
+      "size": 52,
+      "weight": 500,
+      "tracking": -1.5,
+      "leading": 1
+    },
+    "h1": {
+      "font": "display",
+      "size": 34,
+      "weight": 500,
+      "tracking": -0.8,
+      "leading": 1.1
+    },
+    "h2": {
+      "font": "display",
+      "size": 26,
+      "weight": 500,
+      "tracking": -0.3,
+      "leading": 1.15
+    },
+    "title": {
+      "font": "display",
+      "size": 17,
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.3
+    },
+    "body": {
+      "font": "body",
+      "size": 17,
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.45
+    },
+    "small": {
+      "font": "body",
+      "size": 13,
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.35
+    },
+    "ui": {
+      "font": "display",
+      "size": 15,
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1
+    },
+    "eyebrow": {
+      "font": "body",
+      "size": 12,
+      "weight": 500,
+      "tracking": 1,
+      "leading": 1,
+      "upper": true
+    },
+    "hand": {
+      "font": "hand",
+      "size": 22,
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.05
+    },
+    "mono": {
+      "font": "mono",
+      "size": 13,
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.4
+    }
+  },
+  "space": {
+    "item": 12,
+    "gutter": 24,
+    "section": 56,
+    "measure": 640
+  },
+  "radii": {
+    "sm": 6,
+    "md": 10,
+    "lg": 16,
+    "pill": 999
+  },
+  "borders": {
+    "edge": "1px solid var(--line)",
+    "hairline": "1px solid var(--line)"
+  },
+  "shadows": {
+    "rest": "0 1px 2px #0000000D, 0 10px 24px -6px #0000000A",
+    "lift": "0 2px 4px #00000010, 0 18px 36px -8px #00000014",
+    "sheet": "0 18px 40px #0000001A, 0 2px 6px #0000000D",
+    "pressed": "0 1px 2px #0000000D, 0 10px 24px -6px #0000000A"
+  },
+  "components": {
+    "card": {
+      "border": "hairline",
+      "radius": "lg",
+      "shadow": "rest"
+    },
+    "button": {
+      "border": "none",
+      "radius": "pill",
+      "shadow": "none",
+      "padding": "12px 20px",
+      "press": "scale(0.97)",
+      "pressShadow": "pressed"
+    }
+  },
+  "componentVars": {
+    "toast-bg": "var(--ink)",
+    "toast-fg": "var(--paper)",
+    "toast-border": "0",
+    "toast-radius": "12px",
+    "toast-shadow": "var(--shadow-rest)",
+    "toast-action": "var(--accent-wash)",
+    "toast-font": "400 14px/1.3 var(--f-body)",
+    "segmented-track": "var(--wash)",
+    "segmented-border": "0",
+    "segmented-shadow": "none",
+    "segmented-indicator": "var(--surface)",
+    "segmented-indicator-fg": "var(--ink)",
+    "segmented-indicator-border": "var(--hairline)",
+    "segmented-radius": "var(--r-pill)",
+    "segmented-font": "500 13px/1 var(--f-ui)",
+    "sheet-radius": "22px",
+    "sheet-border": "var(--hairline)",
+    "sheet-shadow": "var(--shadow-sheet)",
+    "badge-font": "500 12px/1 var(--f-ui)",
+    "badge-case": "none",
+    "badge-track": "normal",
+    "badge-border": "0",
+    "badge-bg": "var(--accent-wash)",
+    "badge-fg": "var(--accent-text)",
+    "badge-neutral-bg": "var(--wash)",
+    "badge-neutral-fg": "var(--ink-soft)",
+    "badge-accent-bg": "var(--accent-wash)",
+    "badge-accent-fg": "var(--accent-text)",
+    "badge-live-bg": "transparent",
+    "badge-live-fg": "var(--ink)",
+    "field-label-font": "500 13px/1.2 var(--f-ui)",
+    "field-label-case": "none",
+    "field-label-track": "normal",
+    "input-radius": "var(--r-md)",
+    "input-border": "var(--hairline)",
+    "input-shadow": "none",
+    "input-focus": "var(--accent)",
+    "input-font": "400 16px/1.3 var(--f-body)",
+    "scribble": "var(--mark)",
+    "scribble-underline": "var(--mark)",
+    "scribble-note": "var(--accent-text)",
+    "card-lift-y": "-2px",
+    "segmented-motion": "200ms var(--ease-in-out)",
+    "sticker-radius": "6px",
+    "scribble-boil": "none",
+    "control-on": "var(--accent)",
+    "control-on-ink": "var(--accent-ink)",
+    "control-off": "var(--switch-off)",
+    "control-edge": "1px solid var(--control-line)",
+    "control-radius": "5px",
+    "float-bg": "var(--surface)",
+    "float-border": "var(--hairline)",
+    "float-shadow": "var(--shadow-sheet)",
+    "float-radius": "var(--r-md)",
+    "float-item-radius": "var(--r-sm)",
+    "float-item-hover": "var(--wash)",
+    "float-title-font": "500 20px/1.2 var(--f-display)",
+    "item-font": "400 14px/1.35 var(--f-body)",
+    "dialog-radius": "var(--r-lg)",
+    "tooltip-bg": "var(--ink)",
+    "tooltip-fg": "var(--paper)",
+    "panel-bg": "var(--surface)",
+    "panel-border": "var(--hairline)",
+    "panel-radius": "var(--r-lg)",
+    "panel-shadow": "var(--shadow-rest)",
+    "panel-pad": "18px",
+    "panel-head": "transparent",
+    "panel-gap": "0px",
+    "alert-rule-x": "var(--hairline)",
+    "alert-rule-y": "var(--hairline)",
+    "alert-danger-bg": "var(--surface)",
+    "alert-danger-line": "var(--danger)",
+    "tabs-list-bg": "var(--wash)",
+    "tabs-list-border": "0",
+    "tabs-list-rule": "0",
+    "tabs-radius": "var(--r-pill)",
+    "tabs-active-bg": "var(--surface)",
+    "tabs-active-fg": "var(--ink)",
+    "tabs-active-border": "0",
+    "tabs-active-shadow": "var(--shadow-rest)",
+    "tabs-active-rule": "0",
+    "toggle-on": "var(--wash)",
+    "toggle-border": "0",
+    "toggle-group-bg": "var(--wash)",
+    "toggle-group-border": "0",
+    "range-track": "var(--line)",
+    "range-border": "0",
+    "range-h": "4px",
+    "range-fill": "var(--accent)",
+    "progress-fill": "var(--ink)",
+    "progress-h": "6px",
+    "thumb-size": "16px",
+    "thumb-bg": "#FFFFFF",
+    "thumb-border": "1.5px solid var(--accent)",
+    "thumb-shadow": "0 1px 3px #00000026",
+    "switch-w": "36px",
+    "switch-h": "20px",
+    "switch-thumb": "16px",
+    "switch-border": "0",
+    "switch-thumb-bg": "#FFFFFF",
+    "switch-thumb-border": "0",
+    "switch-thumb-shadow": "0 1px 2px #00000026",
+    "avatar-bg": "var(--wash)",
+    "avatar-fg": "var(--ink-soft)",
+    "avatar-ring": "2px solid var(--paper)",
+    "kbd-bg": "var(--wash)",
+    "kbd-border": "var(--hairline)",
+    "kbd-shadow": "none",
+    "page-active-bg": "var(--surface)",
+    "page-active-fg": "var(--ink)",
+    "page-active-border": "var(--hairline)",
+    "page-active-shadow": "var(--shadow-rest)",
+    "control-size": "18px",
+    "control-checked-edge": "1px solid var(--accent)",
+    "radio-on-bg": "var(--surface)",
+    "radio-dot": "var(--accent)",
+    "switch-pad": "2px",
+    "switch-travel": "16px",
+    "accordion-gap": "0px",
+    "accordion-item-bg": "transparent",
+    "accordion-item-border": "0",
+    "accordion-item-radius": "0",
+    "accordion-item-shadow": "none",
+    "accordion-pad": "0px",
+    "accordion-rule": "var(--hairline)",
+    "chart-1": "var(--accent)",
+    "chart-2": "var(--ink)",
+    "chart-3": "#8F8F8F",
+    "chart-4": "#BDBDBD",
+    "chart-5": "#2A2AF580"
+  },
+  "focus": {
+    "ring": "2px solid var(--accent)",
+    "offset": "3px"
+  },
+  "skeleton": {
+    "base": "#1F1F1F0F",
+    "highlight": "#1F1F1F06",
+    "radius": "6px"
+  },
+  "motion": {
+    "springs": {
+      "drop": {
+        "stiffness": 380,
+        "damping": 34,
+        "mass": 0.9,
+        "use": "things settling: almost no overshoot"
+      },
+      "release": {
+        "stiffness": 600,
+        "damping": 40,
+        "use": "drag release"
+      },
+      "pencil": {
+        "stiffness": 220,
+        "damping": 30,
+        "mass": 1,
+        "use": "the pencil sliding down the line"
+      }
+    },
+    "durations": {
+      "press": 120,
+      "release": 160,
+      "fast": 150,
+      "base": 200,
+      "move": 240,
+      "surface": 360
+    },
+    "easings": {
+      "out": [
+        0.23,
+        1,
+        0.32,
+        1
+      ],
+      "inOut": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "drawer": [
+        0.32,
+        0.72,
+        0,
+        1
+      ]
+    },
+    "entrance": {
+      "name": "blur-fade",
+      "blur": 6,
+      "y": 6,
+      "duration": 0.5,
+      "ease": [
+        0.22,
+        1,
+        0.36,
+        1
+      ],
+      "stagger": 0.06
+    },
+    "penEase": [
+      0.55,
+      0,
+      0.85,
+      0.6
+    ],
+    "notes": [
+      "The desk's motion,           turned down: same blur-fade entrance,           softer blur,           springs that settle without bouncing.",
+      "Press: scale 0.97 in 120 ms,       back in 160 ms,       ease-out (Emil Kowalski’s press).",
+      "Lifting deepens the soft shadow; nothing grows a hard shadow.",
+      "The biro scribbles still draw themselves in,           but there is no boil.",
+      "Animate transform,           opacity and shadow only."
+    ]
+  },
+  "accent": {
+    "color": "biro",
+    "rule": "One accent, biro blue #2A2AF5, used like a pen: the primary action, links, the scribbles and one live highlight. Everything else is ink, grey and white. Any other colour comes from content (photos, app icons, album art), never from the UI."
+  },
+  "signature": "Biro-blue handwriting (Caveat) and circles over a grey, very calm page: the only ink that isn't black.",
+  "rules": [
+    "Grey paper (#F7F7F7); white cards with a 1px #E5E5E5 hairline and a soft two-layer shadow.",
+    "Geist for everything: 500 for headings and labels,           400 for running text. No bold.",
+    "One blue (#2A2AF5). If something is blue,           it is clickable or it is the pen.",
+    "Colour comes only from content. The UI itself is ink,           grey and white.",
+    "Tight tracking on big type (-1.5 at 52px),           none on body.",
+    "Pills for actions and chips; 16px corners for cards.",
+    "Handwritten notes in Caveat,           in grey (pencil) or blue (pen),           never both on one note.",
+    "No tilts beyond 2°. Quiet means things sit straight."
+  ],
+  "pencil": {
+    "quiet-paper": {
+      "type": "color",
+      "value": "#F7F7F7"
+    },
+    "quiet-card": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "quiet-ink": {
+      "type": "color",
+      "value": "#1F1F1F"
+    },
+    "quiet-ink-soft": {
+      "type": "color",
+      "value": "#6C6C6C"
+    },
+    "quiet-line": {
+      "type": "color",
+      "value": "#E5E5E5"
+    },
+    "quiet-wash": {
+      "type": "color",
+      "value": "#EFEFEF"
+    },
+    "quiet-biro": {
+      "type": "color",
+      "value": "#2A2AF5"
+    },
+    "quiet-biro-wash": {
+      "type": "color",
+      "value": "#ECEBFF"
+    },
+    "quiet-biro-text": {
+      "type": "color",
+      "value": "#2A2AF5",
+      "role": "accentText"
+    },
+    "quiet-mark": {
+      "type": "color",
+      "value": "#2A2AF5",
+      "role": "mark"
+    },
+    "quiet-mark-ink": {
+      "type": "color",
+      "value": "#FFFFFF",
+      "role": "markInk"
+    },
+    "quiet-live": {
+      "type": "color",
+      "value": "#22C55E"
+    },
+    "quiet-pencil": {
+      "type": "color",
+      "value": "#8F8F8F"
+    },
+    "quiet-sans": {
+      "type": "string",
+      "value": "Geist"
+    },
+    "quiet-hand": {
+      "type": "string",
+      "value": "Caveat"
+    },
+    "quiet-danger": {
+      "type": "color",
+      "value": "#C81E1E",
+      "role": "danger"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+/* The live dot pulses once when it appears; it never loops. */
+.sk-badge__dot {
+  animation: sk-badge-pulse 600ms var(--ease-out) 1;
+}
+
+@keyframes sk-badge-pulse {
+  from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--live), transparent 40%); }
+  to { box-shadow: 0 0 0 6px transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-badge__dot { animation: none; }
+}

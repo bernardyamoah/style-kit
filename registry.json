@@ -1,0 +1,3428 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "style-kit",
+  "homepage": "https://styles.bernardyamoah.com",
+  "items": [
+    {
+      "name": "desk",
+      "type": "registry:style",
+      "title": "Desk",
+      "description": "Cream paper, thick ink outlines, chunky Nunito and six bright stickers.",
+      "dependencies": [
+        "@fontsource/nunito",
+        "@fontsource-variable/dm-sans",
+        "@fontsource/caveat",
+        "@fontsource/jetbrains-mono",
+        "motion@^14.9.0",
+        "tw-animate-css@^1.4.0"
+      ],
+      "files": [
+        {
+          "path": "motion/desk.ts",
+          "type": "registry:lib",
+          "target": "@lib/motion.ts"
+        },
+        {
+          "path": "docs/desk/DESIGN.md",
+          "type": "registry:file",
+          "target": "~/DESIGN.md"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-accent": "var(--accent)",
+          "color-accent-ink": "var(--accent-ink)",
+          "color-accent-text": "var(--accent-text)",
+          "color-accent-wash": "var(--accent-wash)",
+          "color-bubble": "var(--bubble)",
+          "color-control-line": "var(--control-line)",
+          "color-danger": "var(--danger)",
+          "color-grape": "var(--grape)",
+          "color-ink": "var(--ink)",
+          "color-ink-faint": "var(--ink-faint)",
+          "color-ink-soft": "var(--ink-soft)",
+          "color-line": "var(--line)",
+          "color-live": "var(--live)",
+          "color-mark": "var(--mark)",
+          "color-mark-ink": "var(--mark-ink)",
+          "color-mint": "var(--mint)",
+          "color-mint-soft": "var(--mint-soft)",
+          "color-paper": "var(--paper)",
+          "color-paper-light": "var(--paper-light)",
+          "color-pencil-body": "var(--pencil-body)",
+          "color-pencil-eraser": "var(--pencil-eraser)",
+          "color-pencil-facet": "var(--pencil-facet)",
+          "color-pencil-ferrule": "var(--pencil-ferrule)",
+          "color-pencil-wood": "var(--pencil-wood)",
+          "color-shadow-ink": "var(--shadow-ink)",
+          "color-sky": "var(--sky)",
+          "color-sun": "var(--sun)",
+          "color-sun-1": "var(--sun-1)",
+          "color-sun-2": "var(--sun-2)",
+          "color-sun-3": "var(--sun-3)",
+          "color-surface": "var(--surface)",
+          "color-switch-off": "var(--switch-off)",
+          "color-tomato": "var(--tomato)",
+          "color-tomato-soft": "var(--tomato-soft)",
+          "color-wash": "var(--wash)",
+          "font-display": "var(--f-display)",
+          "font-body": "var(--f-body)",
+          "font-ui": "var(--f-ui)",
+          "font-hand": "var(--f-hand)",
+          "font-mono": "var(--f-mono)",
+          "radius-sm": "var(--r-sm)",
+          "radius-md": "var(--r-md)",
+          "radius-lg": "var(--r-lg)",
+          "radius-pill": "var(--r-pill)",
+          "shadow-rest": "var(--shadow-rest)",
+          "shadow-lift": "var(--shadow-lift)",
+          "shadow-pressed": "var(--shadow-pressed)",
+          "shadow-sheet": "var(--shadow-sheet)",
+          "spacing-item": "var(--space-item)",
+          "spacing-gutter": "var(--space-gutter)",
+          "spacing-section": "var(--space-section)",
+          "container-measure": "var(--space-measure)",
+          "ease-out": "var(--ease-out)",
+          "ease-in-out": "var(--ease-in-out)",
+          "ease-drawer": "var(--ease-drawer)",
+          "ease-pop": "var(--ease-pop)",
+          "ease-pen": "var(--ease-pen)",
+          "color-toast-bg": "var(--toast-bg)",
+          "color-toast-fg": "var(--toast-fg)",
+          "color-toast-action": "var(--toast-action)",
+          "color-segmented-track": "var(--segmented-track)",
+          "color-segmented-indicator": "var(--segmented-indicator)",
+          "color-segmented-indicator-fg": "var(--segmented-indicator-fg)",
+          "color-badge-bg": "var(--badge-bg)",
+          "color-badge-fg": "var(--badge-fg)",
+          "color-badge-neutral-bg": "var(--badge-neutral-bg)",
+          "color-badge-neutral-fg": "var(--badge-neutral-fg)",
+          "color-badge-accent-bg": "var(--badge-accent-bg)",
+          "color-badge-accent-fg": "var(--badge-accent-fg)",
+          "color-badge-live-bg": "var(--badge-live-bg)",
+          "color-badge-live-fg": "var(--badge-live-fg)",
+          "color-input-focus": "var(--input-focus)",
+          "color-scribble": "var(--scribble)",
+          "color-scribble-note": "var(--scribble-note)",
+          "color-scribble-underline": "var(--scribble-underline)",
+          "color-solid": "var(--solid)",
+          "color-solid-ink": "var(--solid-ink)",
+          "color-control-on": "var(--control-on)",
+          "color-control-on-ink": "var(--control-on-ink)",
+          "color-control-off": "var(--control-off)",
+          "color-float-bg": "var(--float-bg)",
+          "color-float-item-hover": "var(--float-item-hover)",
+          "color-tooltip-bg": "var(--tooltip-bg)",
+          "color-tooltip-fg": "var(--tooltip-fg)",
+          "color-panel-bg": "var(--panel-bg)",
+          "color-panel-head": "var(--panel-head)",
+          "color-alert-danger-bg": "var(--alert-danger-bg)",
+          "color-alert-danger-line": "var(--alert-danger-line)",
+          "color-tabs-list-bg": "var(--tabs-list-bg)",
+          "color-tabs-active-bg": "var(--tabs-active-bg)",
+          "color-tabs-active-fg": "var(--tabs-active-fg)",
+          "color-toggle-on": "var(--toggle-on)",
+          "color-toggle-group-bg": "var(--toggle-group-bg)",
+          "color-range-track": "var(--range-track)",
+          "color-range-fill": "var(--range-fill)",
+          "color-progress-fill": "var(--progress-fill)",
+          "color-thumb-bg": "var(--thumb-bg)",
+          "color-switch-thumb-bg": "var(--switch-thumb-bg)",
+          "color-avatar-bg": "var(--avatar-bg)",
+          "color-avatar-fg": "var(--avatar-fg)",
+          "color-kbd-bg": "var(--kbd-bg)",
+          "color-page-active-bg": "var(--page-active-bg)",
+          "color-page-active-fg": "var(--page-active-fg)",
+          "color-radio-on-bg": "var(--radio-on-bg)",
+          "color-radio-dot": "var(--radio-dot)",
+          "color-accordion-item-bg": "var(--accordion-item-bg)",
+          "color-chart-1": "var(--chart-1)",
+          "color-chart-2": "var(--chart-2)",
+          "color-chart-3": "var(--chart-3)",
+          "color-chart-4": "var(--chart-4)",
+          "color-chart-5": "var(--chart-5)",
+          "radius-button": "var(--button-radius)",
+          "radius-card": "var(--card-radius)",
+          "radius-input": "var(--input-radius)",
+          "radius-segmented": "var(--segmented-radius)",
+          "radius-toast": "var(--toast-radius)",
+          "radius-sheet": "var(--sheet-radius)",
+          "radius-sticker": "var(--sticker-radius)",
+          "radius-float": "var(--float-radius)",
+          "radius-float-item": "var(--float-item-radius)",
+          "radius-dialog": "var(--dialog-radius)",
+          "radius-panel": "var(--panel-radius)",
+          "radius-control": "var(--control-radius)",
+          "radius-tabs": "var(--tabs-radius)",
+          "radius-accordion-item": "var(--accordion-item-radius)",
+          "shadow-card": "var(--card-shadow)",
+          "shadow-button": "var(--button-shadow)",
+          "shadow-button-pressed": "var(--button-shadow-pressed)",
+          "shadow-input": "var(--input-shadow)",
+          "shadow-toast": "var(--toast-shadow)",
+          "shadow-segmented": "var(--segmented-shadow)",
+          "shadow-sheet-panel": "var(--sheet-shadow)",
+          "shadow-float": "var(--float-shadow)",
+          "shadow-panel": "var(--panel-shadow)",
+          "shadow-thumb": "var(--thumb-shadow)",
+          "shadow-switch-thumb": "var(--switch-thumb-shadow)",
+          "shadow-kbd": "var(--kbd-shadow)",
+          "shadow-tabs-active": "var(--tabs-active-shadow)",
+          "shadow-page-active": "var(--page-active-shadow)",
+          "shadow-accordion-item": "var(--accordion-item-shadow)",
+          "font-sans": "var(--f-body)",
+          "font-heading": "var(--f-display)"
+        },
+        "light": {
+          "paper": "#FFF4E0",
+          "surface": "#FFFFFF",
+          "wash": "#FBE7C6",
+          "ink": "#1E1712",
+          "ink-soft": "#6B5E52",
+          "ink-faint": "#8A7B6E",
+          "line": "#1E1712",
+          "accent": "#FFD23F",
+          "accent-text": "#1E1712",
+          "accent-ink": "#1E1712",
+          "accent-wash": "#FFF1BF",
+          "mark": "#1E1712",
+          "mark-ink": "#FFF4E0",
+          "live": "#3DDC97",
+          "danger": "#C2381B",
+          "sun": "#FFD23F",
+          "tomato": "#FF5A36",
+          "mint": "#3DDC97",
+          "sky": "#5BC0EB",
+          "grape": "#8B5CF6",
+          "bubble": "#FF9EC7",
+          "shadow-ink": "#1E1712",
+          "solid": "#1E1712",
+          "solid-ink": "#FFF4E0",
+          "tomato-soft": "#FFE1D9",
+          "mint-soft": "#DDF7EA",
+          "sun-1": "#FFF1BF",
+          "sun-2": "#FFE380",
+          "sun-3": "#FFD23F",
+          "paper-light": "#FFF9EE",
+          "pencil-body": "#1E1712",
+          "pencil-facet": "#3A3A3A",
+          "pencil-ferrule": "#D4D4D4",
+          "pencil-wood": "#EDE4D6",
+          "pencil-eraser": "#FBE7C6",
+          "control-line": "#1E1712",
+          "switch-off": "#FFFFFF",
+          "f-display": "'Nunito', system-ui, sans-serif",
+          "f-body": "'DM Sans Variable', 'DM Sans', system-ui, sans-serif",
+          "f-hand": "'Caveat', cursive",
+          "f-mono": "'JetBrains Mono', ui-monospace, monospace",
+          "f-ui": "'Nunito', system-ui, sans-serif",
+          "t-display": "900 52px/1 var(--f-display)",
+          "t-display-track": "-1.5px",
+          "t-display-case": "none",
+          "t-h1": "900 34px/1.05 var(--f-display)",
+          "t-h1-track": "-0.6px",
+          "t-h1-case": "none",
+          "t-h2": "900 26px/1.15 var(--f-display)",
+          "t-h2-track": "normal",
+          "t-h2-case": "none",
+          "t-title": "900 17px/1.2 var(--f-display)",
+          "t-title-track": "normal",
+          "t-title-case": "none",
+          "t-body": "500 17px/1.45 var(--f-body)",
+          "t-body-track": "normal",
+          "t-body-case": "none",
+          "t-small": "700 13px/1.35 var(--f-body)",
+          "t-small-track": "normal",
+          "t-small-case": "none",
+          "t-ui": "900 17px/1 var(--f-display)",
+          "t-ui-track": "normal",
+          "t-ui-case": "none",
+          "t-eyebrow": "800 12px/1 var(--f-body)",
+          "t-eyebrow-track": "1px",
+          "t-eyebrow-case": "uppercase",
+          "t-hand": "700 22px/1.05 var(--f-hand)",
+          "t-hand-track": "normal",
+          "t-hand-case": "none",
+          "t-mono": "500 13px/1.4 var(--f-mono)",
+          "t-mono-track": "normal",
+          "t-mono-case": "none",
+          "space-item": "12px",
+          "space-gutter": "20px",
+          "space-section": "24px",
+          "space-measure": "560px",
+          "r-sm": "14px",
+          "r-md": "20px",
+          "r-lg": "26px",
+          "r-pill": "999px",
+          "edge": "2px solid var(--line)",
+          "hairline": "1.5px solid var(--line)",
+          "border-on-accent": "2px solid #1E1712",
+          "shadow-rest": "0 4px 0 var(--shadow-ink)",
+          "shadow-lift": "0 12px 0 var(--shadow-ink)",
+          "shadow-pressed": "0 0 0 var(--shadow-ink)",
+          "shadow-sheet": "0 18px 40px #1E171230, 0 2px 6px #1E171214",
+          "card-border": "var(--edge)",
+          "card-radius": "var(--r-md)",
+          "card-shadow": "var(--shadow-rest)",
+          "button-border": "var(--border-on-accent)",
+          "button-radius": "var(--r-pill)",
+          "button-shadow": "var(--shadow-rest)",
+          "button-padding": "14px 34px",
+          "button-press": "translateY(4px)",
+          "button-shadow-pressed": "var(--shadow-pressed)",
+          "toast-bg": "var(--solid)",
+          "toast-fg": "var(--solid-ink)",
+          "toast-border": "var(--edge)",
+          "toast-radius": "var(--r-pill)",
+          "toast-shadow": "var(--shadow-rest)",
+          "toast-action": "var(--sun)",
+          "toast-font": "700 14px/1.3 var(--f-body)",
+          "segmented-track": "var(--surface)",
+          "segmented-border": "var(--edge)",
+          "segmented-shadow": "var(--shadow-rest)",
+          "segmented-indicator": "var(--accent)",
+          "segmented-indicator-fg": "var(--accent-ink)",
+          "segmented-indicator-border": "2px solid #1E1712",
+          "segmented-radius": "var(--r-pill)",
+          "segmented-font": "900 13px/1 var(--f-display)",
+          "sheet-radius": "var(--r-lg)",
+          "sheet-border": "var(--edge)",
+          "sheet-shadow": "var(--shadow-rest)",
+          "badge-font": "800 12px/1 var(--f-body)",
+          "badge-case": "none",
+          "badge-track": "normal",
+          "badge-border": "2px solid #1E1712",
+          "badge-bg": "var(--mint)",
+          "badge-fg": "#1E1712",
+          "badge-neutral-bg": "var(--surface)",
+          "badge-neutral-fg": "var(--ink-soft)",
+          "badge-accent-bg": "var(--sun)",
+          "badge-accent-fg": "#1E1712",
+          "badge-live-bg": "var(--surface)",
+          "badge-live-fg": "var(--ink)",
+          "field-label-font": "800 13px/1.2 var(--f-body)",
+          "field-label-case": "none",
+          "field-label-track": "normal",
+          "input-radius": "var(--r-sm)",
+          "input-border": "2px solid var(--control-line)",
+          "input-shadow": "0 3px 0 var(--shadow-ink)",
+          "input-focus": "var(--sky)",
+          "input-font": "500 16px/1.3 var(--f-body)",
+          "sticker-radius": "6px",
+          "segmented-motion": "var(--spring-drop-dur) var(--spring-drop)",
+          "card-lift-y": "-2px",
+          "scribble": "var(--tomato)",
+          "scribble-underline": "var(--sun)",
+          "scribble-note": "var(--ink-soft)",
+          "scribble-boil": "sk-boil",
+          "control-on": "var(--accent)",
+          "control-on-ink": "var(--accent-ink)",
+          "control-off": "var(--switch-off)",
+          "control-edge": "2px solid var(--control-line)",
+          "control-radius": "7px",
+          "float-bg": "var(--surface)",
+          "float-border": "var(--edge)",
+          "float-shadow": "var(--shadow-rest)",
+          "float-radius": "var(--r-md)",
+          "float-item-radius": "12px",
+          "float-item-hover": "var(--wash)",
+          "float-title-font": "900 22px/1.15 var(--f-display)",
+          "item-font": "600 15px/1.3 var(--f-body)",
+          "dialog-radius": "var(--r-lg)",
+          "tooltip-bg": "var(--solid)",
+          "tooltip-fg": "var(--paper)",
+          "panel-bg": "var(--surface)",
+          "panel-border": "var(--edge)",
+          "panel-radius": "var(--r-md)",
+          "panel-shadow": "var(--shadow-rest)",
+          "panel-pad": "18px",
+          "panel-head": "var(--wash)",
+          "panel-gap": "10px",
+          "alert-rule-x": "var(--edge)",
+          "alert-rule-y": "var(--edge)",
+          "alert-danger-bg": "color-mix(in oklab, var(--tomato-soft), var(--surface) 55%)",
+          "alert-danger-line": "var(--line)",
+          "tabs-list-bg": "var(--wash)",
+          "tabs-list-border": "2px solid var(--control-line)",
+          "tabs-list-rule": "0",
+          "tabs-radius": "var(--r-pill)",
+          "tabs-active-bg": "var(--accent)",
+          "tabs-active-fg": "var(--accent-ink)",
+          "tabs-active-border": "2px solid var(--line)",
+          "tabs-active-shadow": "none",
+          "tabs-active-rule": "0",
+          "toggle-on": "var(--accent)",
+          "toggle-border": "2px solid var(--control-line)",
+          "toggle-group-bg": "var(--surface)",
+          "toggle-group-border": "2px solid var(--control-line)",
+          "range-track": "var(--surface)",
+          "range-border": "2px solid var(--control-line)",
+          "range-h": "10px",
+          "range-fill": "var(--accent)",
+          "progress-fill": "var(--mint)",
+          "progress-h": "14px",
+          "thumb-size": "24px",
+          "thumb-bg": "var(--surface)",
+          "thumb-border": "2.5px solid var(--control-line)",
+          "thumb-shadow": "0 3px 0 var(--shadow-ink)",
+          "switch-w": "46px",
+          "switch-h": "28px",
+          "switch-thumb": "18px",
+          "switch-border": "2px solid var(--control-line)",
+          "switch-thumb-bg": "var(--surface)",
+          "switch-thumb-border": "2px solid var(--control-line)",
+          "switch-thumb-shadow": "none",
+          "avatar-bg": "var(--sun)",
+          "avatar-fg": "var(--accent-ink)",
+          "avatar-ring": "2px solid var(--line)",
+          "kbd-bg": "var(--surface)",
+          "kbd-border": "1.5px solid var(--line)",
+          "kbd-shadow": "0 2px 0 var(--shadow-ink)",
+          "page-active-bg": "var(--accent)",
+          "page-active-fg": "var(--accent-ink)",
+          "page-active-border": "var(--edge)",
+          "page-active-shadow": "var(--shadow-rest)",
+          "control-size": "22px",
+          "control-checked-edge": "var(--edge)",
+          "radio-on-bg": "var(--accent)",
+          "radio-dot": "var(--ink)",
+          "switch-pad": "3px",
+          "switch-travel": "18px",
+          "accordion-gap": "10px",
+          "accordion-item-bg": "var(--surface)",
+          "accordion-item-border": "var(--edge)",
+          "accordion-item-radius": "var(--r-md)",
+          "accordion-item-shadow": "var(--shadow-rest)",
+          "accordion-pad": "18px",
+          "accordion-rule": "var(--edge)",
+          "chart-1": "var(--sun)",
+          "chart-2": "var(--mint)",
+          "chart-3": "var(--sky)",
+          "chart-4": "var(--grape)",
+          "chart-5": "var(--bubble)",
+          "focus-ring": "3px solid #5BC0EB",
+          "focus-offset": "3px",
+          "skullet-base": "#1E171214",
+          "skullet-highlight": "#1E171208",
+          "skullet-radius": "6px",
+          "ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "ease-pen": "cubic-bezier(0.55, 0, 0.85, 0.6)",
+          "dur-enter": "600ms",
+          "dur-press": "120ms",
+          "dur-release": "160ms",
+          "dur-fast": "150ms",
+          "dur-base": "200ms",
+          "dur-move": "240ms",
+          "dur-surface": "360ms",
+          "ease-in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
+          "ease-drawer": "cubic-bezier(0.32, 0.72, 0, 1)",
+          "ease-pop": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+          "spring-drop": "linear(0, 0.073, 0.221, 0.386, 0.555, 0.702, 0.82, 0.904, 0.965, 1.004, 1.026, 1.035, 1.036, 1.033, 1.027, 1.021, 1.015, 1.01, 1.006, 1.003, 1.001, 1, 0.999, 0.999, 1)",
+          "spring-drop-dur": "427ms",
+          "spring-release": "linear(0, 0.111, 0.324, 0.555, 0.753, 0.9, 0.994, 1.043, 1.062, 1.062, 1.051, 1.036, 1.022, 1.011, 1.003, 0.998, 0.996, 0.996, 0.996, 0.997, 0.998, 0.999, 1, 1, 1)",
+          "spring-release-dur": "479ms",
+          "spring-pencil": "linear(0, 0.068, 0.195, 0.341, 0.477, 0.594, 0.687, 0.763, 0.823, 0.867, 0.902, 0.928, 0.947, 0.961, 0.972, 0.979, 0.985, 0.989, 0.992, 0.994, 0.996, 0.997, 0.998, 0.998, 1)",
+          "spring-pencil-dur": "642ms",
+          "background": "#FFF4E0",
+          "foreground": "#1E1712",
+          "card": "#FFFFFF",
+          "card-foreground": "#1E1712",
+          "popover": "#FFFFFF",
+          "popover-foreground": "#1E1712",
+          "primary": "#FFD23F",
+          "primary-foreground": "#1E1712",
+          "secondary": "#FBE7C6",
+          "secondary-foreground": "#1E1712",
+          "muted": "#FBE7C6",
+          "muted-foreground": "#6B5E52",
+          "accent-foreground": "#1E1712",
+          "destructive": "#C2381B",
+          "border": "#1E1712",
+          "input": "#1E1712",
+          "ring": "#1E1712",
+          "radius": "20px",
+          "sidebar": "#FFFFFF",
+          "sidebar-foreground": "#1E1712",
+          "sidebar-primary": "#FFD23F",
+          "sidebar-primary-foreground": "#1E1712",
+          "sidebar-accent": "#FBE7C6",
+          "sidebar-accent-foreground": "#1E1712",
+          "sidebar-border": "#1E1712",
+          "sidebar-ring": "#1E1712"
+        },
+        "dark": {
+          "paper": "#121214",
+          "surface": "#1C1C1F",
+          "wash": "#26262B",
+          "ink": "#F5F5F2",
+          "ink-soft": "#C2C2CA",
+          "ink-faint": "#8E8E96",
+          "line": "#3A3A40",
+          "accent-wash": "#2E2A1C",
+          "accent-text": "#FFD23F",
+          "mark": "#F5F5F2",
+          "mark-ink": "#121214",
+          "danger": "#FF8A70",
+          "shadow-ink": "#000000",
+          "solid": "#0B0B0D",
+          "tomato-soft": "#3A1F1F",
+          "mint-soft": "#15302A",
+          "sun-1": "#2E2A1C",
+          "sun-2": "#4A3F18",
+          "sun-3": "#7A6414",
+          "pencil-body": "#2E2E2E",
+          "pencil-facet": "#3D3D3D",
+          "pencil-ferrule": "#8F8F8F",
+          "pencil-wood": "#CDBFA6",
+          "pencil-eraser": "#26262B",
+          "control-line": "#8E8E96",
+          "switch-off": "#1C1C1F",
+          "skullet-base": "#F5F5F21F",
+          "skullet-highlight": "#F5F5F20F",
+          "edge": "2px solid var(--line)",
+          "hairline": "1.5px solid var(--line)",
+          "shadow-rest": "0 4px 0 var(--shadow-ink)",
+          "shadow-lift": "0 12px 0 var(--shadow-ink)",
+          "shadow-pressed": "0 0 0 var(--shadow-ink)",
+          "card-border": "var(--edge)",
+          "card-shadow": "var(--shadow-rest)",
+          "button-shadow": "var(--shadow-rest)",
+          "button-shadow-pressed": "var(--shadow-pressed)",
+          "toast-bg": "var(--solid)",
+          "toast-border": "var(--edge)",
+          "toast-shadow": "var(--shadow-rest)",
+          "segmented-track": "var(--surface)",
+          "segmented-border": "var(--edge)",
+          "segmented-shadow": "var(--shadow-rest)",
+          "sheet-border": "var(--edge)",
+          "sheet-shadow": "var(--shadow-rest)",
+          "badge-neutral-bg": "var(--surface)",
+          "badge-neutral-fg": "var(--ink-soft)",
+          "badge-live-bg": "var(--surface)",
+          "badge-live-fg": "var(--ink)",
+          "input-border": "2px solid var(--control-line)",
+          "input-shadow": "0 3px 0 var(--shadow-ink)",
+          "scribble-note": "var(--ink-soft)",
+          "control-off": "var(--switch-off)",
+          "control-edge": "2px solid var(--control-line)",
+          "float-bg": "var(--surface)",
+          "float-border": "var(--edge)",
+          "float-shadow": "var(--shadow-rest)",
+          "float-item-hover": "var(--wash)",
+          "tooltip-bg": "var(--solid)",
+          "tooltip-fg": "var(--paper)",
+          "panel-bg": "var(--surface)",
+          "panel-border": "var(--edge)",
+          "panel-shadow": "var(--shadow-rest)",
+          "panel-head": "var(--wash)",
+          "alert-rule-x": "var(--edge)",
+          "alert-rule-y": "var(--edge)",
+          "alert-danger-bg": "color-mix(in oklab, var(--tomato-soft), var(--surface) 55%)",
+          "alert-danger-line": "var(--line)",
+          "tabs-list-bg": "var(--wash)",
+          "tabs-list-border": "2px solid var(--control-line)",
+          "tabs-active-border": "2px solid var(--line)",
+          "toggle-border": "2px solid var(--control-line)",
+          "toggle-group-bg": "var(--surface)",
+          "toggle-group-border": "2px solid var(--control-line)",
+          "range-track": "var(--surface)",
+          "range-border": "2px solid var(--control-line)",
+          "thumb-bg": "var(--surface)",
+          "thumb-border": "2.5px solid var(--control-line)",
+          "thumb-shadow": "0 3px 0 var(--shadow-ink)",
+          "switch-border": "2px solid var(--control-line)",
+          "switch-thumb-bg": "var(--surface)",
+          "switch-thumb-border": "2px solid var(--control-line)",
+          "avatar-ring": "2px solid var(--line)",
+          "kbd-bg": "var(--surface)",
+          "kbd-border": "1.5px solid var(--line)",
+          "kbd-shadow": "0 2px 0 var(--shadow-ink)",
+          "page-active-border": "var(--edge)",
+          "page-active-shadow": "var(--shadow-rest)",
+          "control-checked-edge": "var(--edge)",
+          "radio-dot": "var(--ink)",
+          "accordion-item-bg": "var(--surface)",
+          "accordion-item-border": "var(--edge)",
+          "accordion-item-shadow": "var(--shadow-rest)",
+          "accordion-rule": "var(--edge)",
+          "background": "#121214",
+          "foreground": "#F5F5F2",
+          "card": "#1C1C1F",
+          "card-foreground": "#F5F5F2",
+          "popover": "#1C1C1F",
+          "popover-foreground": "#F5F5F2",
+          "primary": "#FFD23F",
+          "primary-foreground": "#1E1712",
+          "secondary": "#26262B",
+          "secondary-foreground": "#F5F5F2",
+          "muted": "#26262B",
+          "muted-foreground": "#C2C2CA",
+          "accent": "#FFD23F",
+          "accent-foreground": "#1E1712",
+          "destructive": "#FF8A70",
+          "border": "#3A3A40",
+          "input": "#3A3A40",
+          "ring": "#FFD23F",
+          "radius": "20px",
+          "sidebar": "#1C1C1F",
+          "sidebar-foreground": "#F5F5F2",
+          "sidebar-primary": "#FFD23F",
+          "sidebar-primary-foreground": "#1E1712",
+          "sidebar-accent": "#26262B",
+          "sidebar-accent-foreground": "#F5F5F2",
+          "sidebar-border": "#3A3A40",
+          "sidebar-ring": "#FFD23F"
+        }
+      },
+      "css": {
+        "@import \"@fontsource/nunito/latin-800.css\"": {},
+        "@import \"@fontsource/nunito/latin-ext-800.css\"": {},
+        "@import \"@fontsource/nunito/latin-900.css\"": {},
+        "@import \"@fontsource/nunito/latin-ext-900.css\"": {},
+        "@import \"@fontsource-variable/dm-sans/wght.css\"": {},
+        "@import \"@fontsource/caveat/latin-600.css\"": {},
+        "@import \"@fontsource/caveat/latin-700.css\"": {},
+        "@import \"@fontsource/jetbrains-mono/latin-500.css\"": {},
+        "@import \"@fontsource/jetbrains-mono/latin-600.css\"": {},
+        "@import \"@fontsource/jetbrains-mono/latin-700.css\"": {},
+        "@import \"tw-animate-css\"": {},
+        "@utility border-edge": {
+          "border": "var(--edge)"
+        },
+        "@utility border-hairline": {
+          "border": "var(--hairline)"
+        },
+        "@utility border-card": {
+          "border": "var(--card-border)"
+        },
+        "@utility border-button": {
+          "border": "var(--button-border)"
+        },
+        "@utility border-input": {
+          "border": "var(--input-border)"
+        },
+        "@utility border-badge": {
+          "border": "var(--badge-border)"
+        },
+        "@utility border-segmented": {
+          "border": "var(--segmented-border)"
+        },
+        "@utility border-toast": {
+          "border": "var(--toast-border)"
+        },
+        "@utility border-sheet": {
+          "border": "var(--sheet-border)"
+        },
+        "@utility border-float": {
+          "border": "var(--float-border)"
+        },
+        "@utility border-panel": {
+          "border": "var(--panel-border)"
+        },
+        "@utility border-control": {
+          "border": "var(--control-edge)"
+        },
+        "@utility border-tabs-list": {
+          "border": "var(--tabs-list-border)"
+        },
+        "@utility border-tabs-active": {
+          "border": "var(--tabs-active-border)"
+        },
+        "@utility border-toggle": {
+          "border": "var(--toggle-border)"
+        },
+        "@utility border-toggle-group": {
+          "border": "var(--toggle-group-border)"
+        },
+        "@utility border-range": {
+          "border": "var(--range-border)"
+        },
+        "@utility border-thumb": {
+          "border": "var(--thumb-border)"
+        },
+        "@utility border-switch": {
+          "border": "var(--switch-border)"
+        },
+        "@utility border-switch-thumb": {
+          "border": "var(--switch-thumb-border)"
+        },
+        "@utility border-avatar": {
+          "border": "var(--avatar-ring)"
+        },
+        "@utility border-kbd": {
+          "border": "var(--kbd-border)"
+        },
+        "@utility border-page-active": {
+          "border": "var(--page-active-border)"
+        },
+        "@utility border-control-checked": {
+          "border": "var(--control-checked-edge)"
+        },
+        "@utility border-accordion-item": {
+          "border": "var(--accordion-item-border)"
+        },
+        "@utility font-badge": {
+          "font": "var(--badge-font)",
+          "letter-spacing": "var(--badge-track)",
+          "text-transform": "var(--badge-case)"
+        },
+        "@utility font-toast": {
+          "font": "var(--toast-font)"
+        },
+        "@utility font-segmented": {
+          "font": "var(--segmented-font)"
+        },
+        "@utility font-field-label": {
+          "font": "var(--field-label-font)",
+          "letter-spacing": "var(--field-label-track)",
+          "text-transform": "var(--field-label-case)"
+        },
+        "@utility font-input": {
+          "font": "var(--input-font)"
+        },
+        "@utility font-item": {
+          "font": "var(--item-font)"
+        },
+        "@utility font-float-title": {
+          "font": "var(--float-title-font)"
+        },
+        "@utility press": {
+          "transform": "var(--button-press)"
+        },
+        "@utility pad-button": {
+          "padding": "var(--button-padding)"
+        },
+        "@utility rule-b": {
+          "border-bottom": "var(--hairline)"
+        },
+        "@utility rule-t": {
+          "border-top": "var(--hairline)"
+        },
+        "@utility rule-accordion": {
+          "border-bottom": "var(--accordion-rule)"
+        },
+        "@utility rule-tabs-list": {
+          "border-bottom": "var(--tabs-list-rule)"
+        },
+        "@utility rule-tabs-active": {
+          "border-bottom": "var(--tabs-active-rule)"
+        },
+        "@utility border-alert": {
+          "border-inline": "var(--alert-rule-x)",
+          "border-block": "var(--alert-rule-y)"
+        },
+        "@utility t-display": {
+          "font": "var(--t-display)",
+          "letter-spacing": "var(--t-display-track)",
+          "text-transform": "var(--t-display-case)"
+        },
+        "@utility t-h1": {
+          "font": "var(--t-h1)",
+          "letter-spacing": "var(--t-h1-track)",
+          "text-transform": "var(--t-h1-case)"
+        },
+        "@utility t-h2": {
+          "font": "var(--t-h2)",
+          "letter-spacing": "var(--t-h2-track)",
+          "text-transform": "var(--t-h2-case)"
+        },
+        "@utility t-title": {
+          "font": "var(--t-title)",
+          "letter-spacing": "var(--t-title-track)",
+          "text-transform": "var(--t-title-case)"
+        },
+        "@utility t-body": {
+          "font": "var(--t-body)",
+          "letter-spacing": "var(--t-body-track)",
+          "text-transform": "var(--t-body-case)"
+        },
+        "@utility t-small": {
+          "font": "var(--t-small)",
+          "letter-spacing": "var(--t-small-track)",
+          "text-transform": "var(--t-small-case)"
+        },
+        "@utility t-ui": {
+          "font": "var(--t-ui)",
+          "letter-spacing": "var(--t-ui-track)",
+          "text-transform": "var(--t-ui-case)"
+        },
+        "@utility t-eyebrow": {
+          "font": "var(--t-eyebrow)",
+          "letter-spacing": "var(--t-eyebrow-track)",
+          "text-transform": "var(--t-eyebrow-case)"
+        },
+        "@utility t-hand": {
+          "font": "var(--t-hand)",
+          "letter-spacing": "var(--t-hand-track)",
+          "text-transform": "var(--t-hand-case)"
+        },
+        "@utility t-mono": {
+          "font": "var(--t-mono)",
+          "letter-spacing": "var(--t-mono-track)",
+          "text-transform": "var(--t-mono-case)"
+        },
+        "@layer base": {
+          ".sk-page": {
+            "background": "var(--paper)",
+            "color": "var(--ink)",
+            "font": "var(--t-body)",
+            "-webkit-font-smoothing": "antialiased",
+            "-moz-osx-font-smoothing": "grayscale"
+          },
+          ".sk-eyebrow": {
+            "font": "var(--t-eyebrow)",
+            "letter-spacing": "var(--t-eyebrow-track)",
+            "text-transform": "var(--t-eyebrow-case)",
+            "color": "var(--ink-soft)"
+          },
+          ".sk-soft": {
+            "color": "var(--ink-soft)"
+          },
+          ".sk-link": {
+            "color": "var(--accent-text)",
+            "text-decoration": "none"
+          },
+          ".sk-rule": {
+            "border": "0",
+            "border-top": "var(--hairline)",
+            "margin": "0"
+          },
+          ".sk-page :focus-visible": {
+            "outline": "var(--focus-ring)",
+            "outline-offset": "var(--focus-offset)"
+          },
+          "@media (hover: hover) and (pointer: fine)": {
+            ".sk-link:hover": {
+              "text-decoration": "underline",
+              "text-underline-offset": "3px"
+            }
+          }
+        }
+      },
+      "docs": "Desk is in. Read DESIGN.md before building.\nFor components, add \"@style-kit\": \"https://styles.bernardyamoah.com/r/{name}.json\" to \"registries\" in components.json, then: npx shadcn@latest add @style-kit/button"
+    },
+    {
+      "name": "quiet",
+      "type": "registry:style",
+      "title": "Quiet",
+      "description": "Grey paper, near-black Geist, hairlines and one biro blue.",
+      "dependencies": [
+        "@fontsource-variable/geist",
+        "@fontsource/caveat",
+        "@fontsource/jetbrains-mono",
+        "motion@^14.9.0",
+        "tw-animate-css@^1.4.0"
+      ],
+      "files": [
+        {
+          "path": "motion/quiet.ts",
+          "type": "registry:lib",
+          "target": "@lib/motion.ts"
+        },
+        {
+          "path": "docs/quiet/DESIGN.md",
+          "type": "registry:file",
+          "target": "~/DESIGN.md"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-accent": "var(--accent)",
+          "color-accent-ink": "var(--accent-ink)",
+          "color-accent-text": "var(--accent-text)",
+          "color-accent-wash": "var(--accent-wash)",
+          "color-biro": "var(--biro)",
+          "color-control-line": "var(--control-line)",
+          "color-danger": "var(--danger)",
+          "color-ink": "var(--ink)",
+          "color-ink-faint": "var(--ink-faint)",
+          "color-ink-soft": "var(--ink-soft)",
+          "color-line": "var(--line)",
+          "color-live": "var(--live)",
+          "color-mark": "var(--mark)",
+          "color-mark-ink": "var(--mark-ink)",
+          "color-paper": "var(--paper)",
+          "color-pencil": "var(--pencil)",
+          "color-pencil-body": "var(--pencil-body)",
+          "color-pencil-eraser": "var(--pencil-eraser)",
+          "color-pencil-facet": "var(--pencil-facet)",
+          "color-pencil-ferrule": "var(--pencil-ferrule)",
+          "color-pencil-wood": "var(--pencil-wood)",
+          "color-surface": "var(--surface)",
+          "color-switch-off": "var(--switch-off)",
+          "color-wash": "var(--wash)",
+          "font-display": "var(--f-display)",
+          "font-body": "var(--f-body)",
+          "font-ui": "var(--f-ui)",
+          "font-hand": "var(--f-hand)",
+          "font-mono": "var(--f-mono)",
+          "radius-sm": "var(--r-sm)",
+          "radius-md": "var(--r-md)",
+          "radius-lg": "var(--r-lg)",
+          "radius-pill": "var(--r-pill)",
+          "shadow-rest": "var(--shadow-rest)",
+          "shadow-lift": "var(--shadow-lift)",
+          "shadow-pressed": "var(--shadow-pressed)",
+          "shadow-sheet": "var(--shadow-sheet)",
+          "spacing-item": "var(--space-item)",
+          "spacing-gutter": "var(--space-gutter)",
+          "spacing-section": "var(--space-section)",
+          "container-measure": "var(--space-measure)",
+          "ease-out": "var(--ease-out)",
+          "ease-in-out": "var(--ease-in-out)",
+          "ease-drawer": "var(--ease-drawer)",
+          "ease-pen": "var(--ease-pen)",
+          "color-toast-bg": "var(--toast-bg)",
+          "color-toast-fg": "var(--toast-fg)",
+          "color-toast-action": "var(--toast-action)",
+          "color-segmented-track": "var(--segmented-track)",
+          "color-segmented-indicator": "var(--segmented-indicator)",
+          "color-segmented-indicator-fg": "var(--segmented-indicator-fg)",
+          "color-badge-bg": "var(--badge-bg)",
+          "color-badge-fg": "var(--badge-fg)",
+          "color-badge-neutral-bg": "var(--badge-neutral-bg)",
+          "color-badge-neutral-fg": "var(--badge-neutral-fg)",
+          "color-badge-accent-bg": "var(--badge-accent-bg)",
+          "color-badge-accent-fg": "var(--badge-accent-fg)",
+          "color-badge-live-bg": "var(--badge-live-bg)",
+          "color-badge-live-fg": "var(--badge-live-fg)",
+          "color-input-focus": "var(--input-focus)",
+          "color-scribble": "var(--scribble)",
+          "color-scribble-note": "var(--scribble-note)",
+          "color-scribble-underline": "var(--scribble-underline)",
+          "color-solid": "var(--solid)",
+          "color-solid-ink": "var(--solid-ink)",
+          "color-control-on": "var(--control-on)",
+          "color-control-on-ink": "var(--control-on-ink)",
+          "color-control-off": "var(--control-off)",
+          "color-float-bg": "var(--float-bg)",
+          "color-float-item-hover": "var(--float-item-hover)",
+          "color-tooltip-bg": "var(--tooltip-bg)",
+          "color-tooltip-fg": "var(--tooltip-fg)",
+          "color-panel-bg": "var(--panel-bg)",
+          "color-panel-head": "var(--panel-head)",
+          "color-alert-danger-bg": "var(--alert-danger-bg)",
+          "color-alert-danger-line": "var(--alert-danger-line)",
+          "color-tabs-list-bg": "var(--tabs-list-bg)",
+          "color-tabs-active-bg": "var(--tabs-active-bg)",
+          "color-tabs-active-fg": "var(--tabs-active-fg)",
+          "color-toggle-on": "var(--toggle-on)",
+          "color-toggle-group-bg": "var(--toggle-group-bg)",
+          "color-range-track": "var(--range-track)",
+          "color-range-fill": "var(--range-fill)",
+          "color-progress-fill": "var(--progress-fill)",
+          "color-thumb-bg": "var(--thumb-bg)",
+          "color-switch-thumb-bg": "var(--switch-thumb-bg)",
+          "color-avatar-bg": "var(--avatar-bg)",
+          "color-avatar-fg": "var(--avatar-fg)",
+          "color-kbd-bg": "var(--kbd-bg)",
+          "color-page-active-bg": "var(--page-active-bg)",
+          "color-page-active-fg": "var(--page-active-fg)",
+          "color-radio-on-bg": "var(--radio-on-bg)",
+          "color-radio-dot": "var(--radio-dot)",
+          "color-accordion-item-bg": "var(--accordion-item-bg)",
+          "color-chart-1": "var(--chart-1)",
+          "color-chart-2": "var(--chart-2)",
+          "color-chart-3": "var(--chart-3)",
+          "color-chart-4": "var(--chart-4)",
+          "color-chart-5": "var(--chart-5)",
+          "radius-button": "var(--button-radius)",
+          "radius-card": "var(--card-radius)",
+          "radius-input": "var(--input-radius)",
+          "radius-segmented": "var(--segmented-radius)",
+          "radius-toast": "var(--toast-radius)",
+          "radius-sheet": "var(--sheet-radius)",
+          "radius-sticker": "var(--sticker-radius)",
+          "radius-float": "var(--float-radius)",
+          "radius-float-item": "var(--float-item-radius)",
+          "radius-dialog": "var(--dialog-radius)",
+          "radius-panel": "var(--panel-radius)",
+          "radius-control": "var(--control-radius)",
+          "radius-tabs": "var(--tabs-radius)",
+          "radius-accordion-item": "var(--accordion-item-radius)",
+          "shadow-card": "var(--card-shadow)",
+          "shadow-button": "var(--button-shadow)",
+          "shadow-button-pressed": "var(--button-shadow-pressed)",
+          "shadow-input": "var(--input-shadow)",
+          "shadow-toast": "var(--toast-shadow)",
+          "shadow-segmented": "var(--segmented-shadow)",
+          "shadow-sheet-panel": "var(--sheet-shadow)",
+          "shadow-float": "var(--float-shadow)",
+          "shadow-panel": "var(--panel-shadow)",
+          "shadow-thumb": "var(--thumb-shadow)",
+          "shadow-switch-thumb": "var(--switch-thumb-shadow)",
+          "shadow-kbd": "var(--kbd-shadow)",
+          "shadow-tabs-active": "var(--tabs-active-shadow)",
+          "shadow-page-active": "var(--page-active-shadow)",
+          "shadow-accordion-item": "var(--accordion-item-shadow)",
+          "font-sans": "var(--f-body)",
+          "font-heading": "var(--f-display)"
+        },
+        "light": {
+          "paper": "#F7F7F7",
+          "surface": "#FFFFFF",
+          "wash": "#EFEFEF",
+          "ink": "#1F1F1F",
+          "ink-soft": "#6C6C6C",
+          "ink-faint": "#8F8F8F",
+          "line": "#E5E5E5",
+          "accent": "#2A2AF5",
+          "accent-text": "#2A2AF5",
+          "accent-ink": "#FFFFFF",
+          "accent-wash": "#ECEBFF",
+          "mark": "#2A2AF5",
+          "mark-ink": "#FFFFFF",
+          "live": "#22C55E",
+          "danger": "#C81E1E",
+          "pencil": "#8F8F8F",
+          "biro": "#2A2AF5",
+          "solid": "#1F1F1F",
+          "solid-ink": "#F7F7F7",
+          "pencil-body": "#1F1F1F",
+          "pencil-facet": "#3A3A3A",
+          "pencil-ferrule": "#D4D4D4",
+          "pencil-wood": "#EDE4D6",
+          "pencil-eraser": "#EFEFEF",
+          "control-line": "#6C6C6C",
+          "switch-off": "#D4D4D4",
+          "f-display": "'Geist Variable', 'Geist', system-ui, sans-serif",
+          "f-body": "'Geist Variable', 'Geist', system-ui, sans-serif",
+          "f-hand": "'Caveat', cursive",
+          "f-mono": "'JetBrains Mono', ui-monospace, monospace",
+          "f-ui": "'Geist Variable', 'Geist', system-ui, sans-serif",
+          "t-display": "500 52px/1 var(--f-display)",
+          "t-display-track": "-1.5px",
+          "t-display-case": "none",
+          "t-h1": "500 34px/1.1 var(--f-display)",
+          "t-h1-track": "-0.8px",
+          "t-h1-case": "none",
+          "t-h2": "500 26px/1.15 var(--f-display)",
+          "t-h2-track": "-0.3px",
+          "t-h2-case": "none",
+          "t-title": "500 17px/1.3 var(--f-display)",
+          "t-title-track": "normal",
+          "t-title-case": "none",
+          "t-body": "400 17px/1.45 var(--f-body)",
+          "t-body-track": "normal",
+          "t-body-case": "none",
+          "t-small": "500 13px/1.35 var(--f-body)",
+          "t-small-track": "normal",
+          "t-small-case": "none",
+          "t-ui": "500 15px/1 var(--f-display)",
+          "t-ui-track": "normal",
+          "t-ui-case": "none",
+          "t-eyebrow": "500 12px/1 var(--f-body)",
+          "t-eyebrow-track": "1px",
+          "t-eyebrow-case": "uppercase",
+          "t-hand": "500 22px/1.05 var(--f-hand)",
+          "t-hand-track": "normal",
+          "t-hand-case": "none",
+          "t-mono": "400 13px/1.4 var(--f-mono)",
+          "t-mono-track": "normal",
+          "t-mono-case": "none",
+          "space-item": "12px",
+          "space-gutter": "24px",
+          "space-section": "56px",
+          "space-measure": "640px",
+          "r-sm": "6px",
+          "r-md": "10px",
+          "r-lg": "16px",
+          "r-pill": "999px",
+          "edge": "1px solid var(--line)",
+          "hairline": "1px solid var(--line)",
+          "shadow-rest": "0 1px 2px #0000000D, 0 10px 24px -6px #0000000A",
+          "shadow-lift": "0 2px 4px #00000010, 0 18px 36px -8px #00000014",
+          "shadow-sheet": "0 18px 40px #0000001A, 0 2px 6px #0000000D",
+          "shadow-pressed": "0 1px 2px #0000000D, 0 10px 24px -6px #0000000A",
+          "card-border": "var(--hairline)",
+          "card-radius": "var(--r-lg)",
+          "card-shadow": "var(--shadow-rest)",
+          "button-border": "0",
+          "button-radius": "var(--r-pill)",
+          "button-shadow": "none",
+          "button-padding": "12px 20px",
+          "button-press": "scale(0.97)",
+          "button-shadow-pressed": "var(--shadow-pressed)",
+          "toast-bg": "var(--ink)",
+          "toast-fg": "var(--paper)",
+          "toast-border": "0",
+          "toast-radius": "12px",
+          "toast-shadow": "var(--shadow-rest)",
+          "toast-action": "var(--accent-wash)",
+          "toast-font": "400 14px/1.3 var(--f-body)",
+          "segmented-track": "var(--wash)",
+          "segmented-border": "0",
+          "segmented-shadow": "none",
+          "segmented-indicator": "var(--surface)",
+          "segmented-indicator-fg": "var(--ink)",
+          "segmented-indicator-border": "var(--hairline)",
+          "segmented-radius": "var(--r-pill)",
+          "segmented-font": "500 13px/1 var(--f-ui)",
+          "sheet-radius": "22px",
+          "sheet-border": "var(--hairline)",
+          "sheet-shadow": "var(--shadow-sheet)",
+          "badge-font": "500 12px/1 var(--f-ui)",
+          "badge-case": "none",
+          "badge-track": "normal",
+          "badge-border": "0",
+          "badge-bg": "var(--accent-wash)",
+          "badge-fg": "var(--accent-text)",
+          "badge-neutral-bg": "var(--wash)",
+          "badge-neutral-fg": "var(--ink-soft)",
+          "badge-accent-bg": "var(--accent-wash)",
+          "badge-accent-fg": "var(--accent-text)",
+          "badge-live-bg": "transparent",
+          "badge-live-fg": "var(--ink)",
+          "field-label-font": "500 13px/1.2 var(--f-ui)",
+          "field-label-case": "none",
+          "field-label-track": "normal",
+          "input-radius": "var(--r-md)",
+          "input-border": "var(--hairline)",
+          "input-shadow": "none",
+          "input-focus": "var(--accent)",
+          "input-font": "400 16px/1.3 var(--f-body)",
+          "scribble": "var(--mark)",
+          "scribble-underline": "var(--mark)",
+          "scribble-note": "var(--accent-text)",
+          "card-lift-y": "-2px",
+          "segmented-motion": "200ms var(--ease-in-out)",
+          "sticker-radius": "6px",
+          "scribble-boil": "none",
+          "control-on": "var(--accent)",
+          "control-on-ink": "var(--accent-ink)",
+          "control-off": "var(--switch-off)",
+          "control-edge": "1px solid var(--control-line)",
+          "control-radius": "5px",
+          "float-bg": "var(--surface)",
+          "float-border": "var(--hairline)",
+          "float-shadow": "var(--shadow-sheet)",
+          "float-radius": "var(--r-md)",
+          "float-item-radius": "var(--r-sm)",
+          "float-item-hover": "var(--wash)",
+          "float-title-font": "500 20px/1.2 var(--f-display)",
+          "item-font": "400 14px/1.35 var(--f-body)",
+          "dialog-radius": "var(--r-lg)",
+          "tooltip-bg": "var(--ink)",
+          "tooltip-fg": "var(--paper)",
+          "panel-bg": "var(--surface)",
+          "panel-border": "var(--hairline)",
+          "panel-radius": "var(--r-lg)",
+          "panel-shadow": "var(--shadow-rest)",
+          "panel-pad": "18px",
+          "panel-head": "transparent",
+          "panel-gap": "0px",
+          "alert-rule-x": "var(--hairline)",
+          "alert-rule-y": "var(--hairline)",
+          "alert-danger-bg": "var(--surface)",
+          "alert-danger-line": "var(--danger)",
+          "tabs-list-bg": "var(--wash)",
+          "tabs-list-border": "0",
+          "tabs-list-rule": "0",
+          "tabs-radius": "var(--r-pill)",
+          "tabs-active-bg": "var(--surface)",
+          "tabs-active-fg": "var(--ink)",
+          "tabs-active-border": "0",
+          "tabs-active-shadow": "var(--shadow-rest)",
+          "tabs-active-rule": "0",
+          "toggle-on": "var(--wash)",
+          "toggle-border": "0",
+          "toggle-group-bg": "var(--wash)",
+          "toggle-group-border": "0",
+          "range-track": "var(--line)",
+          "range-border": "0",
+          "range-h": "4px",
+          "range-fill": "var(--accent)",
+          "progress-fill": "var(--ink)",
+          "progress-h": "6px",
+          "thumb-size": "16px",
+          "thumb-bg": "#FFFFFF",
+          "thumb-border": "1.5px solid var(--accent)",
+          "thumb-shadow": "0 1px 3px #00000026",
+          "switch-w": "36px",
+          "switch-h": "20px",
+          "switch-thumb": "16px",
+          "switch-border": "0",
+          "switch-thumb-bg": "#FFFFFF",
+          "switch-thumb-border": "0",
+          "switch-thumb-shadow": "0 1px 2px #00000026",
+          "avatar-bg": "var(--wash)",
+          "avatar-fg": "var(--ink-soft)",
+          "avatar-ring": "2px solid var(--paper)",
+          "kbd-bg": "var(--wash)",
+          "kbd-border": "var(--hairline)",
+          "kbd-shadow": "none",
+          "page-active-bg": "var(--surface)",
+          "page-active-fg": "var(--ink)",
+          "page-active-border": "var(--hairline)",
+          "page-active-shadow": "var(--shadow-rest)",
+          "control-size": "18px",
+          "control-checked-edge": "1px solid var(--accent)",
+          "radio-on-bg": "var(--surface)",
+          "radio-dot": "var(--accent)",
+          "switch-pad": "2px",
+          "switch-travel": "16px",
+          "accordion-gap": "0px",
+          "accordion-item-bg": "transparent",
+          "accordion-item-border": "0",
+          "accordion-item-radius": "0",
+          "accordion-item-shadow": "none",
+          "accordion-pad": "0px",
+          "accordion-rule": "var(--hairline)",
+          "chart-1": "var(--accent)",
+          "chart-2": "var(--ink)",
+          "chart-3": "#8F8F8F",
+          "chart-4": "#BDBDBD",
+          "chart-5": "#2A2AF580",
+          "focus-ring": "2px solid var(--accent)",
+          "focus-offset": "3px",
+          "skullet-base": "#1F1F1F0F",
+          "skullet-highlight": "#1F1F1F06",
+          "skullet-radius": "6px",
+          "ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "ease-pen": "cubic-bezier(0.55, 0, 0.85, 0.6)",
+          "dur-enter": "500ms",
+          "dur-press": "120ms",
+          "dur-release": "160ms",
+          "dur-fast": "150ms",
+          "dur-base": "200ms",
+          "dur-move": "240ms",
+          "dur-surface": "360ms",
+          "ease-in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
+          "ease-drawer": "cubic-bezier(0.32, 0.72, 0, 1)",
+          "spring-drop": "linear(0, 0.053, 0.158, 0.292, 0.418, 0.533, 0.633, 0.717, 0.786, 0.843, 0.885, 0.917, 0.941, 0.959, 0.972, 0.981, 0.988, 0.992, 0.995, 0.997, 0.999, 1, 1, 1, 1)",
+          "spring-drop-dur": "389ms",
+          "spring-release": "linear(0, 0.081, 0.227, 0.401, 0.563, 0.692, 0.799, 0.878, 0.93, 0.967, 0.99, 1.002, 1.008, 1.01, 1.01, 1.009, 1.007, 1.005, 1.004, 1.003, 1.002, 1.001, 1, 1, 1)",
+          "spring-release-dur": "401ms",
+          "spring-pencil": "linear(0, 0.068, 0.195, 0.341, 0.477, 0.594, 0.687, 0.763, 0.823, 0.867, 0.902, 0.928, 0.947, 0.961, 0.972, 0.979, 0.985, 0.989, 0.992, 0.994, 0.996, 0.997, 0.998, 0.998, 1)",
+          "spring-pencil-dur": "642ms",
+          "background": "#F7F7F7",
+          "foreground": "#1F1F1F",
+          "card": "#FFFFFF",
+          "card-foreground": "#1F1F1F",
+          "popover": "#FFFFFF",
+          "popover-foreground": "#1F1F1F",
+          "primary": "#2A2AF5",
+          "primary-foreground": "#FFFFFF",
+          "secondary": "#EFEFEF",
+          "secondary-foreground": "#1F1F1F",
+          "muted": "#EFEFEF",
+          "muted-foreground": "#6C6C6C",
+          "accent-foreground": "#FFFFFF",
+          "destructive": "#C81E1E",
+          "border": "#E5E5E5",
+          "input": "#E5E5E5",
+          "ring": "#2A2AF5",
+          "radius": "10px",
+          "sidebar": "#FFFFFF",
+          "sidebar-foreground": "#1F1F1F",
+          "sidebar-primary": "#2A2AF5",
+          "sidebar-primary-foreground": "#FFFFFF",
+          "sidebar-accent": "#EFEFEF",
+          "sidebar-accent-foreground": "#1F1F1F",
+          "sidebar-border": "#E5E5E5",
+          "sidebar-ring": "#2A2AF5"
+        },
+        "dark": {
+          "paper": "#121212",
+          "surface": "#1B1B1B",
+          "wash": "#242424",
+          "ink": "#EDEDED",
+          "ink-soft": "#A3A3A3",
+          "ink-faint": "#737373",
+          "line": "#2A2A2A",
+          "accent": "#5555FF",
+          "accent-text": "#8585FF",
+          "accent-wash": "#1D1D3D",
+          "live": "#4ADE80",
+          "mark": "#7878FF",
+          "mark-ink": "#0E0E2A",
+          "danger": "#F87171",
+          "pencil": "#737373",
+          "biro": "#5555FF",
+          "solid": "#EDEDED",
+          "solid-ink": "#121212",
+          "pencil-body": "#2E2E2E",
+          "pencil-facet": "#3D3D3D",
+          "pencil-ferrule": "#8F8F8F",
+          "pencil-wood": "#CDBFA6",
+          "pencil-eraser": "#242424",
+          "control-line": "#A3A3A3",
+          "switch-off": "#3F3F3F",
+          "shadow-rest": "0 1px 2px #00000080, 0 10px 24px -6px #00000066",
+          "shadow-lift": "0 2px 4px #00000080, 0 18px 36px -8px #00000099",
+          "shadow-pressed": "0 1px 2px #00000080, 0 10px 24px -6px #00000066",
+          "shadow-sheet": "0 18px 40px #00000099, 0 2px 6px #00000066",
+          "skullet-base": "#EDEDED1F",
+          "skullet-highlight": "#EDEDED0F",
+          "edge": "1px solid var(--line)",
+          "hairline": "1px solid var(--line)",
+          "card-border": "var(--hairline)",
+          "card-shadow": "var(--shadow-rest)",
+          "button-shadow-pressed": "var(--shadow-pressed)",
+          "toast-bg": "var(--ink)",
+          "toast-fg": "var(--paper)",
+          "toast-shadow": "var(--shadow-rest)",
+          "toast-action": "var(--accent-wash)",
+          "segmented-track": "var(--wash)",
+          "segmented-indicator": "var(--surface)",
+          "segmented-indicator-fg": "var(--ink)",
+          "segmented-indicator-border": "var(--hairline)",
+          "sheet-border": "var(--hairline)",
+          "sheet-shadow": "var(--shadow-sheet)",
+          "badge-bg": "var(--accent-wash)",
+          "badge-fg": "var(--accent-text)",
+          "badge-neutral-bg": "var(--wash)",
+          "badge-neutral-fg": "var(--ink-soft)",
+          "badge-accent-bg": "var(--accent-wash)",
+          "badge-accent-fg": "var(--accent-text)",
+          "badge-live-fg": "var(--ink)",
+          "input-border": "var(--hairline)",
+          "input-focus": "var(--accent)",
+          "scribble": "var(--mark)",
+          "scribble-underline": "var(--mark)",
+          "scribble-note": "var(--accent-text)",
+          "control-on": "var(--accent)",
+          "control-off": "var(--switch-off)",
+          "control-edge": "1px solid var(--control-line)",
+          "float-bg": "var(--surface)",
+          "float-border": "var(--hairline)",
+          "float-shadow": "var(--shadow-sheet)",
+          "float-item-hover": "var(--wash)",
+          "tooltip-bg": "var(--ink)",
+          "tooltip-fg": "var(--paper)",
+          "panel-bg": "var(--surface)",
+          "panel-border": "var(--hairline)",
+          "panel-shadow": "var(--shadow-rest)",
+          "alert-rule-x": "var(--hairline)",
+          "alert-rule-y": "var(--hairline)",
+          "alert-danger-bg": "var(--surface)",
+          "alert-danger-line": "var(--danger)",
+          "tabs-list-bg": "var(--wash)",
+          "tabs-active-bg": "var(--surface)",
+          "tabs-active-fg": "var(--ink)",
+          "tabs-active-shadow": "var(--shadow-rest)",
+          "toggle-on": "var(--wash)",
+          "toggle-group-bg": "var(--wash)",
+          "range-track": "var(--line)",
+          "range-fill": "var(--accent)",
+          "progress-fill": "var(--ink)",
+          "thumb-border": "1.5px solid var(--accent)",
+          "avatar-bg": "var(--wash)",
+          "avatar-fg": "var(--ink-soft)",
+          "avatar-ring": "2px solid var(--paper)",
+          "kbd-bg": "var(--wash)",
+          "kbd-border": "var(--hairline)",
+          "page-active-bg": "var(--surface)",
+          "page-active-fg": "var(--ink)",
+          "page-active-border": "var(--hairline)",
+          "page-active-shadow": "var(--shadow-rest)",
+          "control-checked-edge": "1px solid var(--accent)",
+          "radio-on-bg": "var(--surface)",
+          "radio-dot": "var(--accent)",
+          "accordion-rule": "var(--hairline)",
+          "chart-1": "var(--accent)",
+          "chart-2": "var(--ink)",
+          "focus-ring": "2px solid var(--accent)",
+          "background": "#121212",
+          "foreground": "#EDEDED",
+          "card": "#1B1B1B",
+          "card-foreground": "#EDEDED",
+          "popover": "#1B1B1B",
+          "popover-foreground": "#EDEDED",
+          "primary": "#5555FF",
+          "primary-foreground": "#FFFFFF",
+          "secondary": "#242424",
+          "secondary-foreground": "#EDEDED",
+          "muted": "#242424",
+          "muted-foreground": "#A3A3A3",
+          "accent-foreground": "#FFFFFF",
+          "destructive": "#F87171",
+          "border": "#2A2A2A",
+          "input": "#2A2A2A",
+          "ring": "#8585FF",
+          "radius": "10px",
+          "sidebar": "#1B1B1B",
+          "sidebar-foreground": "#EDEDED",
+          "sidebar-primary": "#5555FF",
+          "sidebar-primary-foreground": "#FFFFFF",
+          "sidebar-accent": "#242424",
+          "sidebar-accent-foreground": "#EDEDED",
+          "sidebar-border": "#2A2A2A",
+          "sidebar-ring": "#8585FF"
+        }
+      },
+      "css": {
+        "@import \"@fontsource-variable/geist\"": {},
+        "@import \"@fontsource/caveat/latin-500.css\"": {},
+        "@import \"@fontsource/jetbrains-mono/latin-400.css\"": {},
+        "@import \"tw-animate-css\"": {},
+        "@utility border-edge": {
+          "border": "var(--edge)"
+        },
+        "@utility border-hairline": {
+          "border": "var(--hairline)"
+        },
+        "@utility border-card": {
+          "border": "var(--card-border)"
+        },
+        "@utility border-button": {
+          "border": "var(--button-border)"
+        },
+        "@utility border-input": {
+          "border": "var(--input-border)"
+        },
+        "@utility border-badge": {
+          "border": "var(--badge-border)"
+        },
+        "@utility border-segmented": {
+          "border": "var(--segmented-border)"
+        },
+        "@utility border-toast": {
+          "border": "var(--toast-border)"
+        },
+        "@utility border-sheet": {
+          "border": "var(--sheet-border)"
+        },
+        "@utility border-float": {
+          "border": "var(--float-border)"
+        },
+        "@utility border-panel": {
+          "border": "var(--panel-border)"
+        },
+        "@utility border-control": {
+          "border": "var(--control-edge)"
+        },
+        "@utility border-tabs-list": {
+          "border": "var(--tabs-list-border)"
+        },
+        "@utility border-tabs-active": {
+          "border": "var(--tabs-active-border)"
+        },
+        "@utility border-toggle": {
+          "border": "var(--toggle-border)"
+        },
+        "@utility border-toggle-group": {
+          "border": "var(--toggle-group-border)"
+        },
+        "@utility border-range": {
+          "border": "var(--range-border)"
+        },
+        "@utility border-thumb": {
+          "border": "var(--thumb-border)"
+        },
+        "@utility border-switch": {
+          "border": "var(--switch-border)"
+        },
+        "@utility border-switch-thumb": {
+          "border": "var(--switch-thumb-border)"
+        },
+        "@utility border-avatar": {
+          "border": "var(--avatar-ring)"
+        },
+        "@utility border-kbd": {
+          "border": "var(--kbd-border)"
+        },
+        "@utility border-page-active": {
+          "border": "var(--page-active-border)"
+        },
+        "@utility border-control-checked": {
+          "border": "var(--control-checked-edge)"
+        },
+        "@utility border-accordion-item": {
+          "border": "var(--accordion-item-border)"
+        },
+        "@utility font-badge": {
+          "font": "var(--badge-font)",
+          "letter-spacing": "var(--badge-track)",
+          "text-transform": "var(--badge-case)"
+        },
+        "@utility font-toast": {
+          "font": "var(--toast-font)"
+        },
+        "@utility font-segmented": {
+          "font": "var(--segmented-font)"
+        },
+        "@utility font-field-label": {
+          "font": "var(--field-label-font)",
+          "letter-spacing": "var(--field-label-track)",
+          "text-transform": "var(--field-label-case)"
+        },
+        "@utility font-input": {
+          "font": "var(--input-font)"
+        },
+        "@utility font-item": {
+          "font": "var(--item-font)"
+        },
+        "@utility font-float-title": {
+          "font": "var(--float-title-font)"
+        },
+        "@utility press": {
+          "transform": "var(--button-press)"
+        },
+        "@utility pad-button": {
+          "padding": "var(--button-padding)"
+        },
+        "@utility rule-b": {
+          "border-bottom": "var(--hairline)"
+        },
+        "@utility rule-t": {
+          "border-top": "var(--hairline)"
+        },
+        "@utility rule-accordion": {
+          "border-bottom": "var(--accordion-rule)"
+        },
+        "@utility rule-tabs-list": {
+          "border-bottom": "var(--tabs-list-rule)"
+        },
+        "@utility rule-tabs-active": {
+          "border-bottom": "var(--tabs-active-rule)"
+        },
+        "@utility border-alert": {
+          "border-inline": "var(--alert-rule-x)",
+          "border-block": "var(--alert-rule-y)"
+        },
+        "@utility t-display": {
+          "font": "var(--t-display)",
+          "letter-spacing": "var(--t-display-track)",
+          "text-transform": "var(--t-display-case)"
+        },
+        "@utility t-h1": {
+          "font": "var(--t-h1)",
+          "letter-spacing": "var(--t-h1-track)",
+          "text-transform": "var(--t-h1-case)"
+        },
+        "@utility t-h2": {
+          "font": "var(--t-h2)",
+          "letter-spacing": "var(--t-h2-track)",
+          "text-transform": "var(--t-h2-case)"
+        },
+        "@utility t-title": {
+          "font": "var(--t-title)",
+          "letter-spacing": "var(--t-title-track)",
+          "text-transform": "var(--t-title-case)"
+        },
+        "@utility t-body": {
+          "font": "var(--t-body)",
+          "letter-spacing": "var(--t-body-track)",
+          "text-transform": "var(--t-body-case)"
+        },
+        "@utility t-small": {
+          "font": "var(--t-small)",
+          "letter-spacing": "var(--t-small-track)",
+          "text-transform": "var(--t-small-case)"
+        },
+        "@utility t-ui": {
+          "font": "var(--t-ui)",
+          "letter-spacing": "var(--t-ui-track)",
+          "text-transform": "var(--t-ui-case)"
+        },
+        "@utility t-eyebrow": {
+          "font": "var(--t-eyebrow)",
+          "letter-spacing": "var(--t-eyebrow-track)",
+          "text-transform": "var(--t-eyebrow-case)"
+        },
+        "@utility t-hand": {
+          "font": "var(--t-hand)",
+          "letter-spacing": "var(--t-hand-track)",
+          "text-transform": "var(--t-hand-case)"
+        },
+        "@utility t-mono": {
+          "font": "var(--t-mono)",
+          "letter-spacing": "var(--t-mono-track)",
+          "text-transform": "var(--t-mono-case)"
+        },
+        "@layer base": {
+          ".sk-page": {
+            "background": "var(--paper)",
+            "color": "var(--ink)",
+            "font": "var(--t-body)",
+            "-webkit-font-smoothing": "antialiased",
+            "-moz-osx-font-smoothing": "grayscale"
+          },
+          ".sk-eyebrow": {
+            "font": "var(--t-eyebrow)",
+            "letter-spacing": "var(--t-eyebrow-track)",
+            "text-transform": "var(--t-eyebrow-case)",
+            "color": "var(--ink-soft)"
+          },
+          ".sk-soft": {
+            "color": "var(--ink-soft)"
+          },
+          ".sk-link": {
+            "color": "var(--accent-text)",
+            "text-decoration": "none"
+          },
+          ".sk-rule": {
+            "border": "0",
+            "border-top": "var(--hairline)",
+            "margin": "0"
+          },
+          ".sk-page :focus-visible": {
+            "outline": "var(--focus-ring)",
+            "outline-offset": "var(--focus-offset)"
+          },
+          "@media (hover: hover) and (pointer: fine)": {
+            ".sk-link:hover": {
+              "text-decoration": "underline",
+              "text-underline-offset": "3px"
+            }
+          }
+        }
+      },
+      "docs": "Quiet is in. Read DESIGN.md before building.\nFor components, add \"@style-kit\": \"https://styles.bernardyamoah.com/r/{name}.json\" to \"registries\" in components.json, then: npx shadcn@latest add @style-kit/button"
+    },
+    {
+      "name": "quiet-serif",
+      "type": "registry:style",
+      "title": "Quiet serif",
+      "description": "The quiet rules in Newsreader, on one long page, held together by a blue line and a pencil.",
+      "dependencies": [
+        "@fontsource-variable/newsreader",
+        "@fontsource/caveat",
+        "@fontsource/jetbrains-mono",
+        "@fontsource-variable/geist",
+        "motion@^14.9.0",
+        "tw-animate-css@^1.4.0"
+      ],
+      "files": [
+        {
+          "path": "motion/quiet-serif.ts",
+          "type": "registry:lib",
+          "target": "@lib/motion.ts"
+        },
+        {
+          "path": "docs/quiet-serif/DESIGN.md",
+          "type": "registry:file",
+          "target": "~/DESIGN.md"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-accent": "var(--accent)",
+          "color-accent-ink": "var(--accent-ink)",
+          "color-accent-text": "var(--accent-text)",
+          "color-accent-wash": "var(--accent-wash)",
+          "color-biro": "var(--biro)",
+          "color-control-line": "var(--control-line)",
+          "color-danger": "var(--danger)",
+          "color-ink": "var(--ink)",
+          "color-ink-faint": "var(--ink-faint)",
+          "color-ink-soft": "var(--ink-soft)",
+          "color-line": "var(--line)",
+          "color-live": "var(--live)",
+          "color-mark": "var(--mark)",
+          "color-mark-ink": "var(--mark-ink)",
+          "color-paper": "var(--paper)",
+          "color-pencil-body": "var(--pencil-body)",
+          "color-pencil-eraser": "var(--pencil-eraser)",
+          "color-pencil-facet": "var(--pencil-facet)",
+          "color-pencil-ferrule": "var(--pencil-ferrule)",
+          "color-pencil-wood": "var(--pencil-wood)",
+          "color-surface": "var(--surface)",
+          "color-switch-off": "var(--switch-off)",
+          "color-wash": "var(--wash)",
+          "font-display": "var(--f-display)",
+          "font-body": "var(--f-body)",
+          "font-ui": "var(--f-ui)",
+          "font-hand": "var(--f-hand)",
+          "font-mono": "var(--f-mono)",
+          "radius-sm": "var(--r-sm)",
+          "radius-md": "var(--r-md)",
+          "radius-lg": "var(--r-lg)",
+          "radius-pill": "var(--r-pill)",
+          "shadow-rest": "var(--shadow-rest)",
+          "shadow-lift": "var(--shadow-lift)",
+          "shadow-pressed": "var(--shadow-pressed)",
+          "shadow-sheet": "var(--shadow-sheet)",
+          "spacing-item": "var(--space-item)",
+          "spacing-gutter": "var(--space-gutter)",
+          "spacing-section": "var(--space-section)",
+          "container-measure": "var(--space-measure)",
+          "ease-out": "var(--ease-out)",
+          "ease-in-out": "var(--ease-in-out)",
+          "ease-drawer": "var(--ease-drawer)",
+          "ease-pen": "var(--ease-pen)",
+          "color-toast-bg": "var(--toast-bg)",
+          "color-toast-fg": "var(--toast-fg)",
+          "color-toast-action": "var(--toast-action)",
+          "color-segmented-track": "var(--segmented-track)",
+          "color-segmented-indicator": "var(--segmented-indicator)",
+          "color-segmented-indicator-fg": "var(--segmented-indicator-fg)",
+          "color-badge-bg": "var(--badge-bg)",
+          "color-badge-fg": "var(--badge-fg)",
+          "color-badge-neutral-bg": "var(--badge-neutral-bg)",
+          "color-badge-neutral-fg": "var(--badge-neutral-fg)",
+          "color-badge-accent-bg": "var(--badge-accent-bg)",
+          "color-badge-accent-fg": "var(--badge-accent-fg)",
+          "color-badge-live-bg": "var(--badge-live-bg)",
+          "color-badge-live-fg": "var(--badge-live-fg)",
+          "color-input-focus": "var(--input-focus)",
+          "color-scribble": "var(--scribble)",
+          "color-scribble-note": "var(--scribble-note)",
+          "color-scribble-underline": "var(--scribble-underline)",
+          "color-solid": "var(--solid)",
+          "color-solid-ink": "var(--solid-ink)",
+          "color-control-on": "var(--control-on)",
+          "color-control-on-ink": "var(--control-on-ink)",
+          "color-control-off": "var(--control-off)",
+          "color-float-bg": "var(--float-bg)",
+          "color-float-item-hover": "var(--float-item-hover)",
+          "color-tooltip-bg": "var(--tooltip-bg)",
+          "color-tooltip-fg": "var(--tooltip-fg)",
+          "color-panel-bg": "var(--panel-bg)",
+          "color-panel-head": "var(--panel-head)",
+          "color-alert-danger-bg": "var(--alert-danger-bg)",
+          "color-alert-danger-line": "var(--alert-danger-line)",
+          "color-tabs-list-bg": "var(--tabs-list-bg)",
+          "color-tabs-active-bg": "var(--tabs-active-bg)",
+          "color-tabs-active-fg": "var(--tabs-active-fg)",
+          "color-toggle-on": "var(--toggle-on)",
+          "color-toggle-group-bg": "var(--toggle-group-bg)",
+          "color-range-track": "var(--range-track)",
+          "color-range-fill": "var(--range-fill)",
+          "color-progress-fill": "var(--progress-fill)",
+          "color-thumb-bg": "var(--thumb-bg)",
+          "color-switch-thumb-bg": "var(--switch-thumb-bg)",
+          "color-avatar-bg": "var(--avatar-bg)",
+          "color-avatar-fg": "var(--avatar-fg)",
+          "color-kbd-bg": "var(--kbd-bg)",
+          "color-page-active-bg": "var(--page-active-bg)",
+          "color-page-active-fg": "var(--page-active-fg)",
+          "color-radio-on-bg": "var(--radio-on-bg)",
+          "color-radio-dot": "var(--radio-dot)",
+          "color-accordion-item-bg": "var(--accordion-item-bg)",
+          "color-chart-1": "var(--chart-1)",
+          "color-chart-2": "var(--chart-2)",
+          "color-chart-3": "var(--chart-3)",
+          "color-chart-4": "var(--chart-4)",
+          "color-chart-5": "var(--chart-5)",
+          "radius-button": "var(--button-radius)",
+          "radius-card": "var(--card-radius)",
+          "radius-input": "var(--input-radius)",
+          "radius-segmented": "var(--segmented-radius)",
+          "radius-toast": "var(--toast-radius)",
+          "radius-sheet": "var(--sheet-radius)",
+          "radius-sticker": "var(--sticker-radius)",
+          "radius-float": "var(--float-radius)",
+          "radius-float-item": "var(--float-item-radius)",
+          "radius-dialog": "var(--dialog-radius)",
+          "radius-panel": "var(--panel-radius)",
+          "radius-control": "var(--control-radius)",
+          "radius-tabs": "var(--tabs-radius)",
+          "radius-accordion-item": "var(--accordion-item-radius)",
+          "shadow-card": "var(--card-shadow)",
+          "shadow-button": "var(--button-shadow)",
+          "shadow-button-pressed": "var(--button-shadow-pressed)",
+          "shadow-input": "var(--input-shadow)",
+          "shadow-toast": "var(--toast-shadow)",
+          "shadow-segmented": "var(--segmented-shadow)",
+          "shadow-sheet-panel": "var(--sheet-shadow)",
+          "shadow-float": "var(--float-shadow)",
+          "shadow-panel": "var(--panel-shadow)",
+          "shadow-thumb": "var(--thumb-shadow)",
+          "shadow-switch-thumb": "var(--switch-thumb-shadow)",
+          "shadow-kbd": "var(--kbd-shadow)",
+          "shadow-tabs-active": "var(--tabs-active-shadow)",
+          "shadow-page-active": "var(--page-active-shadow)",
+          "shadow-accordion-item": "var(--accordion-item-shadow)",
+          "font-sans": "var(--f-body)",
+          "font-heading": "var(--f-display)"
+        },
+        "light": {
+          "paper": "#F7F7F7",
+          "surface": "#FFFFFF",
+          "wash": "#EFEFEF",
+          "ink": "#1F1F1F",
+          "ink-soft": "#6C6C6C",
+          "ink-faint": "#8F8F8F",
+          "line": "#E5E5E5",
+          "accent": "#2A2AF5",
+          "accent-text": "#2A2AF5",
+          "accent-ink": "#FFFFFF",
+          "accent-wash": "#ECEBFF",
+          "mark": "#2A2AF5",
+          "mark-ink": "#FFFFFF",
+          "live": "#22C55E",
+          "danger": "#C81E1E",
+          "biro": "#2A2AF5",
+          "pencil-body": "#1F1F1F",
+          "pencil-facet": "#3A3A3A",
+          "pencil-ferrule": "#D4D4D4",
+          "pencil-wood": "#EDE4D6",
+          "pencil-eraser": "#EFEFEF",
+          "solid": "#1F1F1F",
+          "solid-ink": "#F7F7F7",
+          "control-line": "#6C6C6C",
+          "switch-off": "#D4D4D4",
+          "f-display": "'Newsreader Variable', 'Newsreader', Georgia, serif",
+          "f-body": "'Newsreader Variable', 'Newsreader', Georgia, serif",
+          "f-hand": "'Caveat', cursive",
+          "f-mono": "'JetBrains Mono', ui-monospace, monospace",
+          "f-ui": "'Geist Variable', 'Geist', system-ui, sans-serif",
+          "t-display": "400 44px/1.05 var(--f-display)",
+          "t-display-track": "-1px",
+          "t-display-case": "none",
+          "t-h1": "400 34px/1.05 var(--f-display)",
+          "t-h1-track": "-0.6px",
+          "t-h1-case": "none",
+          "t-h2": "400 24px/1.35 var(--f-display)",
+          "t-h2-track": "-0.3px",
+          "t-h2-case": "none",
+          "t-title": "400 22px/1.25 var(--f-display)",
+          "t-title-track": "-0.3px",
+          "t-title-case": "none",
+          "t-body": "400 18px/1.55 var(--f-body)",
+          "t-body-track": "normal",
+          "t-body-case": "none",
+          "t-small": "400 16px/1.5 var(--f-body)",
+          "t-small-track": "normal",
+          "t-small-case": "none",
+          "t-ui": "500 16px/1 var(--f-ui)",
+          "t-ui-track": "normal",
+          "t-ui-case": "none",
+          "t-eyebrow": "400 11px/1 var(--f-mono)",
+          "t-eyebrow-track": "1.2px",
+          "t-eyebrow-case": "uppercase",
+          "t-hand": "500 18px/1 var(--f-hand)",
+          "t-hand-track": "normal",
+          "t-hand-case": "none",
+          "t-mono": "400 12px/1.4 var(--f-mono)",
+          "t-mono-track": "0.2px",
+          "t-mono-case": "none",
+          "space-item": "14px",
+          "space-gutter": "24px",
+          "space-section": "44px",
+          "space-measure": "470px",
+          "r-sm": "4px",
+          "r-md": "14px",
+          "r-lg": "18px",
+          "r-pill": "999px",
+          "edge": "1px solid var(--line)",
+          "hairline": "1px solid var(--line)",
+          "shadow-rest": "none",
+          "shadow-lift": "none",
+          "shadow-sheet": "0 18px 40px #0000001A, 0 2px 6px #0000000D",
+          "shadow-pressed": "none",
+          "card-border": "var(--hairline)",
+          "card-radius": "var(--r-md)",
+          "card-shadow": "var(--shadow-rest)",
+          "button-border": "0",
+          "button-radius": "var(--r-pill)",
+          "button-shadow": "none",
+          "button-padding": "12px 20px",
+          "button-press": "scale(0.97)",
+          "button-shadow-pressed": "var(--shadow-pressed)",
+          "toast-bg": "var(--surface)",
+          "toast-fg": "var(--ink)",
+          "toast-border": "var(--hairline)",
+          "toast-radius": "var(--r-sm)",
+          "toast-shadow": "none",
+          "toast-action": "var(--accent-text)",
+          "toast-font": "400 15px/1.35 var(--f-body)",
+          "segmented-track": "var(--wash)",
+          "segmented-border": "0",
+          "segmented-shadow": "none",
+          "segmented-indicator": "var(--surface)",
+          "segmented-indicator-fg": "var(--ink)",
+          "segmented-indicator-border": "var(--hairline)",
+          "segmented-radius": "6px",
+          "segmented-font": "500 13px/1 var(--f-ui)",
+          "sheet-radius": "22px",
+          "sheet-border": "var(--hairline)",
+          "sheet-shadow": "var(--shadow-sheet)",
+          "badge-font": "400 10px/1 var(--f-mono)",
+          "badge-case": "uppercase",
+          "badge-track": "1.2px",
+          "badge-border": "var(--hairline)",
+          "badge-bg": "transparent",
+          "badge-fg": "var(--ink-soft)",
+          "badge-neutral-bg": "var(--wash)",
+          "badge-neutral-fg": "var(--ink-soft)",
+          "badge-accent-bg": "var(--accent-wash)",
+          "badge-accent-fg": "var(--accent-text)",
+          "badge-live-bg": "transparent",
+          "badge-live-fg": "var(--ink)",
+          "field-label-font": "400 10px/1.2 var(--f-mono)",
+          "field-label-case": "uppercase",
+          "field-label-track": "1.2px",
+          "input-radius": "var(--r-sm)",
+          "input-border": "var(--hairline)",
+          "input-shadow": "none",
+          "input-focus": "var(--accent)",
+          "input-font": "400 17px/1.3 var(--f-body)",
+          "scribble": "var(--mark)",
+          "scribble-underline": "var(--mark)",
+          "scribble-note": "var(--ink-soft)",
+          "card-lift-y": "0px",
+          "segmented-motion": "200ms var(--ease-in-out)",
+          "sticker-radius": "6px",
+          "scribble-boil": "none",
+          "control-on": "var(--ink)",
+          "control-on-ink": "var(--paper)",
+          "control-off": "var(--switch-off)",
+          "control-edge": "1px solid var(--control-line)",
+          "control-radius": "4px",
+          "float-bg": "var(--surface)",
+          "float-border": "var(--hairline)",
+          "float-shadow": "var(--shadow-sheet)",
+          "float-radius": "var(--r-md)",
+          "float-item-radius": "var(--r-sm)",
+          "float-item-hover": "var(--wash)",
+          "float-title-font": "400 24px/1.2 var(--f-display)",
+          "item-font": "400 16px/1.35 var(--f-body)",
+          "dialog-radius": "var(--r-lg)",
+          "tooltip-bg": "var(--ink)",
+          "tooltip-fg": "var(--paper)",
+          "panel-bg": "transparent",
+          "panel-border": "0",
+          "panel-radius": "0",
+          "panel-shadow": "none",
+          "panel-pad": "0px",
+          "panel-head": "transparent",
+          "panel-gap": "0px",
+          "alert-rule-x": "0",
+          "alert-rule-y": "var(--hairline)",
+          "alert-danger-bg": "transparent",
+          "alert-danger-line": "var(--line)",
+          "tabs-list-bg": "transparent",
+          "tabs-list-border": "0",
+          "tabs-list-rule": "var(--hairline)",
+          "tabs-radius": "0",
+          "tabs-active-bg": "transparent",
+          "tabs-active-fg": "var(--ink)",
+          "tabs-active-border": "0",
+          "tabs-active-shadow": "none",
+          "tabs-active-rule": "1px solid var(--ink)",
+          "toggle-on": "var(--wash)",
+          "toggle-border": "0",
+          "toggle-group-bg": "transparent",
+          "toggle-group-border": "var(--hairline)",
+          "range-track": "var(--line)",
+          "range-border": "0",
+          "range-h": "2px",
+          "range-fill": "var(--ink)",
+          "progress-fill": "var(--ink)",
+          "progress-h": "2px",
+          "thumb-size": "14px",
+          "thumb-bg": "var(--ink)",
+          "thumb-border": "0",
+          "thumb-shadow": "none",
+          "switch-w": "36px",
+          "switch-h": "20px",
+          "switch-thumb": "16px",
+          "switch-border": "0",
+          "switch-thumb-bg": "var(--paper)",
+          "switch-thumb-border": "0",
+          "switch-thumb-shadow": "0 1px 2px #00000026",
+          "avatar-bg": "var(--wash)",
+          "avatar-fg": "var(--ink-soft)",
+          "avatar-ring": "2px solid var(--paper)",
+          "kbd-bg": "var(--wash)",
+          "kbd-border": "var(--hairline)",
+          "kbd-shadow": "none",
+          "page-active-bg": "transparent",
+          "page-active-fg": "var(--ink)",
+          "page-active-border": "1px solid var(--ink)",
+          "page-active-shadow": "none",
+          "control-size": "18px",
+          "control-checked-edge": "1px solid var(--ink)",
+          "radio-on-bg": "var(--surface)",
+          "radio-dot": "var(--ink)",
+          "switch-pad": "2px",
+          "switch-travel": "16px",
+          "accordion-gap": "0px",
+          "accordion-item-bg": "transparent",
+          "accordion-item-border": "0",
+          "accordion-item-radius": "0",
+          "accordion-item-shadow": "none",
+          "accordion-pad": "0px",
+          "accordion-rule": "var(--hairline)",
+          "chart-1": "var(--ink)",
+          "chart-2": "#6B6B6B",
+          "chart-3": "#9A9A9A",
+          "chart-4": "#C4C4C4",
+          "chart-5": "var(--accent)",
+          "focus-ring": "2px solid var(--accent)",
+          "focus-offset": "3px",
+          "skullet-base": "#1F1F1F0F",
+          "skullet-highlight": "#1F1F1F06",
+          "skullet-radius": "4px",
+          "ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "ease-pen": "cubic-bezier(0.55, 0, 0.85, 0.6)",
+          "dur-enter": "500ms",
+          "dur-press": "120ms",
+          "dur-release": "160ms",
+          "dur-fast": "150ms",
+          "dur-base": "200ms",
+          "dur-move": "240ms",
+          "dur-surface": "360ms",
+          "ease-in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
+          "ease-drawer": "cubic-bezier(0.32, 0.72, 0, 1)",
+          "spring-drop": "linear(0, 0.053, 0.158, 0.292, 0.418, 0.533, 0.633, 0.717, 0.786, 0.843, 0.885, 0.917, 0.941, 0.959, 0.972, 0.981, 0.988, 0.992, 0.995, 0.997, 0.999, 1, 1, 1, 1)",
+          "spring-drop-dur": "389ms",
+          "spring-release": "linear(0, 0.081, 0.227, 0.401, 0.563, 0.692, 0.799, 0.878, 0.93, 0.967, 0.99, 1.002, 1.008, 1.01, 1.01, 1.009, 1.007, 1.005, 1.004, 1.003, 1.002, 1.001, 1, 1, 1)",
+          "spring-release-dur": "401ms",
+          "spring-pencil": "linear(0, 0.068, 0.195, 0.341, 0.477, 0.594, 0.687, 0.763, 0.823, 0.867, 0.902, 0.928, 0.947, 0.961, 0.972, 0.979, 0.985, 0.989, 0.992, 0.994, 0.996, 0.997, 0.998, 0.998, 1)",
+          "spring-pencil-dur": "642ms",
+          "background": "#F7F7F7",
+          "foreground": "#1F1F1F",
+          "card": "#FFFFFF",
+          "card-foreground": "#1F1F1F",
+          "popover": "#FFFFFF",
+          "popover-foreground": "#1F1F1F",
+          "primary": "#2A2AF5",
+          "primary-foreground": "#FFFFFF",
+          "secondary": "#EFEFEF",
+          "secondary-foreground": "#1F1F1F",
+          "muted": "#EFEFEF",
+          "muted-foreground": "#6C6C6C",
+          "accent-foreground": "#FFFFFF",
+          "destructive": "#C81E1E",
+          "border": "#E5E5E5",
+          "input": "#E5E5E5",
+          "ring": "#2A2AF5",
+          "radius": "14px",
+          "sidebar": "#FFFFFF",
+          "sidebar-foreground": "#1F1F1F",
+          "sidebar-primary": "#2A2AF5",
+          "sidebar-primary-foreground": "#FFFFFF",
+          "sidebar-accent": "#EFEFEF",
+          "sidebar-accent-foreground": "#1F1F1F",
+          "sidebar-border": "#E5E5E5",
+          "sidebar-ring": "#2A2AF5"
+        },
+        "dark": {
+          "paper": "#121212",
+          "surface": "#1B1B1B",
+          "wash": "#242424",
+          "ink": "#EDEDED",
+          "ink-soft": "#A3A3A3",
+          "ink-faint": "#737373",
+          "line": "#2A2A2A",
+          "accent": "#5555FF",
+          "accent-text": "#8585FF",
+          "accent-wash": "#1D1D3D",
+          "live": "#4ADE80",
+          "mark": "#7878FF",
+          "mark-ink": "#0E0E2A",
+          "danger": "#F87171",
+          "biro": "#5555FF",
+          "pencil-body": "#2E2E2E",
+          "pencil-facet": "#3D3D3D",
+          "pencil-ferrule": "#8F8F8F",
+          "pencil-wood": "#CDBFA6",
+          "pencil-eraser": "#2A2A2A",
+          "solid": "#EDEDED",
+          "solid-ink": "#121212",
+          "control-line": "#A3A3A3",
+          "switch-off": "#6B6B6B",
+          "shadow-sheet": "0 18px 40px #00000099, 0 2px 6px #00000066",
+          "skullet-base": "#EDEDED1F",
+          "skullet-highlight": "#EDEDED0F",
+          "edge": "1px solid var(--line)",
+          "hairline": "1px solid var(--line)",
+          "card-border": "var(--hairline)",
+          "toast-bg": "var(--surface)",
+          "toast-fg": "var(--ink)",
+          "toast-border": "var(--hairline)",
+          "toast-action": "var(--accent-text)",
+          "segmented-track": "var(--wash)",
+          "segmented-indicator": "var(--surface)",
+          "segmented-indicator-fg": "var(--ink)",
+          "segmented-indicator-border": "var(--hairline)",
+          "sheet-border": "var(--hairline)",
+          "sheet-shadow": "var(--shadow-sheet)",
+          "badge-border": "var(--hairline)",
+          "badge-fg": "var(--ink-soft)",
+          "badge-neutral-bg": "var(--wash)",
+          "badge-neutral-fg": "var(--ink-soft)",
+          "badge-accent-bg": "var(--accent-wash)",
+          "badge-accent-fg": "var(--accent-text)",
+          "badge-live-fg": "var(--ink)",
+          "input-border": "var(--hairline)",
+          "input-focus": "var(--accent)",
+          "scribble": "var(--mark)",
+          "scribble-underline": "var(--mark)",
+          "scribble-note": "var(--ink-soft)",
+          "control-on": "var(--ink)",
+          "control-on-ink": "var(--paper)",
+          "control-off": "var(--switch-off)",
+          "control-edge": "1px solid var(--control-line)",
+          "float-bg": "var(--surface)",
+          "float-border": "var(--hairline)",
+          "float-shadow": "var(--shadow-sheet)",
+          "float-item-hover": "var(--wash)",
+          "tooltip-bg": "var(--ink)",
+          "tooltip-fg": "var(--paper)",
+          "alert-rule-y": "var(--hairline)",
+          "alert-danger-line": "var(--line)",
+          "tabs-list-rule": "var(--hairline)",
+          "tabs-active-fg": "var(--ink)",
+          "tabs-active-rule": "1px solid var(--ink)",
+          "toggle-on": "var(--wash)",
+          "toggle-group-border": "var(--hairline)",
+          "range-track": "var(--line)",
+          "range-fill": "var(--ink)",
+          "progress-fill": "var(--ink)",
+          "thumb-bg": "var(--ink)",
+          "switch-thumb-bg": "var(--paper)",
+          "avatar-bg": "var(--wash)",
+          "avatar-fg": "var(--ink-soft)",
+          "avatar-ring": "2px solid var(--paper)",
+          "kbd-bg": "var(--wash)",
+          "kbd-border": "var(--hairline)",
+          "page-active-fg": "var(--ink)",
+          "page-active-border": "1px solid var(--ink)",
+          "control-checked-edge": "1px solid var(--ink)",
+          "radio-on-bg": "var(--surface)",
+          "radio-dot": "var(--ink)",
+          "accordion-rule": "var(--hairline)",
+          "chart-1": "var(--ink)",
+          "chart-5": "var(--accent)",
+          "focus-ring": "2px solid var(--accent)",
+          "background": "#121212",
+          "foreground": "#EDEDED",
+          "card": "#1B1B1B",
+          "card-foreground": "#EDEDED",
+          "popover": "#1B1B1B",
+          "popover-foreground": "#EDEDED",
+          "primary": "#5555FF",
+          "primary-foreground": "#FFFFFF",
+          "secondary": "#242424",
+          "secondary-foreground": "#EDEDED",
+          "muted": "#242424",
+          "muted-foreground": "#A3A3A3",
+          "accent-foreground": "#FFFFFF",
+          "destructive": "#F87171",
+          "border": "#2A2A2A",
+          "input": "#2A2A2A",
+          "ring": "#8585FF",
+          "radius": "14px",
+          "sidebar": "#1B1B1B",
+          "sidebar-foreground": "#EDEDED",
+          "sidebar-primary": "#5555FF",
+          "sidebar-primary-foreground": "#FFFFFF",
+          "sidebar-accent": "#242424",
+          "sidebar-accent-foreground": "#EDEDED",
+          "sidebar-border": "#2A2A2A",
+          "sidebar-ring": "#8585FF"
+        }
+      },
+      "css": {
+        "@import \"@fontsource-variable/newsreader\"": {},
+        "@import \"@fontsource/caveat/latin-500.css\"": {},
+        "@import \"@fontsource/jetbrains-mono/latin-400.css\"": {},
+        "@import \"@fontsource-variable/geist\"": {},
+        "@import \"tw-animate-css\"": {},
+        "@utility border-edge": {
+          "border": "var(--edge)"
+        },
+        "@utility border-hairline": {
+          "border": "var(--hairline)"
+        },
+        "@utility border-card": {
+          "border": "var(--card-border)"
+        },
+        "@utility border-button": {
+          "border": "var(--button-border)"
+        },
+        "@utility border-input": {
+          "border": "var(--input-border)"
+        },
+        "@utility border-badge": {
+          "border": "var(--badge-border)"
+        },
+        "@utility border-segmented": {
+          "border": "var(--segmented-border)"
+        },
+        "@utility border-toast": {
+          "border": "var(--toast-border)"
+        },
+        "@utility border-sheet": {
+          "border": "var(--sheet-border)"
+        },
+        "@utility border-float": {
+          "border": "var(--float-border)"
+        },
+        "@utility border-panel": {
+          "border": "var(--panel-border)"
+        },
+        "@utility border-control": {
+          "border": "var(--control-edge)"
+        },
+        "@utility border-tabs-list": {
+          "border": "var(--tabs-list-border)"
+        },
+        "@utility border-tabs-active": {
+          "border": "var(--tabs-active-border)"
+        },
+        "@utility border-toggle": {
+          "border": "var(--toggle-border)"
+        },
+        "@utility border-toggle-group": {
+          "border": "var(--toggle-group-border)"
+        },
+        "@utility border-range": {
+          "border": "var(--range-border)"
+        },
+        "@utility border-thumb": {
+          "border": "var(--thumb-border)"
+        },
+        "@utility border-switch": {
+          "border": "var(--switch-border)"
+        },
+        "@utility border-switch-thumb": {
+          "border": "var(--switch-thumb-border)"
+        },
+        "@utility border-avatar": {
+          "border": "var(--avatar-ring)"
+        },
+        "@utility border-kbd": {
+          "border": "var(--kbd-border)"
+        },
+        "@utility border-page-active": {
+          "border": "var(--page-active-border)"
+        },
+        "@utility border-control-checked": {
+          "border": "var(--control-checked-edge)"
+        },
+        "@utility border-accordion-item": {
+          "border": "var(--accordion-item-border)"
+        },
+        "@utility font-badge": {
+          "font": "var(--badge-font)",
+          "letter-spacing": "var(--badge-track)",
+          "text-transform": "var(--badge-case)"
+        },
+        "@utility font-toast": {
+          "font": "var(--toast-font)"
+        },
+        "@utility font-segmented": {
+          "font": "var(--segmented-font)"
+        },
+        "@utility font-field-label": {
+          "font": "var(--field-label-font)",
+          "letter-spacing": "var(--field-label-track)",
+          "text-transform": "var(--field-label-case)"
+        },
+        "@utility font-input": {
+          "font": "var(--input-font)"
+        },
+        "@utility font-item": {
+          "font": "var(--item-font)"
+        },
+        "@utility font-float-title": {
+          "font": "var(--float-title-font)"
+        },
+        "@utility press": {
+          "transform": "var(--button-press)"
+        },
+        "@utility pad-button": {
+          "padding": "var(--button-padding)"
+        },
+        "@utility rule-b": {
+          "border-bottom": "var(--hairline)"
+        },
+        "@utility rule-t": {
+          "border-top": "var(--hairline)"
+        },
+        "@utility rule-accordion": {
+          "border-bottom": "var(--accordion-rule)"
+        },
+        "@utility rule-tabs-list": {
+          "border-bottom": "var(--tabs-list-rule)"
+        },
+        "@utility rule-tabs-active": {
+          "border-bottom": "var(--tabs-active-rule)"
+        },
+        "@utility border-alert": {
+          "border-inline": "var(--alert-rule-x)",
+          "border-block": "var(--alert-rule-y)"
+        },
+        "@utility t-display": {
+          "font": "var(--t-display)",
+          "letter-spacing": "var(--t-display-track)",
+          "text-transform": "var(--t-display-case)"
+        },
+        "@utility t-h1": {
+          "font": "var(--t-h1)",
+          "letter-spacing": "var(--t-h1-track)",
+          "text-transform": "var(--t-h1-case)"
+        },
+        "@utility t-h2": {
+          "font": "var(--t-h2)",
+          "letter-spacing": "var(--t-h2-track)",
+          "text-transform": "var(--t-h2-case)"
+        },
+        "@utility t-title": {
+          "font": "var(--t-title)",
+          "letter-spacing": "var(--t-title-track)",
+          "text-transform": "var(--t-title-case)"
+        },
+        "@utility t-body": {
+          "font": "var(--t-body)",
+          "letter-spacing": "var(--t-body-track)",
+          "text-transform": "var(--t-body-case)"
+        },
+        "@utility t-small": {
+          "font": "var(--t-small)",
+          "letter-spacing": "var(--t-small-track)",
+          "text-transform": "var(--t-small-case)"
+        },
+        "@utility t-ui": {
+          "font": "var(--t-ui)",
+          "letter-spacing": "var(--t-ui-track)",
+          "text-transform": "var(--t-ui-case)"
+        },
+        "@utility t-eyebrow": {
+          "font": "var(--t-eyebrow)",
+          "letter-spacing": "var(--t-eyebrow-track)",
+          "text-transform": "var(--t-eyebrow-case)"
+        },
+        "@utility t-hand": {
+          "font": "var(--t-hand)",
+          "letter-spacing": "var(--t-hand-track)",
+          "text-transform": "var(--t-hand-case)"
+        },
+        "@utility t-mono": {
+          "font": "var(--t-mono)",
+          "letter-spacing": "var(--t-mono-track)",
+          "text-transform": "var(--t-mono-case)"
+        },
+        "@layer base": {
+          ".sk-page": {
+            "background": "var(--paper)",
+            "color": "var(--ink)",
+            "font": "var(--t-body)",
+            "-webkit-font-smoothing": "antialiased",
+            "-moz-osx-font-smoothing": "grayscale"
+          },
+          ".sk-eyebrow": {
+            "font": "var(--t-eyebrow)",
+            "letter-spacing": "var(--t-eyebrow-track)",
+            "text-transform": "var(--t-eyebrow-case)",
+            "color": "var(--ink-soft)"
+          },
+          ".sk-soft": {
+            "color": "var(--ink-soft)"
+          },
+          ".sk-link": {
+            "color": "var(--accent-text)",
+            "text-decoration": "none"
+          },
+          ".sk-rule": {
+            "border": "0",
+            "border-top": "var(--hairline)",
+            "margin": "0"
+          },
+          ".sk-page :focus-visible": {
+            "outline": "var(--focus-ring)",
+            "outline-offset": "var(--focus-offset)"
+          },
+          "@media (hover: hover) and (pointer: fine)": {
+            ".sk-link:hover": {
+              "text-decoration": "underline",
+              "text-underline-offset": "3px"
+            }
+          }
+        }
+      },
+      "docs": "Quiet serif is in. Read DESIGN.md before building.\nFor components, add \"@style-kit\": \"https://styles.bernardyamoah.com/r/{name}.json\" to \"registries\" in components.json, then: npx shadcn@latest add @style-kit/button"
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "The one thing on a screen you want people to do.",
+      "dependencies": [
+        "cn",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A thing you can pick up: a project, a subscription, a note.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "A label, the control, a line of help, and the error that replaces it.",
+      "dependencies": [
+        "cn",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/field.tsx"
+        },
+        {
+          "path": "registry/ui/label.tsx",
+          "type": "registry:ui",
+          "target": "@ui/label.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A text field in the style’s shape.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "A label in the style’s field-label type.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/label.tsx",
+          "type": "registry:ui",
+          "target": "@ui/label.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A word of status: new, draft, picked, online.",
+      "dependencies": [
+        "cn",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/badge.tsx",
+          "type": "registry:ui",
+          "target": "@ui/badge.tsx"
+        },
+        {
+          "path": "registry/ui/badge.css",
+          "type": "registry:ui",
+          "target": "@ui/badge.css"
+        }
+      ]
+    },
+    {
+      "name": "segmented",
+      "type": "registry:ui",
+      "title": "Segmented",
+      "description": "Two to four choices, one on.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/segmented.tsx",
+          "type": "registry:ui",
+          "target": "@ui/segmented.tsx"
+        },
+        {
+          "path": "registry/ui/segmented.css",
+          "type": "registry:ui",
+          "target": "@ui/segmented.css"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Slides in from an edge; from the bottom, a bottom sheet on phones and a dialog on wider screens.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/sheet.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sheet.tsx"
+        },
+        {
+          "path": "registry/ui/sheet.css",
+          "type": "registry:ui",
+          "target": "@ui/sheet.css"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "A short note that something worked, with one way to undo it.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/toast.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toast.tsx"
+        },
+        {
+          "path": "registry/ui/toast.css",
+          "type": "registry:ui",
+          "target": "@ui/toast.css"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "shadcn's block, or the shape of what's coming, drawn by skullet from the real layout.",
+      "dependencies": [
+        "cn",
+        "skullet"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "@ui/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "line",
+      "type": "registry:ui",
+      "title": "Line & stops",
+      "description": "A line down the margin, inked to where you are, with a pencil.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/line.tsx",
+          "type": "registry:ui",
+          "target": "@ui/line.tsx"
+        },
+        {
+          "path": "registry/ui/line.css",
+          "type": "registry:ui",
+          "target": "@ui/line.css"
+        }
+      ]
+    },
+    {
+      "name": "sticker",
+      "type": "registry:ui",
+      "title": "Sticker",
+      "description": "A sticky note in one of the six colours, slightly tilted.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/sticker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sticker.tsx"
+        },
+        {
+          "path": "registry/ui/sticker.css",
+          "type": "registry:ui",
+          "target": "@ui/sticker.css"
+        }
+      ]
+    },
+    {
+      "name": "scribble",
+      "type": "registry:ui",
+      "title": "Scribble",
+      "description": "A hand-drawn circle or underline, with an optional note.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/scribble.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scribble.tsx"
+        },
+        {
+          "path": "registry/ui/scribble.css",
+          "type": "registry:ui",
+          "target": "@ui/scribble.css"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Questions that open one at a time.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/accordion.tsx",
+          "type": "registry:ui",
+          "target": "@ui/accordion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert dialog",
+      "description": "Asks before something can’t be undone.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://styles.bernardyamoah.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/alert-dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/alert-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Something to know, in the page.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/alert.tsx",
+          "type": "registry:ui",
+          "target": "@ui/alert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect ratio",
+      "description": "Keeps media to a shape.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/aspect-ratio.tsx",
+          "type": "registry:ui",
+          "target": "@ui/aspect-ratio.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A person, as a picture or initials.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Where this page sits.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/breadcrumb.tsx",
+          "type": "registry:ui",
+          "target": "@ui/breadcrumb.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button group",
+      "description": "Buttons that belong together.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://styles.bernardyamoah.com/r/separator.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/button-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Pick a date.",
+      "dependencies": [
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0",
+        "react-day-picker@^10.0.2"
+      ],
+      "registryDependencies": [
+        "https://styles.bernardyamoah.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/calendar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Swipe through a few things.",
+      "dependencies": [
+        "cn@^0.5.2",
+        "embla-carousel-react@^8.6.0",
+        "lucide-react@^1.67.0"
+      ],
+      "registryDependencies": [
+        "https://styles.bernardyamoah.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/carousel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/carousel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Numbers over time, with Recharts.",
+      "dependencies": [
+        "cn@^0.5.2",
+        "recharts@^3.8.0"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Yes or no, for one thing.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Show more, in place.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/collapsible.tsx",
+          "type": "registry:ui",
+          "target": "@ui/collapsible.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A select you can type into.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "registryDependencies": [
+        "https://styles.bernardyamoah.com/r/button.json",
+        "https://styles.bernardyamoah.com/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/combobox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/combobox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "Search, then act.",
+      "dependencies": [
+        "cmdk@^1.1.1",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "registryDependencies": [
+        "https://styles.bernardyamoah.com/r/dialog.json",
+        "https://styles.bernardyamoah.com/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/command.tsx",
+          "type": "registry:ui",
+          "target": "@ui/command.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context menu",
+      "description": "Actions on right-click.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/context-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A short task over the page.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "registryDependencies": [
+        "https://styles.bernardyamoah.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel from the edge you can drag.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/drawer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown menu",
+      "description": "A short list of actions.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "What to show when there’s nothing yet.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/empty.tsx",
+          "type": "registry:ui",
+          "target": "@ui/empty.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover card",
+      "description": "A preview on hover.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/hover-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/hover-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input group",
+      "description": "An input with things around it.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://styles.bernardyamoah.com/r/button.json",
+        "https://styles.bernardyamoah.com/r/input.json",
+        "https://styles.bernardyamoah.com/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/input-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input otp",
+      "description": "A one-time code, a box per digit.",
+      "dependencies": [
+        "cn@^0.5.2",
+        "input-otp@^1.5.0",
+        "lucide-react@^1.67.0"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/input-otp.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input-otp.tsx"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "A row with a title, a line and actions.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://styles.bernardyamoah.com/r/separator.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/item.tsx",
+          "type": "registry:ui",
+          "target": "@ui/item.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A key to press.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/kbd.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kbd.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "Menus along the top, like a desktop app.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "registryDependencies": [
+        "https://styles.bernardyamoah.com/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/menubar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/menubar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native select",
+      "description": "The browser’s own select, styled.",
+      "dependencies": [
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/native-select.tsx",
+          "type": "registry:ui",
+          "target": "@ui/native-select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation menu",
+      "description": "Site links with panels.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/navigation-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Pages of results.",
+      "dependencies": [
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "registryDependencies": [
+        "https://styles.bernardyamoah.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/pagination.tsx",
+          "type": "registry:ui",
+          "target": "@ui/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A small panel by its trigger.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/popover.tsx",
+          "type": "registry:ui",
+          "target": "@ui/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "How far along.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/progress.tsx",
+          "type": "registry:ui",
+          "target": "@ui/progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio group",
+      "description": "One choice from a few.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Panels you drag to size.",
+      "dependencies": [
+        "cn@^0.5.2",
+        "react-resizable-panels@^4.17.0"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/resizable.tsx",
+          "type": "registry:ui",
+          "target": "@ui/resizable.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll area",
+      "description": "A scrolling box with a quiet bar.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/scroll-area.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scroll-area.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Pick one from a list.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/select.tsx",
+          "type": "registry:ui",
+          "target": "@ui/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A line between things.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/separator.tsx",
+          "type": "registry:ui",
+          "target": "@ui/separator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "An app’s side navigation.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "registryDependencies": [
+        "https://styles.bernardyamoah.com/r/button.json",
+        "https://styles.bernardyamoah.com/r/input.json",
+        "https://styles.bernardyamoah.com/r/separator.json",
+        "https://styles.bernardyamoah.com/r/sheet.json",
+        "https://styles.bernardyamoah.com/r/skeleton.json",
+        "https://styles.bernardyamoah.com/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/sidebar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sidebar.tsx"
+        },
+        {
+          "path": "registry/hooks/use-mobile.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-mobile.ts"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "A value along a range.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/slider.tsx",
+          "type": "registry:ui",
+          "target": "@ui/slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Sonner",
+      "description": "Emil Kowalski’s toasts.",
+      "dependencies": [
+        "lucide-react@^1.67.0",
+        "next-themes@^0.4.6",
+        "sonner@^2.0.8"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/sonner.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sonner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Busy, for a moment.",
+      "dependencies": [
+        "cn@^0.5.2",
+        "lucide-react@^1.67.0"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/spinner.tsx",
+          "type": "registry:ui",
+          "target": "@ui/spinner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "On or off, right away.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/switch.tsx",
+          "type": "registry:ui",
+          "target": "@ui/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Rows and columns.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Views of the same thing.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tabs.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Longer text.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/textarea.tsx",
+          "type": "registry:ui",
+          "target": "@ui/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle group",
+      "description": "A few toggles, one or many on.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://styles.bernardyamoah.com/r/toggle.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/toggle-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toggle-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays pressed.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/toggle.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A name for an icon.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tooltip.tsx"
+        }
+      ]
+    }
+  ]
+}

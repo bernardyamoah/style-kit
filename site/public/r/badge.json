@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "title": "Badge",
+  "description": "A word of status: new, draft, picked, online.",
+  "dependencies": [
+    "cn",
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/badge.tsx",
+      "content": "import { cloneElement, isValidElement } from 'react'\nimport type { ComponentProps, ReactElement } from 'react'\nimport { cva } from 'class-variance-authority'\nimport type { VariantProps } from 'class-variance-authority'\nimport { cn } from 'cn'\nimport './badge.css'\n\n// shadcn's Badge, in the style's tokens: a word of status, read rather than\n// clicked. One extra variant, \"live\": a dot that pulses once, announced politely.\n\nconst badgeVariants = cva(\n  'group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1.5 overflow-hidden whitespace-nowrap px-[11px] py-[5px] rounded-pill font-badge border-badge ' +\n    'focus-visible:[outline:var(--focus-ring)] focus-visible:outline-offset-(--focus-offset) [&>svg]:pointer-events-none [&>svg]:size-3!',\n  {\n    variants: {\n      variant: {\n        default: 'bg-badge-accent-bg text-badge-accent-fg',\n        secondary: 'bg-badge-bg text-badge-fg',\n        destructive: 'bg-[color-mix(in_oklab,var(--danger),transparent_88%)] text-danger',\n        outline: 'bg-badge-neutral-bg text-badge-neutral-fg',\n        ghost: 'border-transparent bg-transparent text-ink-soft',\n        link: 'border-transparent bg-transparent px-0 text-accent-text underline underline-offset-4',\n        live: 'bg-badge-live-bg text-badge-live-fg',\n      },\n    },\n    defaultVariants: { variant: 'default' },\n  },\n)\n\ntype BadgeProps = ComponentProps<'span'> &\n  VariantProps<typeof badgeVariants> & {\n    /** Render as another element, shadcn's Base UI way: render={<a href=\"/\" />} */\n    render?: ReactElement\n    /** Or the Radix way: the child becomes the badge */\n    asChild?: boolean\n  }\n\nfunction Badge({ className, variant = 'default', render, asChild = false, children, ...props }: BadgeProps) {\n  const live = variant === 'live'\n  const shared = { 'data-slot': 'badge', 'data-variant': variant, ...(live ? { role: 'status', 'aria-live': 'polite' as const } : {}), ...props }\n  const classes = cn(badgeVariants({ variant }), className)\n  const content = (\n    <>\n      {live && <span className=\"sk-badge__dot size-[7px] rounded-full bg-live\" aria-hidden=\"true\" />}\n      {children}\n    </>\n  )\n  const target = render ?? (asChild && isValidElement(children) ? children : null)\n  if (isValidElement(target)) {\n    const t = target as ReactElement<{ className?: string; children?: unknown }>\n    return cloneElement(t, { ...shared, className: cn(classes, t.props.className), children: render ? (children ? content : t.props.children) : t.props.children } as object)\n  }\n  return (\n    <span className={classes} {...shared}>\n      {content}\n    </span>\n  )\n}\n\nexport { Badge, badgeVariants }\n",
+      "type": "registry:ui",
+      "target": "@ui/badge.tsx"
+    },
+    {
+      "path": "registry/ui/badge.css",
+      "content": "/* The live dot pulses once when it appears; it never loops. */\n.sk-badge__dot {\n  animation: sk-badge-pulse 600ms var(--ease-out) 1;\n}\n\n@keyframes sk-badge-pulse {\n  from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--live), transparent 40%); }\n  to { box-shadow: 0 0 0 6px transparent; }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .sk-badge__dot { animation: none; }\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/badge.css"
+    }
+  ],
+  "type": "registry:ui"
+}

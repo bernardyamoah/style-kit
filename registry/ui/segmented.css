@@ -1,0 +1,13 @@
+/* The clip slides to the chosen option. Arrow-key changes (data-instant) and
+   reduced motion skip the slide. */
+.sk-segmented__active {
+  transition: clip-path var(--segmented-motion, 200ms var(--ease-in-out));
+}
+
+.sk-segmented__active[data-instant] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-segmented__active { transition: none; }
+}

@@ -1,0 +1,107 @@
+.sk-line {
+  --rail-x: 13px;
+  --pad: 54px;
+  position: relative;
+  padding-left: var(--pad);
+}
+
+/* with a label, the line moves right to leave the margin for it */
+.sk-line--labelled {
+  --rail-x: 76px;
+  --pad: 117px;
+}
+
+.sk-line__rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--rail-x) - 1px);
+  width: 2px;
+}
+
+/* inked part: a full-height bar scaled from the top, so only transform animates */
+.sk-line__inked {
+  position: absolute;
+  inset: 0;
+  background: var(--mark);
+  border-radius: 2px;
+  transform-origin: top;
+  transform: scaleY(var(--progress));
+  transition: transform var(--spring-pencil-dur, 640ms) var(--spring-pencil, var(--ease-out));
+}
+
+.sk-line__ahead {
+  position: absolute;
+  inset: 0;
+  left: 0.2px;
+  width: 1.6px;
+  background: repeating-linear-gradient(to bottom, var(--mark) 0 6px, transparent 6px 12px);
+  mask: linear-gradient(to bottom, transparent calc(var(--progress) * 100%), #000 calc(var(--progress) * 100%));
+}
+
+.sk-line__pencil {
+  position: absolute;
+  top: 0;
+  left: calc(var(--rail-x) - 11px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* the tip sits at the progress point, but the pencil never pokes out above the line */
+  transform: translateY(max(0px, calc(var(--progress) * var(--line-h) - 120px)));
+  transition: transform var(--spring-pencil-dur, 640ms) var(--spring-pencil, var(--ease-out));
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sk-line__label {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 46px;
+  width: 56px;
+  font: var(--t-hand);
+  font-size: 15px;
+  line-height: 1;
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+.sk-pencil { display: block; }
+
+.sk-line__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sk-line__item {
+  position: relative;
+  padding: 24px 0;
+  border-bottom: var(--hairline);
+}
+
+.sk-line__stop {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--rail-x) - 13px - var(--pad));
+  top: 22px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--mark);
+  background: var(--paper);
+  color: var(--mark);
+  font: 400 11px/1 var(--f-mono);
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+.sk-line__stop[data-passed] {
+  background: var(--mark);
+  color: var(--mark-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-line__inked,
+  .sk-line__pencil { transition: none; }
+}

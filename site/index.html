@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-style="quiet" data-mode="auto">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F7F7F7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
+    <title>style-kit · Bernard's design system</title>
+    <meta name="description" content="Three styles, one set of components: desk, quiet and quiet serif. Tokens, components, rules and a Pencil kit." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // set the style and mode before the first paint, so nothing flashes
+      try {
+        const q = new URLSearchParams(location.search), h = document.documentElement
+        const pick = (v, ok, d) => (ok.includes(v) ? v : d)
+        h.dataset.mode = pick(q.get('mode') || localStorage.getItem('sk:mode'), ['light', 'dark', 'auto'], 'auto')
+        h.dataset.style = pick(q.get('style') || localStorage.getItem('sk:style'), ['desk', 'quiet', 'quiet-serif'], 'quiet-serif')
+      } catch {}
+    </script>
+  </head>
+  <body class="sk-page">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

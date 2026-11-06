@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "Yes or no, for one thing.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0",
+    "cn@^0.5.2",
+    "lucide-react@^1.67.0"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/checkbox.tsx",
+      "content": "\"use client\"\n\n// shadcn/ui's checkbox (MIT, shadcn), in style-kit's tokens. Imported by scripts/import-shadcn.mjs.\n\nimport { Checkbox as CheckboxPrimitive } from \"@base-ui/react/checkbox\"\nimport { cn } from \"cn\"\nimport { CheckIcon } from \"lucide-react\"\n\nfunction Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {\n  return (\n    <CheckboxPrimitive.Root\n      data-slot=\"checkbox\"\n      className={cn(\n        \"peer relative flex size-(--control-size) shrink-0 items-center justify-center border-control bg-surface transition-colors outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-45 aria-invalid:border-danger data-checked:border-control-checked group-has-disabled/field:opacity-45 focus-visible:[outline:var(--focus-ring)] focus-visible:outline-offset-(--focus-offset) rounded-control text-control-on-ink data-checked:bg-control-on\",\n        className\n      )}\n      {...props}\n    >\n      <CheckboxPrimitive.Indicator\n        data-slot=\"checkbox-indicator\"\n        className=\"grid place-content-center text-current transition-none [&>svg]:size-[calc(var(--control-size)-6px)]\"\n      >\n        <CheckIcon\n        />\n      </CheckboxPrimitive.Indicator>\n    </CheckboxPrimitive.Root>\n  )\n}\n\nexport { Checkbox }\n",
+      "type": "registry:ui",
+      "target": "@ui/checkbox.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

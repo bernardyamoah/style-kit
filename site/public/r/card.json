@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "title": "Card",
+  "description": "A thing you can pick up: a project, a subscription, a note.",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/card.tsx",
+      "content": "import { cloneElement, isValidElement } from 'react'\nimport type { ComponentProps, ReactElement } from 'react'\nimport { cn } from 'cn'\n\n// shadcn's Card (header, title, description, action, content, footer), in the\n// style's tokens: a thing you can pick up. Rendered as a link it lifts on hover,\n// a hard 12px shadow on the desk, a deeper soft one in quiet.\n\nconst LIFT =\n  'cursor-pointer no-underline transition-[translate,transform,box-shadow] duration-(--spring-drop-dur) ease-(--spring-drop) ' +\n  'hover:translate-y-(--card-lift-y) hover:shadow-lift active:press active:duration-(--dur-press) ' +\n  'motion-reduce:hover:translate-none motion-reduce:active:transform-none'\n\ntype CardProps = ComponentProps<'div'> & {\n  size?: 'default' | 'sm'\n  /** Render as another element; a link lifts on hover: render={<a href=\"/work\" />} */\n  render?: ReactElement\n}\n\nfunction Card({ className, size = 'default', render, ...props }: CardProps) {\n  const classes = cn(\n    'group/card flex flex-col gap-(--card-spacing) py-(--card-spacing) [--card-spacing:22px] data-[size=sm]:[--card-spacing:14px] overflow-hidden bg-surface text-ink border-card rounded-card shadow-card',\n    render && LIFT,\n    className,\n  )\n  const shared = { 'data-slot': 'card', 'data-size': size, ...props, className: classes }\n  if (isValidElement(render)) {\n    const r = render as ReactElement<{ className?: string }>\n    return cloneElement(r, { ...shared, className: cn(classes, r.props.className) } as object)\n  }\n  return <div {...shared} />\n}\n\nfunction CardHeader({ className, ...props }: ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"card-header\"\n      className={cn('group/card-header grid auto-rows-min items-start gap-2 px-(--card-spacing) has-data-[slot=card-action]:grid-cols-[1fr_auto]', className)}\n      {...props}\n    />\n  )\n}\n\n/** Not in shadcn: the small label above a title. */\nfunction CardEyebrow({ className, ...props }: ComponentProps<'div'>) {\n  return <div data-slot=\"card-eyebrow\" className={cn('t-eyebrow text-ink-soft', className)} {...props} />\n}\n\nfunction CardTitle({ className, ...props }: ComponentProps<'div'>) {\n  return <div data-slot=\"card-title\" className={cn('t-h2 group-data-[size=sm]/card:t-title', className)} {...props} />\n}\n\nfunction CardDescription({ className, ...props }: ComponentProps<'div'>) {\n  return <div data-slot=\"card-description\" className={cn('t-small text-ink-soft', className)} {...props} />\n}\n\nfunction CardAction({ className, ...props }: ComponentProps<'div'>) {\n  return <div data-slot=\"card-action\" className={cn('col-start-2 row-span-2 row-start-1 self-start justify-self-end', className)} {...props} />\n}\n\nfunction CardContent({ className, ...props }: ComponentProps<'div'>) {\n  return <div data-slot=\"card-content\" className={cn('px-(--card-spacing)', className)} {...props} />\n}\n\nfunction CardFooter({ className, ...props }: ComponentProps<'div'>) {\n  return <div data-slot=\"card-footer\" className={cn('flex items-center gap-2 px-(--card-spacing)', className)} {...props} />\n}\n\nexport { Card, CardHeader, CardFooter, CardTitle, CardAction, CardDescription, CardContent, CardEyebrow }\n",
+      "type": "registry:ui",
+      "target": "@ui/card.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "title": "Textarea",
+  "description": "Longer text.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/textarea.tsx",
+      "content": "// shadcn/ui's textarea (MIT, shadcn), in style-kit's tokens. Imported by scripts/import-shadcn.mjs.\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nfunction Textarea({ className, ...props }: React.ComponentProps<\"textarea\">) {\n  return (\n    <textarea\n      data-slot=\"textarea\"\n      className={cn(\n        \"flex field-sizing-content min-h-24 w-full rounded-input shadow-input border-input bg-surface px-3.5 py-[11px] font-input transition-colors outline-none placeholder:text-ink-soft disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger dark:aria-invalid:border-danger/50 shadow-input focus-visible:[outline:var(--focus-ring)] focus-visible:outline-offset-(--focus-offset)\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Textarea }\n",
+      "type": "registry:ui",
+      "target": "@ui/textarea.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}
