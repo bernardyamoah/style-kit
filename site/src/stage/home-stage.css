@@ -1,0 +1,196 @@
+/* The homepage scene. Corner bleed with the terminal as the one satellite:
+   the app sits a gutter in from the top and left and runs off the bottom; the
+   terminal straddles its right edge, over the app's empty margin. */
+.hs {
+  & .ss-stage {
+    --gutter: 32px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--ss-well);
+  }
+
+  .hs-app {
+    position: absolute;
+    top: var(--gutter);
+    left: var(--gutter);
+    width: 520px;
+    height: 520px;
+    box-shadow: var(--ss-shadow-hero);
+  }
+
+  .hs-stack {
+    position: relative;
+    height: 100%;
+  }
+
+  /* three planes (page, card surface, card contents), each holding all
+     three styles stacked; one style is on */
+  .hs-plane,
+  .hs-layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hs-page {
+    height: 100%;
+    padding: 24px;
+  }
+
+  .hs-plane--shell .hs-page,
+  .hs-plane--content .hs-page {
+    background: none;
+  }
+
+  /* the surface plane draws only the card; the contents plane only what's in it */
+  .hs-plane--shell .hs-card > * {
+    visibility: hidden;
+  }
+
+  .hs-plane--content .hs-card {
+    background: none;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .hs-card {
+    width: 300px;
+  }
+
+  .hs-fields {
+    display: grid;
+    gap: 14px;
+  }
+
+  .hs-field {
+    display: grid;
+    gap: 6px;
+  }
+
+  .hs-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  /* The wave. Page and card surface cross over first; then each piece of the
+     card swaps in reading order (--i, 70ms apart), old and new at the same
+     moment, with a little blur so two sizes of one thing read as one change. */
+  .hs-plane--page .hs-w,
+  .hs-plane--shell .hs-w,
+  .hs-plane--content .hs-piece {
+    opacity: 0;
+    filter: blur(2px);
+    transition:
+      opacity 260ms cubic-bezier(0.23, 1, 0.32, 1) calc(var(--i, 0) * 70ms),
+      filter 260ms cubic-bezier(0.23, 1, 0.32, 1) calc(var(--i, 0) * 70ms);
+  }
+
+  .hs-plane--page .hs-w,
+  .hs-plane--shell .hs-w {
+    filter: none;
+  }
+
+  .hs-layer[data-on] .hs-w,
+  .hs-plane--content .hs-layer[data-on] .hs-piece {
+    opacity: 1;
+    filter: none;
+  }
+
+  .hs-term {
+    position: absolute;
+    top: 160px;
+    right: var(--gutter);
+    width: 316px;
+    box-shadow: var(--ss-shadow-satellite);
+  }
+
+  .hs-term .ss-term {
+    font-size: 10.25px;
+  }
+
+  /* the kit's title grey is 4:1 on the terminal; the site holds AA everywhere */
+  .hs-term .ss-term__title {
+    color: #9a9aa1;
+  }
+
+  /* on a dark page the terminal steps up a surface and takes a hairline, so it
+     still reads in front of the app */
+  & .ss-stage[data-theme='dark'] .hs-term {
+    --ss-term-bg: #222226;
+    box-shadow: 0 0 0 1px #ffffff14, var(--ss-shadow-satellite);
+  }
+
+  /* five lines tall; older runs slide off the top a line at a time */
+  .hs-lines {
+    height: 5lh;
+    overflow: hidden;
+  }
+
+  .hs-track {
+    transform: translateY(calc(var(--shift) * -1lh));
+    transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .hs-track [data-off] {
+    opacity: 0;
+    transition: opacity 70ms ease-out;
+  }
+
+  /* a new line comes in from under the bottom edge as the track slides:
+     it stays clear until it's past the edge. A transition from
+     @starting-style, not a keyframe, so the snap at the loop seam (which
+     turns transitions off) shows the trimmed history at once. */
+  .hs-out,
+  .hs-new {
+    transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1) 140ms;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  /* The phone column: the terminal across the top, the app under it with its
+     title bar tucked behind the terminal, off the right and the bottom. */
+  & .ss-stage[data-layout='compact'] {
+    --gutter: 16px;
+  }
+
+  & .ss-stage[data-layout='compact'] .hs-app {
+    top: 106px;
+    left: var(--gutter);
+    width: 380px;
+  }
+
+  /* one field on the phone, so the app shows at least as wide as it is tall */
+  & .ss-stage[data-layout='compact'] .hs-field + .hs-field {
+    display: none;
+  }
+
+  & .ss-stage[data-layout='compact'] .hs-lines {
+    height: 4lh;
+  }
+
+  & .ss-stage[data-layout='compact'] .hs-page {
+    padding: 16px;
+  }
+
+  & .ss-stage[data-layout='compact'] .hs-card {
+    width: 290px;
+  }
+
+  & .ss-stage[data-layout='compact'] .hs-term {
+    top: var(--gutter);
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+  }
+
+  & .ss-stage[data-layout='compact'] .hs-term .ss-term {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs .hs-piece {
+    filter: none;
+  }
+}

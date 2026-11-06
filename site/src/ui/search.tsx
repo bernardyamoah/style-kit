@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { COMPONENTS } from '@/content/components'
 import { DOCS } from '@/content/docs'
 import { FLAT } from '@/content/nav'
@@ -29,11 +29,12 @@ export function Search({ open, onClose }: { open: boolean; onClose: () => void }
     return all.filter((h) => words.every((w) => `${h.title} ${h.note} ${h.group}`.toLowerCase().includes(w))).slice(0, 10)
   }, [q, all])
 
-  useEffect(() => {
+  // a layout effect, not an effect: focus lands in the same task as the
+  // render, so typing right after ⌘K reaches the box even on a busy page
+  useLayoutEffect(() => {
     if (open) {
       setQ('')
       setI(0)
-      // straight away: typing right after ⌘K must land in the box
       input.current?.focus()
     }
   }, [open])

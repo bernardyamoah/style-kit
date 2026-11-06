@@ -1,22 +1,30 @@
 import { Button } from '@/components/ui/button'
-import { Card, CardDescription, CardEyebrow, CardHeader, CardTitle } from '@/components/ui/card'
-import { STYLES, STYLE_LABEL, setStyle } from '@/lib/prefs'
+import { useEffect, useState } from 'react'
+import { STYLES, STYLE_LABEL, setStyle, usePrefs } from '@/lib/prefs'
 import { useCopy } from '@/lib/copy'
 import { linkClick, navigate } from '@/lib/router'
 import { CopyIcon, Scope } from '@/ui/bits'
+import { HomeStage } from '@/stage/home-stage'
 
-// The front door: what it is and the three styles.
+// The front door: what it is, the scene that shows it, and the three styles.
 
-const STACK = [
-  { s: 'quiet-serif' as const, eyebrow: 'My own thing · 2026', title: 'Whisper Studio', body: 'Your Mac types out interviews and voice notes. Nothing leaves it.' },
-  { s: 'quiet' as const, eyebrow: 'My own thing · 2025', title: 'Invoice Studio', body: 'Quotes, invoices and receipts with your logo on them, sent in a minute.' },
-  { s: 'desk' as const, eyebrow: 'Android · 2026', title: 'subtrack', body: 'Finds every subscription you pay for, from your MoMo and bank texts.' },
-]
+function useDark() {
+  const { mode } = usePrefs()
+  const [system, setSystem] = useState(() => matchMedia('(prefers-color-scheme: dark)').matches)
+  useEffect(() => {
+    const m = matchMedia('(prefers-color-scheme: dark)')
+    const on = () => setSystem(m.matches)
+    m.addEventListener('change', on)
+    return () => m.removeEventListener('change', on)
+  }, [])
+  return mode === 'dark' || (mode === 'auto' && system)
+}
 
 const SHORT = { desk: 'Cream paper, ink outlines, stickers.', quiet: 'Grey paper, Geist, one blue.', 'quiet-serif': 'Newsreader, one page, a blue line.' }
 
 export function Home() {
   const copy = useCopy()
+  const dark = useDark()
   const cmd = 'npx shadcn@latest add @style-kit/quiet-serif'
   return (
     <div className="home">
@@ -36,18 +44,8 @@ export function Home() {
             <span className="soft">$</span> {cmd} <CopyIcon />
           </button>
         </div>
-        <div className="home__stack" aria-hidden="true">
-          {STACK.map((c, i) => (
-            <Scope key={c.s} style={c.s} className={`home__stack-item home__stack-item--${i}`}>
-              <Card>
-                <CardHeader>
-                  <CardEyebrow>{c.eyebrow}</CardEyebrow>
-                  <CardTitle>{c.title}</CardTitle>
-                  <CardDescription>{c.body}</CardDescription>
-                </CardHeader>
-              </Card>
-            </Scope>
-          ))}
+        <div className="home__stage" aria-hidden="true">
+          <HomeStage dark={dark} />
         </div>
       </section>
 

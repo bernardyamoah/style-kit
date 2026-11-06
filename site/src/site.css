@@ -191,20 +191,16 @@ html[data-style='quiet-serif'] { --c-ui: var(--f-ui); --c-ui-w: 500; --c-text: v
 
 /* home */
 .home { max-width: 1200px; margin: 0 auto; padding: 72px 40px 40px; display: grid; gap: 96px; font-family: var(--c-ui); }
-.home__hero { display: grid; grid-template-columns: 1fr 420px; gap: 48px; align-items: center; }
+.home__hero { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 48px; align-items: center; }
 .home__intro { display: grid; gap: 22px; justify-items: start; }
 .home__title { font: var(--c-title-w) 60px/1.02 var(--c-title); letter-spacing: -2px; }
 .pill { display: inline-flex; align-items: center; gap: 6px; padding: 12px 20px; border-radius: 999px; border: var(--hairline); background: var(--surface); font: var(--c-ui-w) 15px/1 var(--c-ui); color: var(--ink); cursor: pointer; transition: transform 160ms var(--ease-out); }
 .pill:active { transform: scale(0.97); transition-duration: 120ms; }
 .pill--ink { background: var(--ink); color: var(--paper); border-color: transparent; }
 .pill--accent { background: var(--accent); color: var(--accent-ink); border-color: transparent; font-size: 13px; padding: 11px 16px; }
-.install { display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border: 0; border-radius: 10px; background: var(--wash); font: 400 13px/1 var(--f-mono); color: var(--ink); cursor: pointer; }
+.install { display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border: 0; border-radius: 10px; background: var(--wash); font: 400 12px/1.4 var(--f-mono); text-align: left; color: var(--ink); cursor: pointer; }
 .install svg { color: var(--ink-soft); }
-.home__stack { position: relative; height: 480px; }
-.home__stack-item { position: absolute; width: 320px; background: none; }
-.home__stack-item--0 { left: 100px; top: 0; rotate: -3deg; }
-.home__stack-item--1 { left: 50px; top: 150px; rotate: 2deg; }
-.home__stack-item--2 { left: 0; top: 300px; rotate: -2deg; }
+.home__stage { min-width: 0; }
 .home__styles { display: grid; gap: 20px; }
 .home__styles-head { display: flex; justify-content: space-between; align-items: end; padding-bottom: 16px; border-bottom: var(--hairline); }
 .home__specimen { display: grid; gap: 14px; align-content: start; min-height: 230px; padding: 28px; }
@@ -245,7 +241,6 @@ html[data-style='quiet-serif'] { --c-ui: var(--f-ui); --c-ui-w: 500; --c-text: v
   .home { padding: 32px 16px; gap: 56px; }
   .home__hero { grid-template-columns: 1fr; }
   .home__title { font-size: 38px; letter-spacing: -1.4px; }
-  .home__stack { display: none; }
   .style-hero { grid-template-columns: 1fr; padding: 20px; }
   .table__row { grid-auto-flow: row; grid-template-columns: 1fr; gap: 4px; }
   .table__head { display: none; }
