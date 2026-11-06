@@ -15,8 +15,7 @@ const BASE = `http://localhost:${PORT}`
 const STYLES = ['desk', 'quiet', 'quiet-serif']
 const ROUTES = [
   '/',
-  '/create',
-  ...['introduction', 'installation', 'style-skill', 'cli', 'design-md', 'colour', 'type', 'space', 'motion', 'dark-mode', 'accessibility'].map((s) => `/docs/${s}`),
+  ...['introduction', 'installation', 'colour', 'type', 'space', 'motion'].map((s) => `/docs/${s}`),
   // every component with a page (input and label are documented on field's)
   ...JSON.parse(readFileSync(new URL('../../registry/registry.json', import.meta.url), 'utf8'))
     .components.map((c) => c.name)

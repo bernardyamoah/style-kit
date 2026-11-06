@@ -5,8 +5,8 @@ import { Code, Scope, Section, Table } from '@/ui/bits'
 import { shadcn } from '@/lib/kit'
 import { PageActions, PageHead, PrevNext, Rail } from './doc-page'
 
-// A component page: the live preview (or its code), the same thing in every
-// style, then how to add it and the short rules. Details live in DESIGN.md.
+// A component page: the preview, how to add and use it, the variants, the same
+// thing in every style, and do / don't. Motion and access notes go in the prompt.
 
 export function ComponentPage({ c }: { c: ComponentDoc }) {
   const { style, mode } = usePrefs()
@@ -50,6 +50,18 @@ export function ComponentPage({ c }: { c: ComponentDoc }) {
           )}
         </div>
 
+        <Section id="installation" title="Installation">
+          <Code tabs={shadcn(`add ${[c.slug, ...(c.also ?? [])].map((n) => `@style-kit/${n}`).join(" ")}`)} />
+        </Section>
+
+        <Section id="usage" title="Usage">
+          <Code tabs={[['Usage', c.usage]]} />
+        </Section>
+
+        <Section id="variants" title="Variants">
+          <Table head={['Variant', 'For']} rows={c.variants} />
+        </Section>
+
         {!c.floating && (
         <Section id="in-every-style" title="In every style">
           <div className="grid-3">
@@ -70,34 +82,18 @@ export function ComponentPage({ c }: { c: ComponentDoc }) {
         </Section>
         )}
 
-        <Section id="installation" title="Installation">
-          <Code tabs={shadcn(`add ${[c.slug, ...(c.also ?? [])].map((n) => `@style-kit/${n}`).join(" ")}`)} />
-        </Section>
-
-        <Section id="usage" title="Usage">
-          <Code tabs={[['Usage', c.usage]]} />
-        </Section>
-
-        <Section id="variants" title="Variants">
-          <Table head={['Variant', 'For']} rows={c.variants} />
-        </Section>
-
         <Section id="rules" title="Rules">
           <dl className="facts">
             <dt>Do</dt>
             <dd>{c.do}</dd>
             <dt>Don’t</dt>
             <dd>{c.dont}</dd>
-            <dt>Motion</dt>
-            <dd>{c.motion}</dd>
-            <dt>Access</dt>
-            <dd>{c.a11y}</dd>
           </dl>
         </Section>
 
         <PrevNext href={`/components/${c.slug}`} />
       </article>
-      <Rail items={[...(c.floating ? ['Preview'] : ['Preview', 'In every style']), 'Installation', 'Usage', 'Variants', 'Rules']} />
+      <Rail items={['Preview', 'Installation', 'Usage', 'Variants', ...(c.floating ? [] : ['In every style']), 'Rules']} />
     </>
   )
 }

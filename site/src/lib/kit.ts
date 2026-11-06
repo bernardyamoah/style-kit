@@ -48,6 +48,3 @@ export const shadcn = (args: string): [string, string][] => [
   ['bun', `bunx --bun shadcn@latest ${args}`],
 ]
 
-/** A new project with the style (and components) in one init, like shadcn/create. */
-export const command = (o: { style: StyleName; framework?: string; name?: string; components?: string[] }) =>
-  `npx shadcn@latest init -t ${o.framework ?? 'vite'} --name ${o.name || 'my-app'} ${[o.style, ...(o.components ?? [])].map(itemUrl).join(' ')}`

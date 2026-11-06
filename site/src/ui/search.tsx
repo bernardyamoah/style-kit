@@ -20,7 +20,7 @@ export function Search({ open, onClose }: { open: boolean; onClose: () => void }
     const lede = (href: string) => COMPONENTS.find((c) => `/components/${c.slug}` === href)?.lede ?? DOCS.find((d) => `/docs/${d.slug}` === href)?.lede ?? ''
     const pages = FLAT.map((p) => ({ group: p.group, title: p.title, note: lede(p.href).split('.')[0], run: () => navigate(p.href) }))
     const cmds = COMPONENTS.map((c) => ({ group: 'Commands', title: `npx shadcn@latest add @style-kit/${c.slug}`, note: 'Copy the command', run: () => copy(`npx shadcn@latest add @style-kit/${c.slug}`, 'Command copied') }))
-    return [...pages, { group: 'Pages', title: 'Create', note: 'Pick a style and get one command', run: () => navigate('/create') }, ...cmds]
+    return [...pages, ...cmds]
   }, [copy])
 
   const hits = useMemo(() => {

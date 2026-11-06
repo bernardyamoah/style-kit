@@ -6,7 +6,7 @@ argument-hint: "<desk | quiet | quiet-serif> [project folder]"
 
 # /style
 
-The kit lives at `/Users/bernard/Documents/New project 2/style-kit` (call it `$KIT`). Everything comes from `$KIT/styles/<name>.json`; never invent values that aren't in it.
+`$KIT` is the style-kit folder this skill sits in (two levels up from this file). If it isn't there, clone https://github.com/bernardyamoah/style-kit. Everything comes from `$KIT/styles/<name>.json`; never invent values that aren't in it.
 
 | Style | Feel |
 | --- | --- |

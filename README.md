@@ -52,7 +52,7 @@ It maps shadcn's colours, borders, shadows, radii and focus rings to the style t
 
 ## The style-kit command
 
-For the rest: a Vite + Preact starter for Cloudflare, the Pencil variables and DESIGN.md. Link it once with `cd style-kit && npm link`.
+For the rest: a Vite + Preact starter for Cloudflare, the Pencil variables and DESIGN.md. Run it from GitHub with `npx github:bernardyamoah/style-kit <command>`, or `npm link` in a clone.
 
 ```bash
 style-kit new my-app --style quiet-serif   # Vite + Preact starter (asks for what you leave out; --next for Next.js)

@@ -161,9 +161,9 @@ Plain HTML can load the fonts from Google instead:
 
 ## Using it
 
-In code, the variables live in `style-kit/css/desk.css` (or every style in `css/styles.css`, switched with `data-style="desk"` on any element). Components install with the shadcn CLI and keep shadcn's APIs (`npx shadcn@latest add @style-kit/button`); `.sk-page`, `.sk-eyebrow` and the type classes above come with the style.
+Add the style with the shadcn CLI: `npx shadcn@latest add @style-kit/desk`. Components keep shadcn's APIs: `npx shadcn@latest add @style-kit/button`. `.sk-page`, `.sk-eyebrow` and the type classes above come with the style. Without shadcn, use `css/desk.css` from github.com/bernardyamoah/style-kit.
 
-In Pencil (run `style-kit pencil desk` and pass the output to execute; colours are themed on the `mode` axis):
+In Pencil (run `npx github:bernardyamoah/style-kit pencil desk` and pass the output to execute; colours are themed on the `mode` axis):
 
 - `$desk-paper`: #FFF4E0 (dark #121214)
 - `$desk-white`: #FFFFFF (dark #1C1C1F)
@@ -184,7 +184,7 @@ In Pencil (run `style-kit pencil desk` and pass the output to execute; colours a
 - `$desk-hand`: Caveat
 - `$desk-danger`: #C2381B (dark #FF8A70)
 
-Start a project: `node style-kit/bin/style-kit.mjs new my-app --style desk`.
+Start a project: `npx shadcn@latest init -t vite --name my-app https://styles.bernardyamoah.com/r/desk.json`.
 
 ## Credits
 

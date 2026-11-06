@@ -11,9 +11,6 @@ export const NAV: NavGroup[] = [
     items: [
       { title: 'Introduction', href: '/docs/introduction' },
       { title: 'Installation', href: '/docs/installation' },
-      { title: 'The /style skill', href: '/docs/style-skill' },
-      { title: 'CLI', href: '/docs/cli' },
-      { title: 'DESIGN.md', href: '/docs/design-md' },
     ],
   },
   {
@@ -23,8 +20,6 @@ export const NAV: NavGroup[] = [
       { title: 'Type', href: '/docs/type' },
       { title: 'Space & shape', href: '/docs/space' },
       { title: 'Motion', href: '/docs/motion' },
-      { title: 'Dark mode', href: '/docs/dark-mode' },
-      { title: 'Accessibility', href: '/docs/accessibility' },
     ],
   },
   {

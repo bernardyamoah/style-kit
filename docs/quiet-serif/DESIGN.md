@@ -154,9 +154,9 @@ Plain HTML can load the fonts from Google instead:
 
 ## Using it
 
-In code, the variables live in `style-kit/css/quiet-serif.css` (or every style in `css/styles.css`, switched with `data-style="quiet-serif"` on any element). Components install with the shadcn CLI and keep shadcn's APIs (`npx shadcn@latest add @style-kit/button`); `.sk-page`, `.sk-eyebrow` and the type classes above come with the style.
+Add the style with the shadcn CLI: `npx shadcn@latest add @style-kit/quiet-serif`. Components keep shadcn's APIs: `npx shadcn@latest add @style-kit/button`. `.sk-page`, `.sk-eyebrow` and the type classes above come with the style. Without shadcn, use `css/quiet-serif.css` from github.com/bernardyamoah/style-kit.
 
-In Pencil (run `style-kit pencil quiet-serif` and pass the output to execute; colours are themed on the `mode` axis):
+In Pencil (run `npx github:bernardyamoah/style-kit pencil quiet-serif` and pass the output to execute; colours are themed on the `mode` axis):
 
 - `$quiet-paper`: #F7F7F7 (dark #121212)
 - `$quiet-card`: #FFFFFF (dark #1B1B1B)
@@ -176,7 +176,7 @@ In Pencil (run `style-kit pencil quiet-serif` and pass the output to execute; co
 - `$quiet-serif`: Newsreader
 - `$quiet-danger`: #C81E1E (dark #F87171)
 
-Start a project: `node style-kit/bin/style-kit.mjs new my-app --style quiet-serif`.
+Start a project: `npx shadcn@latest init -t vite --name my-app https://styles.bernardyamoah.com/r/quiet-serif.json`.
 
 ## Credits
 

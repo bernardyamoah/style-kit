@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import { Button } from '@/components/ui/button'
 import { Code, List, Scope, Steps, Table } from '@/ui/bits'
 import { REGISTRY_URL, TOKENS, contrast, darkColors, itemUrl, shadcn } from '@/lib/kit'
 import { STYLES, STYLE_LABEL, usePrefs } from '@/lib/prefs'
@@ -15,27 +14,6 @@ const Credit = () => (
   <p className="credit">
     After Emil Kowalski’s animation principles.{' '}
     <a className="link" href="https://github.com/emilkowalski/skills" target="_blank" rel="noreferrer">github.com/emilkowalski/skills ↗</a>
-  </p>
-)
-
-const CREDITS: [string, string, string][] = [
-  ['skullet', 'Lochie Axon · MIT', 'skeleton states'],
-  ['web-haptics', 'Lochie Axon · MIT', 'taps on phones'],
-  ['Motion', 'Matt Perry · MIT', 'springs and entrances'],
-  ['Preact', 'Jason Miller · MIT', 'the UI runtime'],
-  ['Vite', 'Evan You · MIT', 'builds'],
-  ['shadcn/ui', 'shadcn · MIT', 'the CLI, the APIs, and 46 components restyled'],
-  ['Base UI', 'MUI · MIT', 'the primitives under them'],
-  ['Lucide', 'ISC', 'icons'],
-  ['cmdk, react-day-picker, Embla, Recharts, input-otp, react-resizable-panels', 'their authors · MIT', 'command, calendar, carousel, chart, OTP, resizable'],
-  ['Sonner, Vaul', 'Emil Kowalski', 'how the toast and sheet move'],
-  ['Fonts', 'SIL Open Font License', 'Nunito, DM Sans, Caveat, JetBrains Mono, Geist, Newsreader'],
-]
-
-const Thanks = () => (
-  <p className="p">
-    The model comes from <a className="link" href="https://github.com/shadcn-ui/ui" target="_blank" rel="noreferrer">shadcn/ui</a>. The motion comes from{' '}
-    <a className="link" href="https://github.com/emilkowalski/skills" target="_blank" rel="noreferrer">Emil Kowalski</a>.
   </p>
 )
 
@@ -150,39 +128,6 @@ function Shadows() {
   )
 }
 
-function DarkSamples() {
-  return (
-    <div className="grid-3">
-      {STYLES.map((s) => (
-        <Scope key={s} style={s} mode="dark" className="tile">
-          <span className="sk-eyebrow">{STYLE_LABEL[s]} · {s === 'desk' ? 'from subtrack' : 'new for the kit'}</span>
-          <span className="t-h2">{s === 'desk' ? 'Hi, Ama.' : s === 'quiet' ? 'Coming up' : 'Whisper Studio'}</span>
-          <span className="t-small sk-soft">Text and links stay above 4.5:1.</span>
-          <div>
-            <Button>Continue</Button>
-          </div>
-        </Scope>
-      ))}
-    </div>
-  )
-}
-
-function FocusSamples() {
-  return (
-    <div className="grid-3">
-      {STYLES.map((s) => (
-        <Scope key={s} style={s} className="tile">
-          <span className="sk-eyebrow">{STYLE_LABEL[s]}</span>
-          <div>
-            <Button className="force-focus">Continue</Button>
-          </div>
-          <span className="t-small sk-soft">{TOKENS[s].focus.ring.replace('var(--accent)', 'biro')}, {TOKENS[s].focus.offset} out</span>
-        </Scope>
-      ))}
-    </div>
-  )
-}
-
 const REGISTRY_JSON = `{\n  "registries": {\n    "@style-kit": "${REGISTRY_URL}/{name}.json"\n  }\n}`
 const addRegistry = { title: 'Add the registry', text: <>In <code className="mono">components.json</code>, so <code className="mono">@style-kit/…</code> resolves.</>, body: <Code tabs={[['components.json', REGISTRY_JSON]]} /> }
 const addComponents = { title: 'Add components', body: <Code tabs={shadcn('add @style-kit/button @style-kit/card')} /> }
@@ -207,11 +152,8 @@ function ExistingProject() {
   return (
     <Steps
       items={[
-        { title: 'Run init', text: <>Skip this if the project has a <code className="mono">components.json</code>.</>, body: <Code tabs={shadcn('init')} /> },
         addRegistry,
-        { title: 'Add a style', text: 'Its colours, fonts, motion and DESIGN.md.', body: <Code tabs={shadcn(`add @style-kit/${style}`)} /> },
-        addComponents,
-        { title: 'Use them', body: <Code tabs={[['App.tsx', "import { Button } from '@/components/ui/button'\n\nexport default function App() {\n  return <Button>Save</Button>\n}"]]} /> },
+        { title: 'Add a style and components', body: <Code tabs={shadcn(`add @style-kit/${style} @style-kit/button`)} /> },
       ]}
     />
   )
@@ -228,55 +170,22 @@ export const DOCS: Doc[] = [
     slug: 'introduction',
     group: 'Get started',
     title: 'Introduction',
-    lede: 'Three styles from subtrack and my portfolio, and one set of components that works in all of them.',
+    lede: 'Three styles for shadcn/ui. Pick one, and every component takes its look.',
     sections: [
       { title: 'The styles', body: <Table head={['Style', 'Looks like']} rows={[['desk', 'Cream paper, ink outlines, stickers'], ['quiet', 'Grey paper, Geist, one blue'], ['quiet-serif', 'Newsreader, one page, a blue line']]} /> },
-      { title: 'How it works', body: <List items={['Pick a style.', 'Design it in Pencil.', 'Start the project with one command.']} /> },
-      { title: 'Thanks', body: <Thanks /> },
-      { title: 'Built with', body: <Table head={['What', 'By · licence', 'For']} rows={CREDITS} /> },
+      { title: 'Try it', body: <Code tabs={shadcn(`add ${itemUrl('quiet')}`)} /> },
+      { title: 'Credits', lede: <>Built on <a className="link" href="https://github.com/shadcn-ui/ui" target="_blank" rel="noreferrer">shadcn/ui</a> and Base UI, with motion after <a className="link" href="https://github.com/emilkowalski/skills" target="_blank" rel="noreferrer">Emil Kowalski</a>. Every licence is in the <a className="link" href="https://github.com/bernardyamoah/style-kit#credits" target="_blank" rel="noreferrer">README</a>.</> },
     ],
   },
   {
     slug: 'installation',
     group: 'Get started',
     title: 'Installation',
-    lede: 'style-kit is a shadcn registry. Install it with the shadcn CLI.',
+    lede: 'Use the shadcn CLI.',
     sections: [
       { title: 'New project', body: <NewProject /> },
-      { title: 'Existing project', lede: 'Vite or Next.js, with Tailwind v4.', body: <ExistingProject /> },
-      { title: 'Dark mode', lede: 'The dark class on <html>, as in shadcn.', body: <Code tabs={[['index.html', '<html lang="en" class="dark">']]} /> },
-      { title: 'shadcn components', lede: 'Each style sets shadcn’s variables, so shadcn’s own components take the style too.', body: <Code tabs={shadcn('add dialog')} /> },
-    ],
-  },
-  {
-    slug: 'style-skill',
-    group: 'Get started',
-    title: 'The /style skill',
-    lede: 'Sets up Pencil and the code in one go, from Claude Code.',
-    sections: [
-      { title: 'Run it', body: <Code tabs={[['Claude Code', '/style quiet-serif']]} /> },
-      { title: 'What it does', body: <List items={['Reads the style’s DESIGN.md.', 'Adds the style’s variables to your Pencil file.', 'Starts the project, or restyles the one you’re in.']} /> },
-      { title: 'Install', body: <Code tabs={[['Terminal', 'ln -s "$HOME/Documents/New project 2/style-kit/skill/style" ~/.claude/skills/style']]} /> },
-    ],
-  },
-  {
-    slug: 'cli',
-    group: 'Get started',
-    title: 'CLI',
-    lede: 'The shadcn CLI installs everything. style-kit’s own command does the rest.',
-    sections: [
-      { title: 'shadcn', body: <Table head={['Command', 'Does']} rows={[['init <style URL>', 'Starts a project with a style'], ['add @style-kit/<style>', 'Adds a style'], ['add @style-kit/<component>', 'Adds a component'], ['add @style-kit/<item> --diff', 'Shows what would change'], ['view @style-kit/<item>', 'Shows an item’s files'], ['search @style-kit', 'Lists everything']]} /> },
-      { title: 'style-kit', body: <Table head={['Command', 'Does']} rows={[['new <dir> --style <name>', 'A Vite + Preact starter for Cloudflare'], ['pencil <style>', 'Prints the Pencil variables'], ['design <style>', 'Prints the DESIGN.md'], ['list', 'Shows styles and components']]} /> },
-    ],
-  },
-  {
-    slug: 'design-md',
-    group: 'Get started',
-    title: 'DESIGN.md',
-    lede: 'Each style’s rules in plain words, for Claude and other agents.',
-    sections: [
-      { title: 'Example', body: <Code tabs={[['DESIGN.md', '## Rules\n- One reading column.\n- Newsreader, never bold.\n- Blue only for the line, links and one button.']]} /> },
-      { title: 'Copy as prompt', lede: 'On every page: the page plus the style’s DESIGN.md, ready to paste.' },
+      { title: 'Existing project', lede: <>Vite or Next.js with Tailwind v4 and a <code className="mono">components.json</code> (run <code className="mono">shadcn init</code> first).</>, body: <ExistingProject /> },
+      { title: 'Dark mode', lede: 'Add the dark class, as in shadcn.', body: <Code tabs={[['index.html', '<html lang="en" class="dark">']]} /> },
     ],
   },
   {
@@ -286,7 +195,7 @@ export const DOCS: Doc[] = [
     lede: 'The same tokens in every style, in light and dark.',
     sections: [
       { title: 'Tokens', body: <PerStyle render={(s) => <ColourTable style={s} />} /> },
-      { title: 'Contrast', lede: 'Every text pair is checked on each build.', body: <PerStyle render={(s) => <Pairs style={s} />} /> },
+      { title: 'Contrast', lede: 'Text passes AA in light and dark. Every build checks it.', body: <PerStyle render={(s) => <Pairs style={s} />} /> },
       { title: 'Using colour', body: <Table head={['Style', 'Rule']} rows={STYLES.map((s) => [s, RULE[s]])} /> },
     ],
   },
@@ -324,27 +233,6 @@ export const DOCS: Doc[] = [
       { title: 'Springs', body: <Table head={['Style', 'Spring', 'Feel']} rows={[['desk', '420 / 28', 'a small bounce'], ['quiet', '380 / 34', 'no bounce'], ['quiet-serif', '220 / 30', 'slow, for the pencil']]} /> },
       { title: 'Never ship', lede: 'npm test checks these.', body: <List items={['transition: all', 'ease-in', 'scale(0)', 'animated width or height', 'keyframes on toasts', 'motion from the keyboard', 'hover motion on touch screens']} /> },
       { title: 'Reduced motion', lede: 'Keep colour and fades. Drop movement.' },
-    ],
-  },
-  {
-    slug: 'dark-mode',
-    group: 'Foundations',
-    title: 'Dark mode',
-    lede: 'Every style has one.',
-    sections: [
-      { title: 'Turn it on', body: <Code tabs={[['index.html', '<html data-style="desk" data-mode="auto">']]} /> },
-      { title: 'In each style', lede: 'Only colours change. Quiet lifts its blues so they stay readable.', body: <DarkSamples /> },
-    ],
-  },
-  {
-    slug: 'accessibility',
-    group: 'Foundations',
-    title: 'Accessibility',
-    lede: 'What every style promises.',
-    sections: [
-      { title: 'Contrast', lede: 'Text passes AA in light and dark. One exception from the design: quiet’s grey is 4.43:1.' },
-      { title: 'Focus', body: <FocusSamples /> },
-      { title: 'Keyboard and touch', body: <List items={['Everything works from the keyboard.', 'Touch targets are at least 44px.', 'Hover effects only on devices that hover.']} /> },
     ],
   },
 ]

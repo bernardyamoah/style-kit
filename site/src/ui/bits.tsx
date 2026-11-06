@@ -43,10 +43,10 @@ export function Code({ tabs, copyLabel = 'Copied' }: { tabs: [string, string][];
 // A small highlighter: comments, strings, keywords and JSX/HTML tags. Enough to
 // read code at a glance; not a parser.
 const KEYWORDS = /^(import|from|export|default|function|const|let|return|type|if|else|new|as|await|async|=>)$/
-const TOKEN = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|#[^\n]*|`[^`]*`|'[^'\n]*'|"[^"\n]*"|<\/?[A-Za-z][\w.-]*|\b[A-Za-z_]\w*\b|=>)/g
+const TOKEN = /((?<!:)\/\/[^\n]*|\/\*[\s\S]*?\*\/|#[^\n]*|`[^`]*`|'[^'\n]*'|"[^"\n]*"|<\/?[A-Za-z][\w.-]*|\b[A-Za-z_]\w*\b|=>)/g
 
 export function highlight(code: string, label: string) {
-  const shell = /terminal|command|claude/i.test(label)
+  const shell = /terminal|command|claude|^(pnpm|npm|yarn|bun)$/i.test(label)
   const css = label.endsWith('.css')
   const out: ReactNode[] = []
   let last = 0

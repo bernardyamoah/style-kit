@@ -8,7 +8,6 @@ import { STYLES, STYLE_LABEL, setMode, setStyle, usePrefs } from '@/lib/prefs'
 import type { Mode, StyleName } from '@/lib/prefs'
 import { linkClick, usePath } from '@/lib/router'
 import { ComponentPage } from '@/pages/component-page'
-import { Create } from '@/pages/create'
 import { DocPage } from '@/pages/doc-page'
 import { Home } from '@/pages/home'
 import { StylePage } from '@/pages/style-page'
@@ -69,7 +68,7 @@ function Page({ path }: { path: string }) {
   return (
     <article className="main">
       <h1 className="h1">Not here</h1>
-      <p className="lede soft">That page doesn’t exist. Try search, or start at the introduction.</p>
+      <p className="lede soft">That page doesn’t exist.</p>
       <a className="link" href="/docs/introduction" onClick={linkClick}>Introduction →</a>
     </article>
   )
@@ -97,7 +96,7 @@ export default function App() {
     document.title = t
   }, [path])
 
-  const section = path === '/' ? 'home' : path.startsWith('/components') ? 'components' : path.startsWith('/styles') ? 'styles' : path === '/create' ? 'create' : 'docs'
+  const section = path === '/' ? 'home' : path.startsWith('/components') ? 'components' : path.startsWith('/styles') ? 'styles' : 'docs'
 
   return (
     <Toaster>
@@ -107,7 +106,7 @@ export default function App() {
             <span className="wordmark__dot" /> style-kit <span className="wordmark__v">0.1</span>
           </a>
           <nav className="topnav" aria-label="Main">
-            {[['Docs', '/docs/introduction', 'docs'], ['Components', '/components/button', 'components'], ['Styles', '/styles/desk', 'styles'], ['Create', '/create', 'create']].map(([t, h, k]) => (
+            {[['Docs', '/docs/introduction', 'docs'], ['Components', '/components/button', 'components'], ['Styles', '/styles/desk', 'styles']].map(([t, h, k]) => (
               <a key={t} href={h} onClick={linkClick} aria-current={section === k ? 'page' : undefined}>
                 {t}
               </a>
@@ -122,7 +121,7 @@ export default function App() {
           <button type="button" className="icon-btn" aria-label={`Colour mode: ${mode}. Switch to ${MODE_NEXT[mode]}`} onClick={() => setMode(MODE_NEXT[mode])}>
             <Icon d={MODE_ICON[mode]} size={18} />
           </button>
-          <a className="icon-btn hide-phone" href="https://github.com/bernardyamoah" target="_blank" rel="noreferrer" aria-label="GitHub">
+          <a className="icon-btn hide-phone" href="https://github.com/bernardyamoah/style-kit" target="_blank" rel="noreferrer" aria-label="GitHub">
             <Icon d={ICONS.github} size={18} />
           </a>
           <button type="button" className="icon-btn show-phone" aria-label="Menu" onClick={() => setMenu(true)}>
@@ -136,8 +135,6 @@ export default function App() {
 
       {section === 'home' ? (
         <Home />
-      ) : section === 'create' ? (
-        <Create />
       ) : (
         <div className="layout">
           <div className="hide-phone">
@@ -155,7 +152,6 @@ export default function App() {
           </SheetHeader>
           <div className="menu-sheet">
             <Sidebar path={path} onGo={() => setMenu(false)} />
-            <a className="link" href="/create" onClick={(e) => { linkClick(e); setMenu(false) }}>Create a project →</a>
           </div>
         </SheetContent>
       </Sheet>

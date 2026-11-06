@@ -13,26 +13,23 @@ import { Code, List, Scope, Section } from '@/ui/bits'
 import { PageHead, PrevNext, Rail } from './doc-page'
 
 // One page per style: its own face in the title, a hero made of its components,
-// the start command, its rules, colours, motion and where it came from.
+// the install command, its rules, colours and motion.
 
-const COPY: Record<StyleName, { lede: string; rules: string[]; motion: string; from: string }> = {
+const COPY: Record<StyleName, { lede: string; rules: string[]; motion: string }> = {
   desk: {
     lede: 'Cream paper, ink outlines, bright stickers.',
     rules: ['Cream paper, never white.', 'A 2px ink edge and a hard shadow on everything.', 'Sun is the action.'],
     motion: 'Things drop, press onto their shadow, and get picked up.',
-    from: 'subtrack, then my portfolio desk.',
   },
   quiet: {
     lede: 'Grey paper, Geist, one blue.',
     rules: ['Hairlines and soft shadows.', 'Geist, never bold.', 'One blue. Photos bring the colour.'],
     motion: 'Calm. Short fades, a small press, no bounce.',
-    from: 'my portfolio’s quiet desk.',
   },
   'quiet-serif': {
     lede: 'Newsreader on one page, with a blue line.',
     rules: ['One reading column.', 'Newsreader, never bold.', 'Blue only for the line, links and one button.'],
     motion: 'Slow ink. The line follows your scroll.',
-    from: 'my portfolio, version 3.',
   },
 }
 
@@ -100,8 +97,8 @@ export function StylePage({ s }: { s: StyleName }) {
           }
         />
         <Hero s={s} />
-        <Section id="start-with-it" title="Start with it">
-          <Code tabs={[...shadcn(`add ${itemUrl(s)}`), ['Claude Code', `/style ${s}`]]} />
+        <Section id="installation" title="Installation">
+          <Code tabs={shadcn(`add ${itemUrl(s)}`)} />
         </Section>
         <Section id="rules" title="Rules">
           <List items={COPY[s].rules} />
@@ -118,10 +115,9 @@ export function StylePage({ s }: { s: StyleName }) {
           </div>
         </Section>
         <Section id="motion" title="Motion" lede={COPY[s].motion} />
-        <Section id="from" title="From" lede={`It started in ${COPY[s].from}`} />
         <PrevNext href={`/styles/${s}`} />
       </article>
-      <Rail items={['Start with it', 'Rules', 'Colour', 'Motion', 'From']} />
+      <Rail items={['Installation', 'Rules', 'Colour', 'Motion']} />
     </>
   )
 }

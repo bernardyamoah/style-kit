@@ -5,7 +5,7 @@ import { useCopy } from '@/lib/copy'
 import { linkClick, navigate } from '@/lib/router'
 import { CopyIcon, Scope } from '@/ui/bits'
 
-// The front door: what it is, the three styles, what you get.
+// The front door: what it is and the three styles.
 
 const STACK = [
   { s: 'quiet-serif' as const, eyebrow: 'My own thing · 2026', title: 'Whisper Studio', body: 'Your Mac types out interviews and voice notes. Nothing leaves it.' },
@@ -15,13 +15,6 @@ const STACK = [
 
 const SHORT = { desk: 'Cream paper, ink outlines, stickers.', quiet: 'Grey paper, Geist, one blue.', 'quiet-serif': 'Newsreader, one page, a blue line.' }
 
-const GET = [
-  ['Tokens', 'Light and dark, contrast-checked.'],
-  ['Components', 'Copied in, yours to change.'],
-  ['Rules', 'Plain words, for you and Claude.'],
-  ['Pencil kit', 'Design before you build.'],
-]
-
 export function Home() {
   const copy = useCopy()
   const cmd = 'npx shadcn@latest add @style-kit/quiet-serif'
@@ -29,18 +22,15 @@ export function Home() {
     <div className="home">
       <section className="home__hero">
         <div className="home__intro">
-          <a className="announce" href="/docs/dark-mode" onClick={linkClick}>
-            <span className="dot" style={{ background: 'var(--live)' }} /> Every style now has a dark mode <span className="soft">→</span>
-          </a>
           <h1 className="home__title">
             Three styles.
             <br />
             One kit.
           </h1>
-          <p className="lede soft">The looks behind subtrack and my portfolio. Pick one; every component follows.</p>
+          <p className="lede soft">For shadcn/ui, in light and dark. Install a style and every component follows.</p>
           <div className="demo-row" style={{ justifyContent: 'flex-start' }}>
-            <a className="pill pill--ink" href="/docs/introduction" onClick={linkClick}>Read the docs</a>
-            <a className="pill" href="/create" onClick={linkClick}>Start a project</a>
+            <a className="pill pill--ink" href="/docs/installation" onClick={linkClick}>Get started</a>
+            <a className="pill" href="/components/button" onClick={linkClick}>Components</a>
           </div>
           <button type="button" className="install" onClick={() => copy(cmd, 'Command copied')}>
             <span className="soft">$</span> {cmd} <CopyIcon />
@@ -84,7 +74,7 @@ export function Home() {
                 </div>
               </Scope>
               <div className="every__caption every__caption--row">
-                <span className="mono small">--style {s}</span>
+                <span className="mono small">@style-kit/{s}</span>
                 <a className="small soft" href={`/styles/${s}`} onClick={linkClick}>Docs →</a>
               </div>
             </div>
@@ -92,17 +82,8 @@ export function Home() {
         </div>
       </section>
 
-      <section className="home__get">
-        {GET.map(([t, d]) => (
-          <div key={t} className="home__get-item">
-            <strong>{t}</strong>
-            <span className="soft small">{d}</span>
-          </div>
-        ))}
-      </section>
-
       <footer className="home__foot">
-        <span className="eyebrow">Made in Accra</span>
+        <span className="eyebrow">MIT · <a href="https://github.com/bernardyamoah/style-kit" target="_blank" rel="noreferrer">GitHub</a></span>
         <span className="eyebrow">
           Thanks to <a href="https://github.com/shadcn-ui/ui" target="_blank" rel="noreferrer">shadcn/ui</a> and{' '}
           <a href="https://github.com/emilkowalski/skills" target="_blank" rel="noreferrer">Emil Kowalski</a>
