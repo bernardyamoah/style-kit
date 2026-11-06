@@ -86,7 +86,6 @@ export function Search({ open, onClose }: { open: boolean; onClose: () => void }
         </ul>
         <div className="search__foot">
           <span className="eyebrow">↑↓ move · ↵ open · esc close</span>
-          <span className="eyebrow">Opens instantly: used too often to animate</span>
         </div>
       </div>
     </div>
