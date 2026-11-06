@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Bernard's three styles (desk, quiet, quiet-serif) as a shadcn-compatible design system: tokens, 59 components, a CLI and a Claude Code skill.",
+  "license": "MIT",
   "keywords": [
     "design-system",
     "shadcn",

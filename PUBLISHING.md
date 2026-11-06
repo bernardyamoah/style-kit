@@ -12,7 +12,7 @@ Not published yet. `package.json` still has `"private": true`, so nothing can go
 1. **The name.** Both are free on npm (checked 4 Nov 2026):
    - `style-kit`: unscoped, so it's `npx style-kit init`. Short; the one people would type.
    - `@bernardyamoah/style-kit`: scoped to you; `npx @bernardyamoah/style-kit init`. Scoped packages are private by default, so they need `--access public` (already set in `publishConfig`).
-2. **A licence.** There's none yet. MIT matches everything the kit builds on. Add a `LICENSE` file and `"license": "MIT"`. The shadcn-derived files keep shadcn's notice (`registry/ui/LICENSE-shadcn.md`).
+2. **The licence** is MIT (`LICENSE`, `"license": "MIT"`). The shadcn-derived files keep shadcn's notice (`registry/ui/LICENSE-shadcn.md`).
 3. **A public GitHub repo**, if you want provenance (below). Publishing works without one.
 
 ## The first publish (from this machine)
@@ -22,7 +22,7 @@ npm's trusted publishing is set up per package, so the first version goes out by
 ```bash
 npm login                      # opens the browser; your npm account needs 2FA on
 cd style-kit
-# in package.json: set "name", add "license", delete "private": true
+# in package.json: set "name", delete "private": true
 npm pack --dry-run             # check the file list: about 110 files, ~245 kB
 npm publish                    # runs prepublishOnly first: build + tests
 ```

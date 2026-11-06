@@ -153,3 +153,6 @@ Code the kit and its projects use (all permissive licences; their notices ship i
 
 Fonts, through Fontsource, all under the SIL Open Font License 1.1: Nunito (Vernon Adams), DM Sans (Colophon Foundry), Caveat (Impallari Type), JetBrains Mono (JetBrains), Geist (Vercel), Newsreader (Production Type).
 
+## Licence
+
+MIT, © 2026 Bernard Yaw Amoah Yamoah (`LICENSE`). The files from shadcn/ui keep their own MIT notice (`registry/ui/LICENSE-shadcn.md`).
