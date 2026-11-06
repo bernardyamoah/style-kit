@@ -147,14 +147,15 @@ try {
     const save = (await page.$$('.preview__stage button'))[0]
     await save.click()
     await wait(600)
-    const shown = await page.evaluate(() => ({ n: document.querySelectorAll('.sk-toast').length, role: document.querySelector('.sk-toast')?.getAttribute('role') }))
-    await page.hover('.sk-toast')
+    const T = '[data-sileo-toast]'
+    const shown = await page.evaluate((t) => ({ n: document.querySelectorAll(t).length, live: document.querySelector('[data-sileo-viewport]')?.getAttribute('aria-live') }), T)
+    await page.hover(T)
     await wait(4800)
-    const held = await page.evaluate(() => document.querySelectorAll('.sk-toast').length)
+    const held = await page.evaluate((t) => document.querySelectorAll(t).length, T)
     await page.mouse.move(5, 5)
     await wait(4600)
-    const gone = await page.evaluate(() => document.querySelectorAll('.sk-toast').length)
-    shown.n === 1 && shown.role === 'status' && held === 1 && gone === 0 ? pass('toast: appears as a status, waits while hovered, then leaves') : fail(`toast: ${JSON.stringify({ shown, held, gone })}`)
+    const gone = await page.evaluate((t) => document.querySelectorAll(t).length, T)
+    shown.n === 1 && shown.live === 'polite' && held === 1 && gone === 0 ? pass('toast: Sileo appears politely, waits while hovered, then leaves') : fail(`toast: ${JSON.stringify({ shown, held, gone })}`)
     await page.close()
   }
 
@@ -204,7 +205,25 @@ try {
     await page.close()
   }
 
-  // 10. every interactive component, used with the mouse and keyboard
+  // 10. the docs navigation hides and shows, and the choice survives a reload
+  {
+    const { page } = await open('/docs/colour?style=quiet&mode=light')
+    await page.click('.nav-toggle')
+    await wait(400)
+    const state = () => page.evaluate(() => ({ nav: document.querySelector('.layout').dataset.nav, inert: document.querySelector('#docs-nav').inert, width: Math.round(document.querySelector('#docs-nav').getBoundingClientRect().width), label: document.querySelector('.nav-toggle').getAttribute('aria-label') }))
+    const closed = await state()
+    await page.reload({ waitUntil: 'networkidle0' })
+    const kept = await state()
+    await page.click('.nav-toggle')
+    await wait(400)
+    const opened = await state()
+    await page.evaluate(() => localStorage.removeItem('sk:nav'))
+    const ok = closed.nav === 'closed' && closed.inert && closed.width === 0 && closed.label === 'Show navigation' && kept.nav === 'closed' && opened.nav === 'open' && !opened.inert && opened.width > 150
+    ok ? pass('navigation: hides to nothing, out of the tab order, remembered; shows again') : fail(`navigation: ${JSON.stringify({ closed, kept, opened })}`)
+    await page.close()
+  }
+
+  // 11. every interactive component, used with the mouse and keyboard
   await behaviours({ open, pass, fail })
 } finally {
   await browser.close()

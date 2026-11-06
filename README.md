@@ -38,7 +38,7 @@ The registry is built from `styles/*.json` and `registry/` by `npm run build`: `
 
 ## Components
 
-59 of them: shadcn's whole set with shadcn's APIs, in each style's tokens, plus style-kit's own (segmented, toast, line, sticker, scribble). Button, card, badge, field, input, label, sheet and skeleton are written here; the other 46 are shadcn's code, restyled.
+58 of them: shadcn's whole set with shadcn's APIs, in each style's tokens, plus style-kit's own (segmented, toast, line, sticker, scribble). Button, card, badge, field, input, label, sheet and skeleton are written here; the other 45 are shadcn's code, restyled.
 
 To pull in a newer shadcn, get its sources with the shadcn CLI in a scratch project and run the importer:
 
@@ -125,8 +125,8 @@ Known: quiet's soft grey text (`#737373` on `#F7F7F7`) is 4.43:1, just under AA.
 ## Credits
 
 Ideas:
-- **Emil Kowalski** (github.com/emilkowalski/skills): the motion rules: the frequency test, ease-out for UI, the curves (`0.23, 1, 0.32, 1`, `0.77, 0, 0.175, 1`, `0.32, 0.72, 0, 1`), press feedback, transitions over keyframes, the never-ship list. The toast follows his Sonner; the sheet's curve and flick follow his Vaul.
-- **shadcn/ui** (github.com/shadcn-ui/ui, MIT, © 2023 shadcn): the model, the CLI and registry format the kit installs through, the APIs of every component, and the source of 46 of them. Those files (`registry/ui/*`, marked at the top) are shadcn's code restyled by `scripts/import-shadcn.mjs`; shadcn's licence is in `registry/ui/LICENSE-shadcn.md`. The state variants in our Tailwind theme come from shadcn's `tailwind.css`.
+- **Emil Kowalski** (github.com/emilkowalski/skills): the motion rules: the frequency test, ease-out for UI, the curves (`0.23, 1, 0.32, 1`, `0.77, 0, 0.175, 1`, `0.32, 0.72, 0, 1`), press feedback, transitions over keyframes, the never-ship list. The sheet's curve and flick follow his Vaul.
+- **shadcn/ui** (github.com/shadcn-ui/ui, MIT, © 2023 shadcn): the model, the CLI and registry format the kit installs through, the APIs of every component, and the source of 45 of them. Those files (`registry/ui/*`, marked at the top) are shadcn's code restyled by `scripts/import-shadcn.mjs`; shadcn's licence is in `registry/ui/LICENSE-shadcn.md`. The state variants in our Tailwind theme come from shadcn's `tailwind.css`.
 
 Code the kit and its projects use (all permissive licences; their notices ship in each package):
 
@@ -143,7 +143,7 @@ Code the kit and its projects use (all permissive licences; their notices ship i
 | react-day-picker | Giampaolo Bellavite | MIT | calendar |
 | embla-carousel-react | David Jerleke | MIT | carousel |
 | recharts | Recharts group | MIT | chart |
-| sonner | Emil Kowalski | MIT | sonner |
+| sileo | hiaaryan | MIT | toast, the default |
 | input-otp | Guilherme Rodz | MIT | input-otp |
 | react-resizable-panels | Brian Vaughn | MIT | resizable |
 | tw-animate-css | Luca Bockmann | MIT | enter and exit animations |

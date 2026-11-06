@@ -1,26 +1,29 @@
-/* Toast motion (the look is utilities in toast.tsx). After Sonner and Emil
-   Kowalski: transitions, not keyframes, so a new toast retargets the stack. */
+/* Sileo in the style's tokens (the motion is Sileo's own spring). The pill is
+   an SVG, so its colour is a CSS fill, which beats the fill attribute. Sileo
+   injects its CSS at runtime, after this file, so every rule here is scoped
+   under the viewport to win on specificity. */
 
-.sk-toast {
-  transition: transform 400ms ease, opacity 400ms ease;
+[data-sileo-viewport] {
+  --sileo-state-success: var(--live);
+  --sileo-state-error: var(--danger);
+  --sileo-state-info: var(--toast-action);
+  --sileo-state-action: var(--toast-action);
+  --sileo-state-loading: var(--toast-action);
+  z-index: 60;
 }
 
-.sk-toast[data-state='entering'] {
-  opacity: 0;
-  transform: translateY(100%);
+[data-sileo-viewport] [data-sileo-pill],
+[data-sileo-viewport] [data-sileo-body] {
+  fill: var(--toast-bg);
 }
 
-.sk-toast[data-state='leaving'] {
-  opacity: 0;
-  transform: translateY(8px);
-  transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out);
+[data-sileo-viewport] [data-sileo-title] {
+  font: var(--toast-font);
+  text-transform: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sk-toast,
-  .sk-toast[data-state='entering'],
-  .sk-toast[data-state='leaving'] {
-    transform: none;
-    transition: opacity 200ms ease;
-  }
+[data-sileo-viewport] [data-sileo-description] {
+  font: var(--toast-font);
+  font-weight: 400;
+  color: color-mix(in oklch, var(--toast-fg) 70%, transparent);
 }

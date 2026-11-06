@@ -202,12 +202,6 @@ const TESTS = {
     const after = await page.$eval(`${stage} [data-slot=carousel-previous]`, (e) => e.disabled)
     return before === true && after === false ? true : { before, after }
   },
-  async sonner(page) {
-    await page.click(`${stage} button`)
-    await wait(600)
-    const toast = await page.$eval('[data-sonner-toast]', (e) => e.textContent).catch(() => null)
-    return toast?.includes('Saved') ? true : { toast }
-  },
   async pagination(page) {
     const links = await page.$$eval(`${stage} a`, (els) => els.map((e) => [e.textContent.trim(), e.getAttribute('aria-current')]))
     const current = links.find(([, c]) => c === 'page')
@@ -221,7 +215,15 @@ const TESTS = {
   },
   async sidebar(page) {
     const items = await page.$$eval(`${stage} [data-slot=sidebar-menu-button]`, (els) => els.map((e) => [e.textContent.trim(), e.hasAttribute('data-active')]))
-    return items.length === 4 && items[0][1] && !items[1][1] ? true : { items }
+    // the trigger folds it to its icons and back
+    const state = () => page.$eval(`${stage} [data-slot=sidebar][data-state]`, (e) => [e.dataset.state, Math.round(e.querySelector('[data-slot=sidebar-container]').getBoundingClientRect().width)])
+    await page.click(`${stage} [data-slot=sidebar-trigger]`)
+    await wait(400)
+    const folded = await state()
+    await page.click(`${stage} [data-slot=sidebar-trigger]`)
+    await wait(400)
+    const open = await state()
+    return items.length === 4 && items[0][1] && !items[1][1] && folded[0] === 'collapsed' && folded[1] < 60 && open[0] === 'expanded' && open[1] > 200 ? true : { items, folded, open }
   },
   async resizable(page) {
     await page.focus(`${stage} [data-slot=resizable-handle]`)

@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { AlignCenter, AlignLeft, AlignRight, Bold, Calendar as CalendarIcon, ChevronsUpDown, CreditCard, Inbox, Info, Italic, LogOut, Plus, Search, Settings, TriangleAlert, User } from 'lucide-react'
 import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts'
-import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -41,9 +40,8 @@ import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/componen
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
-import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider } from '@/components/ui/sidebar'
+import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
 import { Slider } from '@/components/ui/slider'
-import { Toaster } from '@/components/ui/sonner'
 import { Spinner } from '@/components/ui/spinner'
 import { Switch } from '@/components/ui/switch'
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
@@ -1126,8 +1124,10 @@ export const MORE: ComponentDoc[] = [
     lede: 'An app’s side navigation.',
     floating: true,
     preview: () => (
-      <SidebarProvider className="h-80 min-h-0 w-full max-w-xl overflow-hidden rounded-panel border-panel">
-        <Sidebar collapsible="none">
+      // collapsible="icon": the trigger (or ⌘B) folds it to its icons. Absolute
+      // rather than fixed, so it stays inside the preview.
+      <SidebarProvider className="relative h-80 min-h-0 w-full max-w-xl overflow-hidden rounded-panel border border-line bg-paper">
+        <Sidebar collapsible="icon" className="absolute h-full">
           <SidebarContent>
             <SidebarGroup>
               <SidebarGroupLabel>Spending</SidebarGroupLabel>
@@ -1142,7 +1142,7 @@ export const MORE: ComponentDoc[] = [
                     const I = Icon as typeof Inbox
                     return (
                       <SidebarMenuItem key={t as string}>
-                        <SidebarMenuButton isActive={t === 'Home'}>
+                        <SidebarMenuButton isActive={t === 'Home'} tooltip={t as string}>
                           <I />
                           <span>{t as string}</span>
                         </SidebarMenuButton>
@@ -1154,12 +1154,17 @@ export const MORE: ComponentDoc[] = [
             </SidebarGroup>
           </SidebarContent>
         </Sidebar>
-        <SidebarInset className="grid place-items-center t-small text-ink-soft">Your page</SidebarInset>
+        <SidebarInset>
+          <header className="flex items-center gap-2 border-b border-line p-2">
+            <SidebarTrigger />
+            <span className="t-small text-ink-soft">Your page</span>
+          </header>
+        </SidebarInset>
       </SidebarProvider>
     ),
     files: src('sidebar'),
     usage: `<SidebarProvider>
-  <Sidebar>
+  <Sidebar collapsible="icon">
     <SidebarContent>
       <SidebarGroup>
         <SidebarMenu>
@@ -1168,7 +1173,9 @@ export const MORE: ComponentDoc[] = [
       </SidebarGroup>
     </SidebarContent>
   </Sidebar>
-  <SidebarInset>…</SidebarInset>
+  <SidebarInset>
+    <SidebarTrigger />
+  </SidebarInset>
 </SidebarProvider>`,
     variants: [['collapsible', 'offcanvas, icon, none'], ['side', 'left or right']],
     rules: ['Apps with many sections.', 'Marketing pages.', 'Slides 200 ms; a sheet on phones.', 'A nav landmark; ⌘B toggles it.'],
@@ -1190,25 +1197,6 @@ export const MORE: ComponentDoc[] = [
     usage: `<Slider defaultValue={[60]} max={100} step={1} />`,
     variants: [['single', 'one thumb'], ['range', 'two thumbs']],
     rules: ['Rough values.', 'Exact numbers; use an input.', 'The thumb follows the pointer.', 'Arrow keys step; Page keys jump.'],
-  }),
-  entry({
-    slug: 'sonner',
-    title: 'Sonner',
-    lede: 'Emil Kowalski’s toasts.',
-    floating: true,
-    preview: () => (
-      <>
-        <Toaster />
-        {row(<Button variant="outline" onClick={() => toast('Saved', { description: 'We’ll remind you 2 days before.', action: { label: 'Undo', onClick: () => {} } })}>Show a toast</Button>)}
-      </>
-    ),
-    files: src('sonner'),
-    usage: `// once, near the root
-<Toaster />
-
-toast('Saved', { description: 'We’ll remind you 2 days before.' })`,
-    variants: [['toast, success, error, promise', 'the kinds']],
-    rules: ['Past tense: Saved, Sent.', 'Anything people must read.', 'Slides in; stacks; waits on hover.', 'Announced politely.'],
   }),
   entry({
     slug: 'spinner',

@@ -18,6 +18,8 @@ import { KIT } from '../lib/tokens.mjs'
 import { TUNE } from './shadcn-tune.mjs'
 
 const OURS = new Set(['button', 'card', 'badge', 'field', 'input', 'label', 'sheet', 'skeleton', 'toast'])
+// shadcn components the kit leaves out: the toast is Sileo (toast.tsx), not Sonner
+const SKIP = new Set(['sonner'])
 
 // shadcn colour -> style-kit colour (both are CSS variables, so opacity suffixes still work)
 const COLOUR = {
@@ -225,7 +227,6 @@ const DESCRIBE = {
   separator: 'A line between things.',
   sidebar: 'An app’s side navigation.',
   slider: 'A value along a range.',
-  sonner: 'Emil Kowalski’s toasts.',
   spinner: 'Busy, for a moment.',
   switch: 'On or off, right away.',
   table: 'Rows and columns.',
@@ -243,7 +244,7 @@ if (from) {
   const done = []
   for (const f of readdirSync(from).filter((f) => f.endsWith('.tsx'))) {
     const name = basename(f, '.tsx')
-    if (OURS.has(name) || (only.length && !only.includes(name))) continue
+    if (OURS.has(name) || SKIP.has(name) || (only.length && !only.includes(name))) continue
     let src = restyleSource(readFileSync(join(from, f), 'utf8'))
     const tune = TUNE[name] ?? {}
     // whole class lists, by data-slot: everything in the cn(...) after data-slot="x" (or its first string)

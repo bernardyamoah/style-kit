@@ -98,8 +98,8 @@ function ToastDemo() {
   const toast = useToast()
   return row(
     <>
-      <Button onClick={() => toast('Saved. We’ll remind you 2 days before.', { action: { label: 'Undo', onClick: () => {} } })}>Save</Button>
-      <Button variant="outline" onClick={() => toast('That didn’t send. Try again in a minute.', { error: true })}>Show an error</Button>
+      <Button onClick={() => toast('Saved', { description: 'We’ll remind you 2 days before.', action: { label: 'Undo', onClick: () => {} } })}>Save</Button>
+      <Button variant="outline" onClick={() => toast('Didn’t send', { description: 'Try again in a minute.', error: true })}>Show an error</Button>
     </>,
   )
 }
@@ -320,13 +320,15 @@ import { Input } from '@/components/ui/input'
     lede: 'Says it worked, then leaves.',
     preview: () => <ToastDemo />,
     files: [['toast.tsx', toastSrc], ['toast.css', toastCss]],
-    usage: `const toast = useToast()
-toast('Saved', { action: { label: 'Undo', onClick: undo } })`,
-    variants: [['default', 'it worked'], ['error', 'it didn’t']],
+    usage: `import { toast } from '@/components/ui/toast'
+
+toast('Saved', { action: { label: 'Undo', onClick: undo } })
+toast.promise(save(), { loading: { title: 'Saving' }, success: { title: 'Saved' }, error: { title: 'Didn’t save' } })`,
+    variants: [['default', 'it worked'], ['error', 'it didn’t'], ['description', 'grows to show more'], ['toast.success / warning / info / promise', 'Sileo’s own calls']],
     do: 'Past tense: Saved, Sent.',
     dont: 'Anything people must read.',
-    motion: 'In 400 ms. Waits while you hover.',
-    a11y: 'Announced politely; errors interrupt.',
+    motion: 'Sileo’s spring. Waits while you hover.',
+    a11y: 'Announced politely.',
   },
   {
     slug: 'skeleton',

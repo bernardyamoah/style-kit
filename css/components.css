@@ -14,8 +14,6 @@
     --text-sm--line-height: calc(1.25 / 0.875);
     --font-weight-normal: 400;
     --font-weight-medium: 500;
-    --font-weight-semibold: 600;
-    --font-weight-bold: 700;
     --tracking-tight: -0.025em;
     --tracking-normal: 0em;
     --tracking-widest: 0.1em;
@@ -54,9 +52,6 @@
   }
   .invisible {
     visibility: hidden;
-  }
-  .visible {
-    visibility: visible;
   }
   .sr-only {
     position: absolute;
@@ -147,9 +142,6 @@
   .bottom-0 {
     bottom: 0px;
   }
-  .bottom-\[calc\(20px\+env\(safe-area-inset-bottom\)\)\] {
-    bottom: calc(20px + env(safe-area-inset-bottom));
-  }
   .-left-12 {
     left: calc(var(--spacing) * -12);
   }
@@ -179,9 +171,6 @@
   }
   .z-50 {
     z-index: 50;
-  }
-  .z-60 {
-    z-index: 60;
   }
   .order-first {
     order: -9999;
@@ -599,9 +588,6 @@
   .max-w-\[calc\(100\%-2rem\)\] {
     max-width: calc(100% - 2rem);
   }
-  .max-w-\[min\(92vw\,440px\)\] {
-    max-width: min(92vw, 440px);
-  }
   .max-w-max {
     max-width: max-content;
   }
@@ -806,9 +792,6 @@
   .justify-start {
     justify-content: flex-start;
   }
-  .justify-items-center {
-    justify-items: center;
-  }
   .gap-\(--accordion-gap\) {
     gap: var(--accordion-gap);
   }
@@ -957,9 +940,6 @@
   }
   .rounded-tabs {
     border-radius: var(--tabs-radius);
-  }
-  .rounded-toast {
-    border-radius: var(--toast-radius);
   }
   .rounded-xl {
     border-radius: var(--radius-xl);
@@ -1151,9 +1131,6 @@
   .bg-thumb-bg {
     background-color: var(--thumb-bg);
   }
-  .bg-toast-bg {
-    background-color: var(--toast-bg);
-  }
   .bg-toggle-group-bg {
     background-color: var(--toggle-group-bg);
   }
@@ -1322,9 +1299,6 @@
   .pr-2 {
     padding-right: calc(var(--spacing) * 2);
   }
-  .pr-3 {
-    padding-right: calc(var(--spacing) * 3);
-  }
   .pr-8 {
     padding-right: calc(var(--spacing) * 8);
   }
@@ -1357,9 +1331,6 @@
   }
   .pl-7 {
     padding-left: calc(var(--spacing) * 7);
-  }
-  .pl-\[18px\] {
-    padding-left: 18px;
   }
   .text-center {
     text-align: center;
@@ -1396,10 +1367,6 @@
     --tw-leading: var(--leading-snug);
     line-height: var(--leading-snug);
   }
-  .font-bold {
-    --tw-font-weight: var(--font-weight-bold);
-    font-weight: var(--font-weight-bold);
-  }
   .font-medium {
     --tw-font-weight: var(--font-weight-medium);
     font-weight: var(--font-weight-medium);
@@ -1407,10 +1374,6 @@
   .font-normal {
     --tw-font-weight: var(--font-weight-normal);
     font-weight: var(--font-weight-normal);
-  }
-  .font-semibold {
-    --tw-font-weight: var(--font-weight-semibold);
-    font-weight: var(--font-weight-semibold);
   }
   .font-badge {
     font: var(--badge-font);
@@ -1497,9 +1460,6 @@
       color: color-mix(in oklab, var(--ink) 75%, transparent);
     }
   }
-  .text-live {
-    color: var(--live);
-  }
   .text-page-active-fg {
     color: var(--page-active-fg);
   }
@@ -1514,12 +1474,6 @@
   }
   .text-solid-ink {
     color: var(--solid-ink);
-  }
-  .text-toast-action {
-    color: var(--toast-action);
-  }
-  .text-toast-fg {
-    color: var(--toast-fg);
   }
   .uppercase {
     text-transform: uppercase;
@@ -1536,9 +1490,6 @@
   }
   .decoration-1 {
     text-decoration-thickness: 1px;
-  }
-  .underline-offset-3 {
-    text-underline-offset: 3px;
   }
   .underline-offset-4 {
     text-underline-offset: 4px;
@@ -1629,10 +1580,6 @@
   }
   .shadow-thumb {
     --tw-shadow: var(--thumb-shadow);
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
-  .shadow-toast {
-    --tw-shadow: var(--toast-shadow);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .shadow-xl {
@@ -1913,9 +1860,6 @@
   .\[font\:800_11px\/1_var\(--f-body\)\] {
     font: 800 11px/1 var(--f-body);
   }
-  .\[font\:inherit\] {
-    font: inherit;
-  }
   .\[grid-area\:1\/1\] {
     grid-area: 1/1;
   }
@@ -1973,9 +1917,6 @@
   .border-thumb {
     border: var(--thumb-border);
   }
-  .border-toast {
-    border: var(--toast-border);
-  }
   .border-toggle {
     border: var(--toggle-border);
   }
@@ -1993,12 +1934,6 @@
   }
   .font-segmented {
     font: var(--segmented-font);
-  }
-  .font-toast {
-    font: var(--toast-font);
-  }
-  .paused {
-    animation-play-state: paused;
   }
   .rule-accordion {
     border-bottom: var(--accordion-rule);

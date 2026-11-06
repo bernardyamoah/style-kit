@@ -68,6 +68,6 @@ npm run build && npm test          # tokens, registry, contrast, motion lint, CL
 cd site && npm run check           # every page × style × mode: axe, 30 behaviour tests
 ```
 
-The install matrix (shadcn CLI into Vite and Next.js; `style-kit new`, `new --next` and `init`, each with all 59 components, typechecked and built) needs the network and a local registry server, so it isn't in `npm test` yet.
+The install matrix (shadcn CLI into Vite and Next.js; `style-kit new`, `new --next` and `init`, each with all 58 components, typechecked and built) needs the network and a local registry server, so it isn't in `npm test` yet.
 
 Sources: [npm trusted publishing](https://docs.npmjs.com/trusted-publishers), [publishing scoped public packages](https://docs.npmjs.com/creating-and-publishing-scoped-public-packages).
