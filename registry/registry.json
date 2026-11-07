@@ -801,6 +801,411 @@
         "cn@^0.5.2"
       ],
       "source": "shadcn"
+    },
+    {
+      "name": "nav-rail",
+      "title": "Nav rail",
+      "description": "An icon rail that picks a section, and a panel of that section’s pages, pinned beside it or opening on hover.",
+      "files": [
+        "nav-rail.tsx",
+        "nav-rail.css"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "requires": [
+        "tooltip"
+      ]
+    },
+    {
+      "name": "expanding-sidebar",
+      "title": "Expanding sidebar",
+      "description": "An icon strip that widens to show its labels while you’re on it, and can be pinned open.",
+      "files": [
+        "expanding-sidebar.tsx",
+        "expanding-sidebar.css"
+      ],
+      "dependencies": [
+        "cn"
+      ]
+    },
+    {
+      "name": "dock",
+      "title": "Dock",
+      "description": "A row of icons that swell under the pointer. For portfolios and landing pages.",
+      "files": [
+        "dock.tsx",
+        "dock.css"
+      ],
+      "dependencies": [
+        "cn"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "name": "sidebar-01",
+      "title": "Sidebar 01",
+      "description": "A simple sidebar with navigation grouped by section.",
+      "files": [
+        "page.tsx",
+        "components/app-sidebar.tsx",
+        "components/search-form.tsx",
+        "components/version-switcher.tsx"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "requires": [
+        "breadcrumb",
+        "dropdown-menu",
+        "label",
+        "separator",
+        "sidebar"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "sidebar-02",
+      "title": "Sidebar 02",
+      "description": "A sidebar with collapsible sections.",
+      "files": [
+        "page.tsx",
+        "components/app-sidebar.tsx",
+        "components/search-form.tsx",
+        "components/version-switcher.tsx"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "requires": [
+        "breadcrumb",
+        "collapsible",
+        "dropdown-menu",
+        "label",
+        "separator",
+        "sidebar"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "sidebar-03",
+      "title": "Sidebar 03",
+      "description": "A sidebar with submenus.",
+      "files": [
+        "page.tsx",
+        "components/app-sidebar.tsx"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "requires": [
+        "breadcrumb",
+        "separator",
+        "sidebar"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "sidebar-04",
+      "title": "Sidebar 04",
+      "description": "A floating sidebar with submenus.",
+      "files": [
+        "page.tsx",
+        "components/app-sidebar.tsx"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "requires": [
+        "breadcrumb",
+        "separator",
+        "sidebar"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "sidebar-05",
+      "title": "Sidebar 05",
+      "description": "A sidebar with collapsible submenus.",
+      "files": [
+        "page.tsx",
+        "components/app-sidebar.tsx",
+        "components/search-form.tsx"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "requires": [
+        "breadcrumb",
+        "collapsible",
+        "label",
+        "separator",
+        "sidebar"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "sidebar-06",
+      "title": "Sidebar 06",
+      "description": "A sidebar with submenus as dropdowns.",
+      "files": [
+        "page.tsx",
+        "components/app-sidebar.tsx",
+        "components/nav-main.tsx",
+        "components/sidebar-opt-in-form.tsx"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "requires": [
+        "breadcrumb",
+        "button",
+        "card",
+        "dropdown-menu",
+        "separator",
+        "sidebar"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "sidebar-07",
+      "title": "Sidebar 07",
+      "description": "A sidebar that collapses to icons.",
+      "files": [
+        "page.tsx",
+        "components/app-sidebar.tsx",
+        "components/nav-main.tsx",
+        "components/nav-projects.tsx",
+        "components/nav-user.tsx",
+        "components/team-switcher.tsx"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "requires": [
+        "avatar",
+        "breadcrumb",
+        "collapsible",
+        "dropdown-menu",
+        "separator",
+        "sidebar"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "sidebar-08",
+      "title": "Sidebar 08",
+      "description": "An inset sidebar with secondary navigation.",
+      "files": [
+        "page.tsx",
+        "components/app-sidebar.tsx",
+        "components/nav-main.tsx",
+        "components/nav-projects.tsx",
+        "components/nav-secondary.tsx",
+        "components/nav-user.tsx"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "requires": [
+        "avatar",
+        "breadcrumb",
+        "collapsible",
+        "dropdown-menu",
+        "separator",
+        "sidebar"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "sidebar-09",
+      "title": "Sidebar 09",
+      "description": "Collapsible nested sidebars.",
+      "files": [
+        "page.tsx",
+        "components/app-sidebar.tsx",
+        "components/nav-user.tsx"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "requires": [
+        "avatar",
+        "breadcrumb",
+        "dropdown-menu",
+        "label",
+        "separator",
+        "sidebar",
+        "switch"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "sidebar-10",
+      "title": "Sidebar 10",
+      "description": "A sidebar in a popover.",
+      "files": [
+        "page.tsx",
+        "components/app-sidebar.tsx",
+        "components/nav-actions.tsx",
+        "components/nav-favorites.tsx",
+        "components/nav-main.tsx",
+        "components/nav-secondary.tsx",
+        "components/nav-workspaces.tsx",
+        "components/team-switcher.tsx"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "requires": [
+        "breadcrumb",
+        "button",
+        "collapsible",
+        "dropdown-menu",
+        "popover",
+        "separator",
+        "sidebar"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "sidebar-11",
+      "title": "Sidebar 11",
+      "description": "A sidebar with a collapsible file tree.",
+      "files": [
+        "page.tsx",
+        "components/app-sidebar.tsx"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "requires": [
+        "breadcrumb",
+        "collapsible",
+        "separator",
+        "sidebar"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "sidebar-12",
+      "title": "Sidebar 12",
+      "description": "A sidebar with a calendar.",
+      "files": [
+        "page.tsx",
+        "components/app-sidebar.tsx",
+        "components/calendars.tsx",
+        "components/date-picker.tsx",
+        "components/nav-user.tsx"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "requires": [
+        "avatar",
+        "breadcrumb",
+        "calendar",
+        "collapsible",
+        "dropdown-menu",
+        "separator",
+        "sidebar"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "sidebar-13",
+      "title": "Sidebar 13",
+      "description": "A sidebar in a dialog.",
+      "files": [
+        "page.tsx",
+        "components/settings-dialog.tsx"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "requires": [
+        "breadcrumb",
+        "button",
+        "dialog",
+        "sidebar"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "sidebar-14",
+      "title": "Sidebar 14",
+      "description": "A sidebar on the right.",
+      "files": [
+        "page.tsx",
+        "components/app-sidebar.tsx"
+      ],
+      "dependencies": [],
+      "requires": [
+        "breadcrumb",
+        "sidebar"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "sidebar-15",
+      "title": "Sidebar 15",
+      "description": "A left and right sidebar.",
+      "files": [
+        "page.tsx",
+        "components/calendars.tsx",
+        "components/date-picker.tsx",
+        "components/nav-favorites.tsx",
+        "components/nav-main.tsx",
+        "components/nav-secondary.tsx",
+        "components/nav-user.tsx",
+        "components/nav-workspaces.tsx",
+        "components/sidebar-left.tsx",
+        "components/sidebar-right.tsx",
+        "components/team-switcher.tsx"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "requires": [
+        "avatar",
+        "breadcrumb",
+        "calendar",
+        "collapsible",
+        "dropdown-menu",
+        "separator",
+        "sidebar"
+      ],
+      "source": "shadcn"
+    },
+    {
+      "name": "sidebar-16",
+      "title": "Sidebar 16",
+      "description": "A sidebar with a sticky site header.",
+      "files": [
+        "page.tsx",
+        "components/app-sidebar.tsx",
+        "components/nav-main.tsx",
+        "components/nav-projects.tsx",
+        "components/nav-secondary.tsx",
+        "components/nav-user.tsx",
+        "components/search-form.tsx",
+        "components/site-header.tsx"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "requires": [
+        "avatar",
+        "breadcrumb",
+        "button",
+        "collapsible",
+        "dropdown-menu",
+        "label",
+        "separator",
+        "sidebar"
+      ],
+      "source": "shadcn"
     }
   ]
 }

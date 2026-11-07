@@ -22,6 +22,9 @@ const ROUTES = [
     .filter((n) => n !== 'input' && n !== 'label')
     .map((s) => `/components/${s}`),
   ...STYLES.map((s) => `/styles/${s}`),
+  // the blocks gallery, and each block on its own
+  '/blocks/sidebar',
+  ...JSON.parse(readFileSync(new URL('../../registry/registry.json', import.meta.url), 'utf8')).blocks.map((b) => `/view/${b.name}`),
 ]
 // Nothing is exempt: every contrast issue fails.
 const KNOWN = []
@@ -223,7 +226,27 @@ try {
     await page.close()
   }
 
-  // 11. every interactive component, used with the mouse and keyboard
+  // 11. the navigation's groups fold, and the filter narrows it
+  {
+    const { page } = await open('/components/button?style=quiet&mode=light')
+    const heads = await page.$$('.layout__nav .sidebar__head')
+    await heads[0].click() // Get started
+    await wait(400)
+    const folded = await page.$eval('.layout__nav .sidebar__group', (g) => ({ open: g.hasAttribute('data-open'), h: Math.round(g.querySelector('.sidebar__fold').getBoundingClientRect().height) }))
+    // the group with the current page can't fold away
+    const comps = await page.$$eval('.layout__nav .sidebar__group', (gs) => gs.find((g) => g.textContent.includes('Accordion')).hasAttribute('data-open'))
+    await page.click('.layout__nav .sidebar__filter')
+    await page.keyboard.type('dock')
+    await wait(100)
+    const hits = await page.$$eval('.layout__nav .sidebar__item', (els) => els.map((e) => e.textContent))
+    await page.keyboard.press('Escape')
+    const all = await page.$$eval('.layout__nav .sidebar__item', (els) => els.length)
+    await page.evaluate(() => localStorage.clear())
+    !folded.open && folded.h === 0 && comps && hits.length === 1 && hits[0] === 'Dock' && all > 60 ? pass('navigation: groups fold, the current one stays open, the filter narrows it') : fail(`navigation groups: ${JSON.stringify({ folded, comps, hits, all })}`)
+    await page.close()
+  }
+
+  // 12. every interactive component, used with the mouse and keyboard
   await behaviours({ open, pass, fail })
 } finally {
   await browser.close()

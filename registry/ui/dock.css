@@ -1,0 +1,36 @@
+/* Dock. Icons follow the pointer quickly while it's on the dock and settle
+   back more slowly when it leaves. The tray stretches with them. Labels fade
+   in on hover and focus, at their own size whatever the icon's scale. */
+.sk-dock__item,
+.sk-dock__tray {
+  transform-origin: 50% 100%;
+  transition: transform 220ms var(--ease-out);
+}
+
+.sk-dock__tray {
+  transform-origin: 50% 50%;
+}
+
+.sk-dock[data-active] .sk-dock__item,
+.sk-dock[data-active] .sk-dock__tray {
+  transition-duration: 90ms;
+}
+
+.sk-dock__label {
+  opacity: 0;
+  translate: -50% 4px;
+  transform-origin: 50% 100%;
+  transition: opacity 120ms var(--ease-out), translate 120ms var(--ease-out);
+}
+
+.sk-dock__item:hover .sk-dock__label,
+.sk-dock__item:focus-visible .sk-dock__label {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-dock__item,
+  .sk-dock__tray,
+  .sk-dock__label { transition: opacity 120ms ease-out; }
+}

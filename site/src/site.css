@@ -65,9 +65,31 @@ html[data-style='quiet-serif'] { --c-ui: var(--f-ui); --c-ui-w: 500; --c-text: v
 
 /* docs layout */
 .layout { display: grid; grid-template-columns: 220px minmax(0, 800px) 220px; gap: 40px; justify-content: center; padding: 40px 40px 0; }
-.sidebar { position: sticky; top: 104px; display: grid; gap: 28px; max-height: calc(100dvh - 120px); overflow: auto; padding-bottom: 40px; font-family: var(--c-ui); }
-.sidebar__group { display: grid; gap: 2px; }
-.sidebar__group > .eyebrow { margin-bottom: 6px; }
+/* the navigation folds away to nothing: the column closes, the list fades
+   and keeps its width so nothing reflows inside it */
+.layout { transition: grid-template-columns 200ms var(--ease-out); }
+.layout[data-nav='closed'] { grid-template-columns: 0 minmax(0, 800px) 220px; }
+.layout__nav { min-width: 0; overflow: clip; overflow-clip-margin: 8px; transition: opacity 150ms var(--ease-out), visibility 0s; }
+.layout__nav > .sidebar { width: 220px; }
+.layout[data-nav='closed'] .layout__nav { opacity: 0; visibility: hidden; transition: opacity 120ms var(--ease-out), visibility 0s 200ms; }
+.nav-toggle[data-home] { visibility: hidden; }
+.topbar__left .nav-toggle { margin-right: -24px; }
+@media (prefers-reduced-motion: reduce) { .layout, .layout__nav { transition: none; } }
+.sidebar { position: sticky; top: 104px; display: grid; align-content: start; gap: 20px; max-height: calc(100dvh - 120px); overflow: auto; padding-bottom: 40px; font-family: var(--c-ui); }
+.sidebar__filter { width: 100%; padding: 8px 10px; border: 0; border-radius: 8px; background: var(--wash); font: 400 13px/1.2 var(--c-ui); color: var(--ink); outline: none; }
+.sidebar__filter::placeholder { color: var(--ink-soft); }
+.sidebar__filter:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sidebar__group { display: grid; }
+.sidebar__head { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 4px 10px 6px; border: 0; background: none; color: var(--ink-soft); text-align: left; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .sidebar__head:hover { color: var(--ink); } }
+.sidebar__chev { transition: rotate 200ms var(--ease-out); }
+.sidebar__group:not([data-open]) .sidebar__chev { rotate: -90deg; }
+/* a group folds by its row track, so the links below close up with it */
+.sidebar__fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 200ms var(--ease-out), opacity 150ms var(--ease-out); }
+.sidebar__group:not([data-open]) .sidebar__fold { grid-template-rows: 0fr; opacity: 0; }
+.sidebar__items { display: grid; gap: 2px; min-height: 0; overflow: clip; overflow-clip-margin: 3px; }
+.sidebar__empty { padding: 0 10px; }
+@media (prefers-reduced-motion: reduce) { .sidebar__fold, .sidebar__chev { transition: none; } }
 .sidebar__item { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-radius: 6px; font-size: 14px; color: var(--ink-soft); }
 .sidebar__item[aria-current] { background: var(--wash); color: var(--ink); font-weight: 500; }
 @media (hover: hover) and (pointer: fine) { .sidebar__item:hover { color: var(--ink); } }
@@ -225,6 +247,8 @@ html[data-style='quiet-serif'] { --c-ui: var(--f-ui); --c-ui-w: 500; --c-text: v
 /* narrower screens */
 @media (max-width: 1180px) {
   .layout { grid-template-columns: 200px minmax(0, 1fr); }
+  .layout[data-nav='closed'] { grid-template-columns: 0 minmax(0, 1fr); }
+  .layout__nav > .sidebar { width: 200px; }
   .rail { display: none; }
 }
 @media (max-width: 860px) {
@@ -246,3 +270,12 @@ html[data-style='quiet-serif'] { --c-ui: var(--f-ui); --c-ui-w: 500; --c-text: v
   .table__head { display: none; }
   .pair__samples { grid-template-columns: 1fr; }
 }
+
+/* blocks: each one a full page, framed at desktop size and scaled to the column */
+.block { display: grid; gap: 12px; scroll-margin-top: 96px; }
+.block__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.block-frame { position: relative; overflow: hidden; border-radius: 12px; border: var(--hairline); background: var(--surface); }
+.block-frame iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+.block .install { justify-self: start; }
+.block-view { min-height: 100dvh; }
+.block__foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 16px; border-top: var(--hairline); }

@@ -34,6 +34,7 @@ import scribbleSrc from '@/components/ui/scribble.tsx?raw'
 import scribbleCss from '@/components/ui/scribble.css?raw'
 import type { StyleName } from '@/lib/prefs'
 import { MORE } from './components-more'
+import { NAVS } from './components-nav'
 
 // One entry per component page. The text is from the approved designs; the
 // previews render the real registry components inside a data-style wrapper.
@@ -413,6 +414,6 @@ toast.promise(save(), { loading: { title: 'Saving' }, success: { title: 'Saved' 
 ]
 
 // ours and shadcn's, alphabetical like shadcn's sidebar
-export const COMPONENTS: ComponentDoc[] = [...OWN, ...MORE].sort((a, b) => a.title.localeCompare(b.title))
+export const COMPONENTS: ComponentDoc[] = [...OWN, ...MORE, ...NAVS].sort((a, b) => a.title.localeCompare(b.title))
 
 export const componentBySlug = (slug: string) => COMPONENTS.find((c) => c.slug === slug)

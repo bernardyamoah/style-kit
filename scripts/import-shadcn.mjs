@@ -14,6 +14,7 @@
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { KIT } from '../lib/tokens.mjs'
 import { TUNE } from './shadcn-tune.mjs'
 
@@ -237,7 +238,8 @@ const DESCRIBE = {
   tooltip: 'A name for an icon.',
 }
 
-const [from, ...only] = process.argv.slice(2)
+// run only as a command, not when import-blocks.mjs borrows restyleSource
+const [from, ...only] = import.meta.url === pathToFileURL(process.argv[1] ?? '').href ? process.argv.slice(2) : []
 if (from) {
   const dest = join(KIT, 'registry/ui')
   mkdirSync(dest, { recursive: true })

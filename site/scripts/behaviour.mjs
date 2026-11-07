@@ -225,6 +225,58 @@ const TESTS = {
     const open = await state()
     return items.length === 4 && items[0][1] && !items[1][1] && folded[0] === 'collapsed' && folded[1] < 60 && open[0] === 'expanded' && open[1] > 200 ? true : { items, folded, open }
   },
+  async 'nav-rail'(page) {
+    // pinned: arrow keys move between sections and the panel follows
+    await page.focus(`${stage} [data-slot=nav-rail-item][aria-selected=true]`)
+    await page.keyboard.press('ArrowDown')
+    await wait(100)
+    const pinned = await page.evaluate((s) => ({ tab: document.activeElement?.dataset.value, title: document.querySelector(`${s} [data-slot=nav-rail-panel]`)?.textContent.slice(0, 8) }), stage)
+    // hover: the panel opens under the pointer and closes when it leaves
+    await page.evaluate((s) => [...document.querySelectorAll(`${s} [role=radio]`)].find((b) => b.textContent === 'On hover').click(), stage)
+    await wait(200)
+    const visible = () => page.$eval(`${stage} [data-slot=nav-rail-panel]`, (e) => getComputedStyle(e).visibility)
+    const before = await visible()
+    await page.hover(`${stage} [data-slot=nav-rail-item]`)
+    await wait(500)
+    const over = await visible()
+    await page.mouse.move(5, 5)
+    await wait(600)
+    const after = await visible()
+    return pinned.tab === 'calendar' && pinned.title.startsWith('Calendar') && before === 'hidden' && over === 'visible' && after === 'hidden' ? true : { pinned, before, over, after }
+  },
+  async 'expanding-sidebar'(page) {
+    // the panel is full width under a clip, so read whether it's open from the labels
+    const width = () => page.$eval(`${stage} [data-slot=expanding-sidebar]`, (e) => (getComputedStyle(e.querySelector('.sk-expand__label')).opacity === '1' ? 240 : 56))
+    const closed = await width()
+    // over the icon: closed, the rest of the link is clipped away
+    const icon = await (await page.$(`${stage} [data-slot=expanding-sidebar-item] svg`)).boundingBox()
+    await page.mouse.move(icon.x + icon.width / 2, icon.y + icon.height / 2)
+    await wait(600)
+    const hovered = await width()
+    await page.mouse.move(5, 5)
+    await wait(500)
+    // focus opens it too, so the keyboard gets the labels
+    await page.focus(`${stage} [data-slot=expanding-sidebar-item]`)
+    await wait(400)
+    const focused = await width()
+    await page.click(`${stage} [data-slot=expanding-sidebar-pin]`)
+    await page.mouse.move(5, 5)
+    await wait(500)
+    const pinned = await page.$eval(`${stage} [data-slot=expanding-sidebar-slot]`, (e) => Math.round(e.getBoundingClientRect().width))
+    return closed < 70 && hovered > 200 && focused > 200 && pinned > 200 ? true : { closed, hovered, focused, pinned }
+  },
+  async dock(page) {
+    const scale = () => page.$$eval(`${stage} [data-slot=dock-item]`, (els) => els.map((e) => +(/scale\(([\d.]+)\)/.exec(e.style.transform)?.[1] ?? 1)))
+    const box = await (await page.$(`${stage} [data-slot=dock-item]:nth-of-type(2)`)).boundingBox()
+    await page.mouse.move(box.x + box.width / 2 - 20, box.y + box.height / 2)
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    await wait(300)
+    const over = await scale()
+    await page.mouse.move(5, 5)
+    await wait(400)
+    const after = await scale()
+    return over[1] > 1.5 && over[1] > over[0] && over[1] > over[3] && after.every((x) => x === 1) ? true : { over, after }
+  },
   async resizable(page) {
     await page.focus(`${stage} [data-slot=resizable-handle]`)
     const before = await page.$eval(`${stage} [data-slot=resizable-panel]`, (e) => e.getBoundingClientRect().width)

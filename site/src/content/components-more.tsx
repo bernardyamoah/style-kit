@@ -39,6 +39,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Segmented } from '@/components/ui/segmented'
 import { Separator } from '@/components/ui/separator'
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
 import { Slider } from '@/components/ui/slider'
@@ -103,6 +104,64 @@ const chartConfig = { spend: { label: 'Spend', color: 'var(--chart-1)' } } satis
 const TAGS = Array.from({ length: 30 }, (_, i) => `v1.2.0-beta.${30 - i}`)
 
 type Entry = Omit<ComponentDoc, 'do' | 'dont' | 'motion' | 'a11y'> & { rules: [string, string, string, string] }
+// The Sidebar's own looks, one at a time: the trigger (or ⌘B) folds each to
+// its icons. Absolute rather than fixed, so it stays inside the preview.
+function SidebarDemo() {
+  const [look, setLook] = useState('sidebar')
+  const variant = look === 'floating' || look === 'inset' ? look : 'sidebar'
+  const side = look === 'right' ? 'right' : 'left'
+  return (
+    <div className="grid w-full max-w-xl justify-items-center gap-4">
+      <Segmented
+        label="Look"
+        value={look}
+        onChange={setLook}
+        options={[
+          { value: 'sidebar', label: 'Sidebar' },
+          { value: 'floating', label: 'Floating' },
+          { value: 'inset', label: 'Inset' },
+          { value: 'right', label: 'Right' },
+        ]}
+      />
+      <SidebarProvider key={look} className="relative h-80 min-h-0 w-full overflow-hidden rounded-panel border border-line bg-paper">
+        <Sidebar collapsible="icon" variant={variant} side={side} className="absolute h-full">
+          <SidebarContent>
+            <SidebarGroup>
+              <SidebarGroupLabel>Spending</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {[
+                    ['Home', Inbox],
+                    ['Calendar', CalendarIcon],
+                    ['Search', Search],
+                    ['Settings', Settings],
+                  ].map(([t, Icon]) => {
+                    const I = Icon as typeof Inbox
+                    return (
+                      <SidebarMenuItem key={t as string}>
+                        <SidebarMenuButton isActive={t === 'Home'} tooltip={t as string}>
+                          <I />
+                          <span>{t as string}</span>
+                        </SidebarMenuButton>
+                      </SidebarMenuItem>
+                    )
+                  })}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          </SidebarContent>
+        </Sidebar>
+        <SidebarInset>
+          <header className="flex items-center gap-2 border-b border-line p-2">
+            <SidebarTrigger />
+            <span className="t-small text-ink-soft">Your page</span>
+          </header>
+        </SidebarInset>
+      </SidebarProvider>
+    </div>
+  )
+}
+
 const entry = ({ rules: [d, dont, motion, a11y], ...e }: Entry): ComponentDoc => ({ ...e, do: d, dont, motion, a11y })
 
 export const MORE: ComponentDoc[] = [
@@ -1123,45 +1182,7 @@ export const MORE: ComponentDoc[] = [
     title: 'Sidebar',
     lede: 'An app’s side navigation.',
     floating: true,
-    preview: () => (
-      // collapsible="icon": the trigger (or ⌘B) folds it to its icons. Absolute
-      // rather than fixed, so it stays inside the preview.
-      <SidebarProvider className="relative h-80 min-h-0 w-full max-w-xl overflow-hidden rounded-panel border border-line bg-paper">
-        <Sidebar collapsible="icon" className="absolute h-full">
-          <SidebarContent>
-            <SidebarGroup>
-              <SidebarGroupLabel>Spending</SidebarGroupLabel>
-              <SidebarGroupContent>
-                <SidebarMenu>
-                  {[
-                    ['Home', Inbox],
-                    ['Calendar', CalendarIcon],
-                    ['Search', Search],
-                    ['Settings', Settings],
-                  ].map(([t, Icon]) => {
-                    const I = Icon as typeof Inbox
-                    return (
-                      <SidebarMenuItem key={t as string}>
-                        <SidebarMenuButton isActive={t === 'Home'} tooltip={t as string}>
-                          <I />
-                          <span>{t as string}</span>
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
-                    )
-                  })}
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </SidebarGroup>
-          </SidebarContent>
-        </Sidebar>
-        <SidebarInset>
-          <header className="flex items-center gap-2 border-b border-line p-2">
-            <SidebarTrigger />
-            <span className="t-small text-ink-soft">Your page</span>
-          </header>
-        </SidebarInset>
-      </SidebarProvider>
-    ),
+    preview: () => <SidebarDemo />,
     files: src('sidebar'),
     usage: `<SidebarProvider>
   <Sidebar collapsible="icon">
@@ -1177,7 +1198,7 @@ export const MORE: ComponentDoc[] = [
     <SidebarTrigger />
   </SidebarInset>
 </SidebarProvider>`,
-    variants: [['collapsible', 'offcanvas, icon, none'], ['side', 'left or right']],
+    variants: [['collapsible', 'offcanvas, icon, none'], ['variant', 'sidebar, floating, inset'], ['side', 'left or right']],
     rules: ['Apps with many sections.', 'Marketing pages.', 'Slides 200 ms; a sheet on phones.', 'A nav landmark; ⌘B toggles it.'],
   }),
   entry({

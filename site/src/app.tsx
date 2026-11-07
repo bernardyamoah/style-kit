@@ -7,6 +7,7 @@ import { NAV } from '@/content/nav'
 import { STYLES, STYLE_LABEL, setMode, setStyle, usePrefs } from '@/lib/prefs'
 import type { Mode, StyleName } from '@/lib/prefs'
 import { linkClick, usePath } from '@/lib/router'
+import { BlockView, BlocksPage } from '@/pages/blocks'
 import { ComponentPage } from '@/pages/component-page'
 import { DocPage } from '@/pages/doc-page'
 import { Home } from '@/pages/home'
@@ -33,29 +34,83 @@ function StyleSwitcher() {
   )
 }
 
+// Folded groups are remembered per browser; the group holding the current page
+// is always open.
+const readFolded = (): string[] => {
+  try {
+    return JSON.parse(localStorage.getItem('sk:nav-folded') ?? '[]')
+  } catch {
+    return []
+  }
+}
+
 function Sidebar({ path, onGo }: { path: string; onGo?: () => void }) {
+  const [q, setQ] = useState('')
+  const [folded, setFolded] = useState<string[]>(readFolded)
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean)
+  const match = (title: string) => words.every((w) => title.toLowerCase().includes(w))
+
+  const fold = (title: string) =>
+    setFolded((f) => {
+      const next = f.includes(title) ? f.filter((t) => t !== title) : [...f, title]
+      try {
+        localStorage.setItem('sk:nav-folded', JSON.stringify(next))
+      } catch {
+        // private mode: it just won't be remembered
+      }
+      return next
+    })
+
+  const groups = NAV.map((g) => ({ ...g, items: words.length ? g.items.filter((it) => match(it.title)) : g.items })).filter((g) => g.items.length)
+
   return (
     <nav className="sidebar" aria-label="Docs">
-      {NAV.map((g) => (
-        <div key={g.title} className="sidebar__group">
-          <span className="eyebrow">{g.title}</span>
-          {g.items.map((it) => (
-            <a
-              key={it.href}
-              href={it.href}
-              className="sidebar__item"
-              aria-current={path === it.href ? 'page' : undefined}
-              onClick={(e) => {
-                linkClick(e)
-                onGo?.()
-              }}
-            >
-              {it.title}
-              {it.tag && <span className="sidebar__tag">{it.tag}</span>}
-            </a>
-          ))}
-        </div>
-      ))}
+      <input
+        className="sidebar__filter"
+        type="search"
+        placeholder="Filter"
+        aria-label="Filter the navigation"
+        value={q}
+        onInput={(e) => setQ((e.target as HTMLInputElement).value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') setQ('')
+        }}
+      />
+      {groups.map((g) => {
+        // while filtering every group with a match is open
+        const open = words.length > 0 || !folded.includes(g.title) || g.items.some((it) => it.href === path)
+        const id = `nav-${g.title.toLowerCase().replace(/\W+/g, '-')}`
+        return (
+          <div key={g.title} className="sidebar__group" data-open={open || undefined}>
+            <button type="button" className="sidebar__head eyebrow" aria-expanded={open} aria-controls={id} onClick={() => fold(g.title)}>
+              {g.title}
+              <svg className="sidebar__chev" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            <div className="sidebar__fold" id={id} inert={!open}>
+              <div className="sidebar__items">
+                {g.items.map((it) => (
+                  <a
+                    key={it.href}
+                    href={it.href}
+                    className="sidebar__item"
+                    aria-current={path === it.href ? 'page' : undefined}
+                    onClick={(e) => {
+                      linkClick(e)
+                      onGo?.()
+                    }}
+                  >
+                    {it.title}
+                    {it.tag && <span className="sidebar__tag">{it.tag}</span>}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        )
+      })}
+      {!groups.length && <p className="sidebar__empty small soft">Nothing for “{q}”.</p>}
     </nav>
   )
 }
@@ -65,6 +120,7 @@ function Page({ path }: { path: string }) {
   if (kind === 'docs' && docBySlug(slug)) return <DocPage doc={docBySlug(slug)!} />
   if (kind === 'components' && componentBySlug(slug)) return <ComponentPage c={componentBySlug(slug)!} />
   if (kind === 'styles' && STYLES.includes(slug as StyleName)) return <StylePage s={slug as StyleName} />
+  if (kind === 'blocks' && slug === 'sidebar') return <BlocksPage />
   return (
     <article className="main">
       <h1 className="h1">Not here</h1>
@@ -79,6 +135,24 @@ export default function App() {
   const { mode } = usePrefs()
   const [searching, setSearching] = useState(false)
   const [menu, setMenu] = useState(false)
+  // the docs navigation can be put away; the choice is remembered per browser
+  const [nav, setNav] = useState<'open' | 'closed'>(() => {
+    try {
+      return localStorage.getItem('sk:nav') === 'closed' ? 'closed' : 'open'
+    } catch {
+      return 'open'
+    }
+  })
+  const toggleNav = () =>
+    setNav((n) => {
+      const next = n === 'open' ? 'closed' : 'open'
+      try {
+        localStorage.setItem('sk:nav', next)
+      } catch {
+        // private mode: it just won't be remembered
+      }
+      return next
+    })
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -96,17 +170,32 @@ export default function App() {
     document.title = t
   }, [path])
 
-  const section = path === '/' ? 'home' : path.startsWith('/components') ? 'components' : path.startsWith('/styles') ? 'styles' : 'docs'
+  const section = path === '/' ? 'home' : path.startsWith('/components') ? 'components' : path.startsWith('/styles') ? 'styles' : path.startsWith('/blocks') ? 'blocks' : 'docs'
+
+  // a block on its own, for the gallery's frames and "Open": no site around it
+  if (path.startsWith('/view/')) return <BlockView name={path.split('/')[2]} />
 
   return (
     <Toaster>
       <header className="topbar">
         <div className="topbar__left">
+          {/* hidden, not removed, on the home page, so the wordmark never moves */}
+          <button
+            type="button"
+            className="icon-btn nav-toggle hide-phone"
+            aria-label={nav === 'open' ? 'Hide navigation' : 'Show navigation'}
+            aria-expanded={nav === 'open'}
+            aria-controls="docs-nav"
+            data-home={section === 'home' || undefined}
+            onClick={toggleNav}
+          >
+            <Icon d={ICONS.panel} size={18} />
+          </button>
           <a className="wordmark" href="/" onClick={linkClick}>
             <span className="wordmark__dot" /> style-kit <span className="wordmark__v">0.1</span>
           </a>
           <nav className="topnav" aria-label="Main">
-            {[['Docs', '/docs/introduction', 'docs'], ['Components', '/components/button', 'components'], ['Styles', '/styles/desk', 'styles']].map(([t, h, k]) => (
+            {[['Docs', '/docs/introduction', 'docs'], ['Components', '/components/button', 'components'], ['Blocks', '/blocks/sidebar', 'blocks'], ['Styles', '/styles/desk', 'styles']].map(([t, h, k]) => (
               <a key={t} href={h} onClick={linkClick} aria-current={section === k ? 'page' : undefined}>
                 {t}
               </a>
@@ -136,8 +225,8 @@ export default function App() {
       {section === 'home' ? (
         <Home />
       ) : (
-        <div className="layout">
-          <div className="hide-phone">
+        <div className="layout" data-nav={nav}>
+          <div className="layout__nav hide-phone" id="docs-nav" inert={nav === 'closed'}>
             <Sidebar path={path} />
           </div>
           <Page path={path} />

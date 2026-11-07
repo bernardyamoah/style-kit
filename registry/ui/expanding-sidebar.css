@@ -1,0 +1,43 @@
+/* ExpandingSidebar. The panel is always full width; a clip shows only the
+   icon strip until it opens, then uncovers the labels over the page. Only the
+   clip moves, never the layout. The strip's edge is the slot's border, so it
+   shows while the panel is clipped. Pinned, the slot takes the full width
+   (a click, so it changes at once) and the page moves over. */
+.sk-expand {
+  width: 3.5rem;
+  border-right: var(--hairline);
+}
+
+.sk-expand[data-pinned] {
+  width: 15rem;
+}
+
+.sk-expand__panel {
+  width: 15rem;
+  clip-path: inset(0 calc(100% - 3.5rem + 1px) 0 0);
+  transition: clip-path 200ms var(--ease-out);
+}
+
+.sk-expand__panel[data-expanded] {
+  clip-path: inset(0 0 0 0);
+}
+
+/* floating over the page, it lifts off it; a clip would cut a box-shadow, so
+   the slot draws one around whatever shows */
+.sk-expand:not([data-pinned]):has(> [data-expanded]) {
+  filter: drop-shadow(0 10px 24px color-mix(in oklab, var(--ink) 14%, transparent));
+}
+
+.sk-expand__label {
+  opacity: 0;
+  transition: opacity 80ms var(--ease-out);
+}
+
+.sk-expand__panel[data-expanded] .sk-expand__label {
+  opacity: 1;
+  transition: opacity 160ms var(--ease-out) 60ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-expand__panel { transition: none; }
+}
