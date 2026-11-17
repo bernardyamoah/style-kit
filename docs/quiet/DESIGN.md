@@ -9,12 +9,12 @@ Source: portfolio/design/portfolio.pen: quiet-* variables, frames Z3QHj (v1) and
 ## Rules
 
 - Grey paper (#F7F7F7); white cards with a 1px #E5E5E5 hairline and a soft two-layer shadow.
-- Geist for everything: 500 for headings and labels,           400 for running text. No bold.
-- One blue (#2A2AF5). If something is blue,           it is clickable or it is the pen.
-- Colour comes only from content. The UI itself is ink,           grey and white.
-- Tight tracking on big type (-1.5 at 52px),           none on body.
+- Geist for everything: 500 for headings and labels, 400 for running text. No bold.
+- One blue (#2A2AF5). If something is blue, it is clickable or it is the pen.
+- Colour comes only from content. The UI itself is ink, grey and white.
+- Tight tracking on big type (-1.5 at 52px), none on body.
 - Pills for actions and chips; 16px corners for cards.
-- Handwritten notes in Caveat,           in grey (pencil) or blue (pen),           never both on one note.
+- Handwritten notes in Caveat, in grey (pencil) or blue (pen), never both on one note.
 - No tilts beyond 2°. Quiet means things sit straight.
 
 ## The accent
@@ -145,11 +145,11 @@ Plain HTML can load the fonts from Google instead:
 - **Easings**: out `cubic-bezier(0.23, 1, 0.32, 1)`, inOut `cubic-bezier(0.77, 0, 0.175, 1)`, drawer `cubic-bezier(0.32, 0.72, 0, 1)` (`--ease-*`, `EASE`).
 - **Pen ease** (scribbles drawing in): `cubic-bezier(0.55, 0, 0.85, 0.6)`.
 
-- The desk's motion,           turned down: same blur-fade entrance,           softer blur,           springs that settle without bouncing.
-- Press: scale 0.97 in 120 ms,       back in 160 ms,       ease-out (Emil Kowalski’s press).
+- The desk's motion, turned down: same blur-fade entrance, softer blur, springs that settle without bouncing.
+- Press: scale 0.97 in 120 ms, back in 160 ms, ease-out (Emil Kowalski’s press).
 - Lifting deepens the soft shadow; nothing grows a hard shadow.
-- The biro scribbles still draw themselves in,           but there is no boil.
-- Animate transform,           opacity and shadow only.
+- The biro scribbles still draw themselves in, but there is no boil.
+- Animate transform, opacity and shadow only.
 
 ## Using it
 

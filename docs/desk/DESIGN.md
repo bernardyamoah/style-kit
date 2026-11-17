@@ -8,14 +8,14 @@ Source: subtrack/design/subtrack.pen ("A · Design System", Mood A, where this s
 
 ## Rules
 
-- Paper first: the page is warm cream (#FFF4E0),               never white.
-- Objects,               not rows: every item is a card or sticker with a 2px ink edge and a hard,               unblurred ink shadow straight down.
-- Headings,               numbers and buttons in Nunito 900; body in DM Sans 500; asides in Caveat.
+- Paper first: the page is warm cream (#FFF4E0), never white.
+- Objects, not rows: every item is a card or sticker with a 2px ink edge and a hard, unblurred ink shadow straight down.
+- Headings, numbers and buttons in Nunito 900; body in DM Sans 500; asides in Caveat.
 - Primary action: a sun pill. Secondary: a solid ink pill. Press drops it onto its shadow.
-- One bright colour per object from the six; the rest is ink,               cream and white.
-- Corners are generous: 14 / 20 / 26,               pills for buttons and chips.
+- One bright colour per object from the six; the rest is ink, cream and white.
+- Corners are generous: 14 / 20 / 26, pills for buttons and chips.
 - Tilt objects a few degrees (±4°) so they look placed by hand.
-- Springs and quick ease-outs; respect prefers-reduced-motion (everything placed,               nothing pressed or dropped).
+- Springs and quick ease-outs; respect prefers-reduced-motion (everything placed, nothing pressed or dropped).
 
 ## The accent
 
@@ -153,11 +153,11 @@ Plain HTML can load the fonts from Google instead:
 - **Easings**: out `cubic-bezier(0.23, 1, 0.32, 1)`, inOut `cubic-bezier(0.77, 0, 0.175, 1)`, drawer `cubic-bezier(0.32, 0.72, 0, 1)`, pop `cubic-bezier(0.34, 1.56, 0.64, 1)` (`--ease-*`, `EASE`).
 - **Pen ease** (scribbles drawing in): `cubic-bezier(0.55, 0, 0.85, 0.6)`.
 
-- Objects with weight. Things press down onto their shadow,               land with a little bounce,               and get out of the way fast.
-- Press: y 0 → 4 and the shadow 4 → 0 in 120 ms; release in 160 ms,               ease out. No scale: the shadow is the travel.
+- Objects with weight. Things press down onto their shadow, land with a little bounce, and get out of the way fast.
+- Press: y 0 → 4 and the shadow 4 → 0 in 120 ms; release in 160 ms, ease out. No scale: the shadow is the travel.
 - Lifting grows the hard shadow from 4px to 12px and nudges the object up; dropping snaps back.
-- Scribbles draw themselves in (400–700 ms,               pen ease),               then boil at 8 fps.
-- Nothing loops forever except what is genuinely live. Animate transform,               opacity and shadow only.
+- Scribbles draw themselves in (400–700 ms, pen ease), then boil at 8 fps.
+- Nothing loops forever except what is genuinely live. Animate transform, opacity and shadow only.
 
 ## Using it
 

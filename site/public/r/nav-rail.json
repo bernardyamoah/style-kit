@@ -7,7 +7,7 @@
     "cn"
   ],
   "registryDependencies": [
-    "https://styles.bernardyamoah.com/r/tooltip.json"
+    "tooltip"
   ],
   "files": [
     {

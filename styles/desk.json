@@ -474,11 +474,11 @@
       0.6
     ],
     "notes": [
-      "Objects with weight. Things press down onto their shadow,               land with a little bounce,               and get out of the way fast.",
-      "Press: y 0 → 4 and the shadow 4 → 0 in 120 ms; release in 160 ms,               ease out. No scale: the shadow is the travel.",
+      "Objects with weight. Things press down onto their shadow, land with a little bounce, and get out of the way fast.",
+      "Press: y 0 → 4 and the shadow 4 → 0 in 120 ms; release in 160 ms, ease out. No scale: the shadow is the travel.",
       "Lifting grows the hard shadow from 4px to 12px and nudges the object up; dropping snaps back.",
-      "Scribbles draw themselves in (400–700 ms,               pen ease),               then boil at 8 fps.",
-      "Nothing loops forever except what is genuinely live. Animate transform,               opacity and shadow only."
+      "Scribbles draw themselves in (400–700 ms, pen ease), then boil at 8 fps.",
+      "Nothing loops forever except what is genuinely live. Animate transform, opacity and shadow only."
     ]
   },
   "accent": {
@@ -487,14 +487,14 @@
   },
   "signature": "Hard ink shadows under every object (0 4px 0 ink) that things press down onto, and handwritten Caveat scribbles over the top.",
   "rules": [
-    "Paper first: the page is warm cream (#FFF4E0),               never white.",
-    "Objects,               not rows: every item is a card or sticker with a 2px ink edge and a hard,               unblurred ink shadow straight down.",
-    "Headings,               numbers and buttons in Nunito 900; body in DM Sans 500; asides in Caveat.",
+    "Paper first: the page is warm cream (#FFF4E0), never white.",
+    "Objects, not rows: every item is a card or sticker with a 2px ink edge and a hard, unblurred ink shadow straight down.",
+    "Headings, numbers and buttons in Nunito 900; body in DM Sans 500; asides in Caveat.",
     "Primary action: a sun pill. Secondary: a solid ink pill. Press drops it onto its shadow.",
-    "One bright colour per object from the six; the rest is ink,               cream and white.",
-    "Corners are generous: 14 / 20 / 26,               pills for buttons and chips.",
+    "One bright colour per object from the six; the rest is ink, cream and white.",
+    "Corners are generous: 14 / 20 / 26, pills for buttons and chips.",
     "Tilt objects a few degrees (±4°) so they look placed by hand.",
-    "Springs and quick ease-outs; respect prefers-reduced-motion (everything placed,               nothing pressed or dropped)."
+    "Springs and quick ease-outs; respect prefers-reduced-motion (everything placed, nothing pressed or dropped)."
   ],
   "pencil": {
     "desk-paper": {

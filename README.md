@@ -38,9 +38,15 @@ The registry is built from `styles/*.json` and `registry/` by `npm run build`: `
 
 ## Components
 
-58 of them: shadcn's whole set with shadcn's APIs, in each style's tokens, plus style-kit's own (segmented, toast, line, sticker, scribble). Button, card, badge, field, input, label, sheet and skeleton are written here; the other 45 are shadcn's code, restyled.
+39 of them, and the kit only ships a component it actually changes.
 
-To pull in a newer shadcn, get its sources with the shadcn CLI in a scratch project and run the importer:
+- **8 of its own**, which shadcn has no answer for: `segmented`, `toast`, `line`, `sticker`, `scribble`, `dock`, `expanding-sidebar`, `nav-rail`.
+- **8 written here** against shadcn's API: `button`, `card`, `badge`, `field`, `input`, `label`, `sheet`, `skeleton`.
+- **23 of shadcn's**, restyled, where tokens alone could not carry the design: the controls (`checkbox`, `radio-group`, `switch`, `slider`, `progress`, `toggle`), the floating layers (`dialog`, `alert-dialog`, `popover`, `select`), and the rest in `registry/registry.json`.
+
+Everything else comes from shadcn directly. A style item sets shadcn's own variables, so `npx shadcn@latest add tooltip` arrives in your style with no copy in this repo and nothing to keep in sync. When one of the kit's components needs a shadcn one, it asks for it by bare name and the shadcn CLI fetches it: `nav-rail` depends on `tooltip` that way.
+
+To refresh the 23 restyled ones against a newer shadcn, get its sources with the shadcn CLI in a scratch project and run the importer:
 
 ```bash
 npx shadcn@latest init --base base --preset nova -t vite --name shadcn-src --no-monorepo -y
@@ -48,7 +54,7 @@ cd shadcn-src && npx shadcn@latest add --all -y && cd ..
 node style-kit/scripts/import-shadcn.mjs shadcn-src/src/components/ui
 ```
 
-It maps shadcn's colours, borders, shadows, radii and focus rings to the style tokens, applies the hand-tuning in `scripts/shadcn-tune.mjs` (from the Kit+ boards in `design/style-kit.pen`), records dependencies in `registry/registry.json`, and never touches our own components. A tune target that disappeared upstream fails loudly. Then `npm run build && npm test`.
+It maps shadcn's colours, borders, shadows, radii and focus rings to the style tokens, applies the hand-tuning in `scripts/shadcn-tune.mjs` (from the Kit+ boards in `design/style-kit.pen`), records dependencies in `registry/registry.json`, and never touches our own components. It refreshes only what the kit already ships; name a component explicitly to bring a new one in on purpose. A tune target that disappeared upstream fails loudly. Then `npm run build && npm test`.
 
 ## The style-kit command
 
@@ -90,7 +96,7 @@ Not deployed. `wrangler.jsonc` has the route for styles.bernardyamoah.com commen
 ## What's here
 
 - `styles/<name>.json`: the source of truth. Colours (light and dark), fonts and weights, type scale, space, radii, borders, shadows, component variables, focus, motion (springs, durations, easings, entrance), the accent rule, plain-word rules, and the Pencil variable names.
-- `registry/<component>/`: the components, as React-API TSX in Tailwind classes (plus a small CSS file where motion or state needs one). The classes read only the kit's variables, so one component looks right in every style, and nesting one style inside another works (the docs site does it everywhere). `registry/registry.json` lists them.
+- `registry/ui/`: the components, as React-API TSX in Tailwind classes (plus a small CSS file where motion or state needs one). The classes read only the kit's variables, so one component looks right in every style, and nesting one style inside another works (the docs site does it everywhere). `registry/registry.json` lists them.
 - `lib/base.css`: the page, type roles and focus ring every project gets.
 - `css/tailwind.css`: the Tailwind theme (tokens as utilities). `css/components.css`: the components' classes, compiled. `css/styles.css`: every style, base and every component, compiled, for apps without Tailwind; `css/kit.css` is the same minus the compiled classes. `css/<name>.css` is one style with everything; `css/tokens/<name>.css` is tokens and base only. `css/fonts/` has Fontsource and Google Fonts imports.
 - `docs/<name>/DESIGN.md`, `pencil/<name>.js`, `motion/<name>.ts`: generated per style.
@@ -126,7 +132,7 @@ Known: quiet's soft grey text (`#737373` on `#F7F7F7`) is 4.43:1, just under AA.
 
 Ideas:
 - **Emil Kowalski** (github.com/emilkowalski/skills): the motion rules: the frequency test, ease-out for UI, the curves (`0.23, 1, 0.32, 1`, `0.77, 0, 0.175, 1`, `0.32, 0.72, 0, 1`), press feedback, transitions over keyframes, the never-ship list. The sheet's curve and flick follow his Vaul.
-- **shadcn/ui** (github.com/shadcn-ui/ui, MIT, © 2023 shadcn): the model, the CLI and registry format the kit installs through, the APIs of every component, and the source of 45 of them. Those files (`registry/ui/*`, marked at the top) are shadcn's code restyled by `scripts/import-shadcn.mjs`; shadcn's licence is in `registry/ui/LICENSE-shadcn.md`. The state variants in our Tailwind theme come from shadcn's `tailwind.css`.
+- **shadcn/ui** (github.com/shadcn-ui/ui, MIT, © 2023 shadcn): the model, the CLI and registry format the kit installs through, the APIs of every component, and the source of the 23 the kit restyles. Those files (`registry/ui/*`, marked at the top) are shadcn's code restyled by `scripts/import-shadcn.mjs`; shadcn's licence is in `registry/ui/LICENSE-shadcn.md`. The state variants in our Tailwind theme come from shadcn's `tailwind.css`. Everything the kit does not change you install from shadcn itself.
 
 Code the kit and its projects use (all permissive licences; their notices ship in each package):
 
@@ -139,13 +145,8 @@ Code the kit and its projects use (all permissive licences; their notices ship i
 | vite, @vitejs/plugin-react | Evan You and contributors | MIT | builds |
 | Base UI (@base-ui/react) | MUI and contributors | MIT | the primitives under shadcn's components |
 | lucide-react | Lucide contributors | ISC | icons in the components and docs |
-| cmdk | Paco Coursey | MIT | command |
-| react-day-picker | Giampaolo Bellavite | MIT | calendar |
-| embla-carousel-react | David Jerleke | MIT | carousel |
-| recharts | Recharts group | MIT | chart |
 | sileo | hiaaryan | MIT | toast, the default |
 | input-otp | Guilherme Rodz | MIT | input-otp |
-| react-resizable-panels | Brian Vaughn | MIT | resizable |
 | tw-animate-css | Luca Bockmann | MIT | enter and exit animations |
 | cn, class-variance-authority | shadcn; Joe Bell | MIT; Apache-2.0 | class merging and variants |
 | axe-core | Deque Systems | MPL-2.0 | accessibility checks (dev only) |

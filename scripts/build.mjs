@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { shadcnRegistry } from '../lib/shadcn.mjs'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
   KIT,
@@ -70,6 +70,8 @@ written.push(
 
 // the shadcn registry: registry.json (source) and site/public/r/*.json (what `npx shadcn add` fetches)
 written.push(write('registry.json', JSON.stringify(shadcnRegistry(), null, 2) + '\n'))
+// clear it first, so a component the kit stops shipping stops being served
+rmSync(join(KIT, 'site/public/r'), { recursive: true, force: true })
 execFileSync(join(KIT, 'node_modules/.bin/shadcn'), ['build', 'registry.json', '--output', 'site/public/r'], { cwd: KIT, stdio: 'pipe' })
 written.push('site/public/r/*.json')
 

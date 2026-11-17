@@ -1,7 +1,7 @@
 import { useReducedMotion } from 'motion/react'
 import type { Transition, Variants } from 'motion/react'
 
-// Generated from style-kit/styles/desk.json. Objects with weight. Things press down onto their shadow,               land with a little bounce,               and get out of the way fast.
+// Generated from style-kit/styles/desk.json. Objects with weight. Things press down onto their shadow, land with a little bounce, and get out of the way fast.
 /** things landing: a light overshoot, no wobble after */
 export const DROP: Transition = { type: 'spring', stiffness: 420, damping: 28, mass: 0.9 }
 /** drag release */

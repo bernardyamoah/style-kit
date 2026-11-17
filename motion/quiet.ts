@@ -1,7 +1,7 @@
 import { useReducedMotion } from 'motion/react'
 import type { Transition, Variants } from 'motion/react'
 
-// Generated from style-kit/styles/quiet.json. The desk's motion,           turned down: same blur-fade entrance,           softer blur,           springs that settle without bouncing.
+// Generated from style-kit/styles/quiet.json. The desk's motion, turned down: same blur-fade entrance, softer blur, springs that settle without bouncing.
 /** things settling: almost no overshoot */
 export const DROP: Transition = { type: 'spring', stiffness: 380, damping: 34, mass: 0.9 }
 /** drag release */

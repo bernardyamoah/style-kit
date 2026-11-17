@@ -1,3 +1,6 @@
+// shadcn's tooltip, kept here only so the docs site can render nav-rail.
+// The kit does not ship a tooltip: a project installs shadcn's own and the
+// style's variables restyle it. This copy is the site playing that project.
 // shadcn/ui's tooltip (MIT, shadcn), in style-kit's tokens. Imported by scripts/import-shadcn.mjs.
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { cn } from "cn"

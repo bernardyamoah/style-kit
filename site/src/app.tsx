@@ -7,7 +7,6 @@ import { NAV } from '@/content/nav'
 import { STYLES, STYLE_LABEL, setMode, setStyle, usePrefs } from '@/lib/prefs'
 import type { Mode, StyleName } from '@/lib/prefs'
 import { linkClick, usePath } from '@/lib/router'
-import { BlockView, BlocksPage } from '@/pages/blocks'
 import { ComponentPage } from '@/pages/component-page'
 import { DocPage } from '@/pages/doc-page'
 import { Home } from '@/pages/home'
@@ -120,7 +119,6 @@ function Page({ path }: { path: string }) {
   if (kind === 'docs' && docBySlug(slug)) return <DocPage doc={docBySlug(slug)!} />
   if (kind === 'components' && componentBySlug(slug)) return <ComponentPage c={componentBySlug(slug)!} />
   if (kind === 'styles' && STYLES.includes(slug as StyleName)) return <StylePage s={slug as StyleName} />
-  if (kind === 'blocks' && slug === 'sidebar') return <BlocksPage />
   return (
     <article className="main">
       <h1 className="h1">Not here</h1>
@@ -170,10 +168,8 @@ export default function App() {
     document.title = t
   }, [path])
 
-  const section = path === '/' ? 'home' : path.startsWith('/components') ? 'components' : path.startsWith('/styles') ? 'styles' : path.startsWith('/blocks') ? 'blocks' : 'docs'
+  const section = path === '/' ? 'home' : path.startsWith('/components') ? 'components' : path.startsWith('/styles') ? 'styles' : 'docs'
 
-  // a block on its own, for the gallery's frames and "Open": no site around it
-  if (path.startsWith('/view/')) return <BlockView name={path.split('/')[2]} />
 
   return (
     <Toaster>
@@ -195,7 +191,7 @@ export default function App() {
             <span className="wordmark__dot" /> style-kit <span className="wordmark__v">0.1</span>
           </a>
           <nav className="topnav" aria-label="Main">
-            {[['Docs', '/docs/introduction', 'docs'], ['Components', '/components/button', 'components'], ['Blocks', '/blocks/sidebar', 'blocks'], ['Styles', '/styles/desk', 'styles']].map(([t, h, k]) => (
+            {[['Docs', '/docs/introduction', 'docs'], ['Components', '/components/button', 'components'], ['Styles', '/styles/desk', 'styles']].map(([t, h, k]) => (
               <a key={t} href={h} onClick={linkClick} aria-current={section === k ? 'page' : undefined}>
                 {t}
               </a>

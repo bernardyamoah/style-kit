@@ -193,18 +193,6 @@
       "source": "shadcn"
     },
     {
-      "name": "aspect-ratio",
-      "title": "Aspect ratio",
-      "description": "Keeps media to a shape.",
-      "files": [
-        "aspect-ratio.tsx"
-      ],
-      "dependencies": [
-        "cn@^0.5.2"
-      ],
-      "source": "shadcn"
-    },
-    {
       "name": "avatar",
       "title": "Avatar",
       "description": "A person, as a picture or initials.",
@@ -214,84 +202,6 @@
       "dependencies": [
         "@base-ui/react@^1.9.0",
         "cn@^0.5.2"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "breadcrumb",
-      "title": "Breadcrumb",
-      "description": "Where this page sits.",
-      "files": [
-        "breadcrumb.tsx"
-      ],
-      "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "cn@^0.5.2",
-        "lucide-react@^1.67.0"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "button-group",
-      "title": "Button group",
-      "description": "Buttons that belong together.",
-      "files": [
-        "button-group.tsx"
-      ],
-      "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "class-variance-authority@^0.7.1",
-        "cn@^0.5.2"
-      ],
-      "requires": [
-        "separator"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "calendar",
-      "title": "Calendar",
-      "description": "Pick a date.",
-      "files": [
-        "calendar.tsx"
-      ],
-      "dependencies": [
-        "cn@^0.5.2",
-        "lucide-react@^1.67.0",
-        "react-day-picker@^10.0.2"
-      ],
-      "requires": [
-        "button"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "carousel",
-      "title": "Carousel",
-      "description": "Swipe through a few things.",
-      "files": [
-        "carousel.tsx"
-      ],
-      "dependencies": [
-        "cn@^0.5.2",
-        "embla-carousel-react@^8.6.0",
-        "lucide-react@^1.67.0"
-      ],
-      "requires": [
-        "button"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "chart",
-      "title": "Chart",
-      "description": "Numbers over time, with Recharts.",
-      "files": [
-        "chart.tsx"
-      ],
-      "dependencies": [
-        "cn@^0.5.2",
-        "recharts@^3.8.0"
       ],
       "source": "shadcn"
     },
@@ -306,18 +216,6 @@
         "@base-ui/react@^1.9.0",
         "cn@^0.5.2",
         "lucide-react@^1.67.0"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "collapsible",
-      "title": "Collapsible",
-      "description": "Show more, in place.",
-      "files": [
-        "collapsible.tsx"
-      ],
-      "dependencies": [
-        "@base-ui/react@^1.9.0"
       ],
       "source": "shadcn"
     },
@@ -340,38 +238,6 @@
       "source": "shadcn"
     },
     {
-      "name": "command",
-      "title": "Command",
-      "description": "Search, then act.",
-      "files": [
-        "command.tsx"
-      ],
-      "dependencies": [
-        "cmdk@^1.1.1",
-        "cn@^0.5.2",
-        "lucide-react@^1.67.0"
-      ],
-      "requires": [
-        "dialog",
-        "input-group"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "context-menu",
-      "title": "Context menu",
-      "description": "Actions on right-click.",
-      "files": [
-        "context-menu.tsx"
-      ],
-      "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "cn@^0.5.2",
-        "lucide-react@^1.67.0"
-      ],
-      "source": "shadcn"
-    },
-    {
       "name": "dialog",
       "title": "Dialog",
       "description": "A short task over the page.",
@@ -385,59 +251,6 @@
       ],
       "requires": [
         "button"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "drawer",
-      "title": "Drawer",
-      "description": "A panel from the edge you can drag.",
-      "files": [
-        "drawer.tsx"
-      ],
-      "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "cn@^0.5.2"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "dropdown-menu",
-      "title": "Dropdown menu",
-      "description": "A short list of actions.",
-      "files": [
-        "dropdown-menu.tsx"
-      ],
-      "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "cn@^0.5.2",
-        "lucide-react@^1.67.0"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "empty",
-      "title": "Empty",
-      "description": "What to show when there’s nothing yet.",
-      "files": [
-        "empty.tsx"
-      ],
-      "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "cn@^0.5.2"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "hover-card",
-      "title": "Hover card",
-      "description": "A preview on hover.",
-      "files": [
-        "hover-card.tsx"
-      ],
-      "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "cn@^0.5.2"
       ],
       "source": "shadcn"
     },
@@ -474,23 +287,6 @@
       "source": "shadcn"
     },
     {
-      "name": "item",
-      "title": "Item",
-      "description": "A row with a title, a line and actions.",
-      "files": [
-        "item.tsx"
-      ],
-      "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "class-variance-authority@^0.7.1",
-        "cn@^0.5.2"
-      ],
-      "requires": [
-        "separator"
-      ],
-      "source": "shadcn"
-    },
-    {
       "name": "kbd",
       "title": "Kbd",
       "description": "A key to press.",
@@ -503,23 +299,6 @@
       "source": "shadcn"
     },
     {
-      "name": "menubar",
-      "title": "Menubar",
-      "description": "Menus along the top, like a desktop app.",
-      "files": [
-        "menubar.tsx"
-      ],
-      "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "cn@^0.5.2",
-        "lucide-react@^1.67.0"
-      ],
-      "requires": [
-        "dropdown-menu"
-      ],
-      "source": "shadcn"
-    },
-    {
       "name": "native-select",
       "title": "Native select",
       "description": "The browser’s own select, styled.",
@@ -527,21 +306,6 @@
         "native-select.tsx"
       ],
       "dependencies": [
-        "cn@^0.5.2",
-        "lucide-react@^1.67.0"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "navigation-menu",
-      "title": "Navigation menu",
-      "description": "Site links with panels.",
-      "files": [
-        "navigation-menu.tsx"
-      ],
-      "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "class-variance-authority@^0.7.1",
         "cn@^0.5.2",
         "lucide-react@^1.67.0"
       ],
@@ -603,32 +367,6 @@
       "source": "shadcn"
     },
     {
-      "name": "resizable",
-      "title": "Resizable",
-      "description": "Panels you drag to size.",
-      "files": [
-        "resizable.tsx"
-      ],
-      "dependencies": [
-        "cn@^0.5.2",
-        "react-resizable-panels@^4.17.0"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "scroll-area",
-      "title": "Scroll area",
-      "description": "A scrolling box with a quiet bar.",
-      "files": [
-        "scroll-area.tsx"
-      ],
-      "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "cn@^0.5.2"
-      ],
-      "source": "shadcn"
-    },
-    {
       "name": "select",
       "title": "Select",
       "description": "Pick one from a list.",
@@ -643,45 +381,6 @@
       "source": "shadcn"
     },
     {
-      "name": "separator",
-      "title": "Separator",
-      "description": "A line between things.",
-      "files": [
-        "separator.tsx"
-      ],
-      "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "cn@^0.5.2"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "sidebar",
-      "title": "Sidebar",
-      "description": "An app’s side navigation.",
-      "files": [
-        "sidebar.tsx"
-      ],
-      "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "class-variance-authority@^0.7.1",
-        "cn@^0.5.2",
-        "lucide-react@^1.67.0"
-      ],
-      "requires": [
-        "button",
-        "input",
-        "separator",
-        "sheet",
-        "skeleton",
-        "tooltip"
-      ],
-      "hooks": [
-        "use-mobile.ts"
-      ],
-      "source": "shadcn"
-    },
-    {
       "name": "slider",
       "title": "Slider",
       "description": "A value along a range.",
@@ -691,19 +390,6 @@
       "dependencies": [
         "@base-ui/react@^1.9.0",
         "cn@^0.5.2"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "spinner",
-      "title": "Spinner",
-      "description": "Busy, for a moment.",
-      "files": [
-        "spinner.tsx"
-      ],
-      "dependencies": [
-        "cn@^0.5.2",
-        "lucide-react@^1.67.0"
       ],
       "source": "shadcn"
     },
@@ -790,19 +476,6 @@
       "source": "shadcn"
     },
     {
-      "name": "tooltip",
-      "title": "Tooltip",
-      "description": "A name for an icon.",
-      "files": [
-        "tooltip.tsx"
-      ],
-      "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "cn@^0.5.2"
-      ],
-      "source": "shadcn"
-    },
-    {
       "name": "nav-rail",
       "title": "Nav rail",
       "description": "An icon rail that picks a section, and a panel of that section’s pages, pinned beside it or opening on hover.",
@@ -840,372 +513,6 @@
       "dependencies": [
         "cn"
       ]
-    }
-  ],
-  "blocks": [
-    {
-      "name": "sidebar-01",
-      "title": "Sidebar 01",
-      "description": "A simple sidebar with navigation grouped by section.",
-      "files": [
-        "page.tsx",
-        "components/app-sidebar.tsx",
-        "components/search-form.tsx",
-        "components/version-switcher.tsx"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "requires": [
-        "breadcrumb",
-        "dropdown-menu",
-        "label",
-        "separator",
-        "sidebar"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "sidebar-02",
-      "title": "Sidebar 02",
-      "description": "A sidebar with collapsible sections.",
-      "files": [
-        "page.tsx",
-        "components/app-sidebar.tsx",
-        "components/search-form.tsx",
-        "components/version-switcher.tsx"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "requires": [
-        "breadcrumb",
-        "collapsible",
-        "dropdown-menu",
-        "label",
-        "separator",
-        "sidebar"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "sidebar-03",
-      "title": "Sidebar 03",
-      "description": "A sidebar with submenus.",
-      "files": [
-        "page.tsx",
-        "components/app-sidebar.tsx"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "requires": [
-        "breadcrumb",
-        "separator",
-        "sidebar"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "sidebar-04",
-      "title": "Sidebar 04",
-      "description": "A floating sidebar with submenus.",
-      "files": [
-        "page.tsx",
-        "components/app-sidebar.tsx"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "requires": [
-        "breadcrumb",
-        "separator",
-        "sidebar"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "sidebar-05",
-      "title": "Sidebar 05",
-      "description": "A sidebar with collapsible submenus.",
-      "files": [
-        "page.tsx",
-        "components/app-sidebar.tsx",
-        "components/search-form.tsx"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "requires": [
-        "breadcrumb",
-        "collapsible",
-        "label",
-        "separator",
-        "sidebar"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "sidebar-06",
-      "title": "Sidebar 06",
-      "description": "A sidebar with submenus as dropdowns.",
-      "files": [
-        "page.tsx",
-        "components/app-sidebar.tsx",
-        "components/nav-main.tsx",
-        "components/sidebar-opt-in-form.tsx"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "requires": [
-        "breadcrumb",
-        "button",
-        "card",
-        "dropdown-menu",
-        "separator",
-        "sidebar"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "sidebar-07",
-      "title": "Sidebar 07",
-      "description": "A sidebar that collapses to icons.",
-      "files": [
-        "page.tsx",
-        "components/app-sidebar.tsx",
-        "components/nav-main.tsx",
-        "components/nav-projects.tsx",
-        "components/nav-user.tsx",
-        "components/team-switcher.tsx"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "requires": [
-        "avatar",
-        "breadcrumb",
-        "collapsible",
-        "dropdown-menu",
-        "separator",
-        "sidebar"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "sidebar-08",
-      "title": "Sidebar 08",
-      "description": "An inset sidebar with secondary navigation.",
-      "files": [
-        "page.tsx",
-        "components/app-sidebar.tsx",
-        "components/nav-main.tsx",
-        "components/nav-projects.tsx",
-        "components/nav-secondary.tsx",
-        "components/nav-user.tsx"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "requires": [
-        "avatar",
-        "breadcrumb",
-        "collapsible",
-        "dropdown-menu",
-        "separator",
-        "sidebar"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "sidebar-09",
-      "title": "Sidebar 09",
-      "description": "Collapsible nested sidebars.",
-      "files": [
-        "page.tsx",
-        "components/app-sidebar.tsx",
-        "components/nav-user.tsx"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "requires": [
-        "avatar",
-        "breadcrumb",
-        "dropdown-menu",
-        "label",
-        "separator",
-        "sidebar",
-        "switch"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "sidebar-10",
-      "title": "Sidebar 10",
-      "description": "A sidebar in a popover.",
-      "files": [
-        "page.tsx",
-        "components/app-sidebar.tsx",
-        "components/nav-actions.tsx",
-        "components/nav-favorites.tsx",
-        "components/nav-main.tsx",
-        "components/nav-secondary.tsx",
-        "components/nav-workspaces.tsx",
-        "components/team-switcher.tsx"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "requires": [
-        "breadcrumb",
-        "button",
-        "collapsible",
-        "dropdown-menu",
-        "popover",
-        "separator",
-        "sidebar"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "sidebar-11",
-      "title": "Sidebar 11",
-      "description": "A sidebar with a collapsible file tree.",
-      "files": [
-        "page.tsx",
-        "components/app-sidebar.tsx"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "requires": [
-        "breadcrumb",
-        "collapsible",
-        "separator",
-        "sidebar"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "sidebar-12",
-      "title": "Sidebar 12",
-      "description": "A sidebar with a calendar.",
-      "files": [
-        "page.tsx",
-        "components/app-sidebar.tsx",
-        "components/calendars.tsx",
-        "components/date-picker.tsx",
-        "components/nav-user.tsx"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "requires": [
-        "avatar",
-        "breadcrumb",
-        "calendar",
-        "collapsible",
-        "dropdown-menu",
-        "separator",
-        "sidebar"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "sidebar-13",
-      "title": "Sidebar 13",
-      "description": "A sidebar in a dialog.",
-      "files": [
-        "page.tsx",
-        "components/settings-dialog.tsx"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "requires": [
-        "breadcrumb",
-        "button",
-        "dialog",
-        "sidebar"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "sidebar-14",
-      "title": "Sidebar 14",
-      "description": "A sidebar on the right.",
-      "files": [
-        "page.tsx",
-        "components/app-sidebar.tsx"
-      ],
-      "dependencies": [],
-      "requires": [
-        "breadcrumb",
-        "sidebar"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "sidebar-15",
-      "title": "Sidebar 15",
-      "description": "A left and right sidebar.",
-      "files": [
-        "page.tsx",
-        "components/calendars.tsx",
-        "components/date-picker.tsx",
-        "components/nav-favorites.tsx",
-        "components/nav-main.tsx",
-        "components/nav-secondary.tsx",
-        "components/nav-user.tsx",
-        "components/nav-workspaces.tsx",
-        "components/sidebar-left.tsx",
-        "components/sidebar-right.tsx",
-        "components/team-switcher.tsx"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "requires": [
-        "avatar",
-        "breadcrumb",
-        "calendar",
-        "collapsible",
-        "dropdown-menu",
-        "separator",
-        "sidebar"
-      ],
-      "source": "shadcn"
-    },
-    {
-      "name": "sidebar-16",
-      "title": "Sidebar 16",
-      "description": "A sidebar with a sticky site header.",
-      "files": [
-        "page.tsx",
-        "components/app-sidebar.tsx",
-        "components/nav-main.tsx",
-        "components/nav-projects.tsx",
-        "components/nav-secondary.tsx",
-        "components/nav-user.tsx",
-        "components/search-form.tsx",
-        "components/site-header.tsx"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "requires": [
-        "avatar",
-        "breadcrumb",
-        "button",
-        "collapsible",
-        "dropdown-menu",
-        "label",
-        "separator",
-        "sidebar"
-      ],
-      "source": "shadcn"
     }
   ]
 }

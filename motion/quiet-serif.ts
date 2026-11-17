@@ -1,7 +1,7 @@
 import { useReducedMotion } from 'motion/react'
 import type { Transition, Variants } from 'motion/react'
 
-// Generated from style-kit/styles/quiet-serif.json. Scrolling inks the line: the solid part follows the reader,           the dashes ahead stay faint.
+// Generated from style-kit/styles/quiet-serif.json. Scrolling inks the line: the solid part follows the reader, the dashes ahead stay faint.
 /** things settling: almost no overshoot */
 export const DROP: Transition = { type: 'spring', stiffness: 380, damping: 34, mass: 0.9 }
 /** drag release */

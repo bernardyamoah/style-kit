@@ -7,50 +7,27 @@ import { Label } from '@/components/ui/label'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog'
-import { AspectRatio } from '@/components/ui/aspect-ratio'
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount } from '@/components/ui/avatar'
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb'
-import { ButtonGroup } from '@/components/ui/button-group'
-import { Calendar } from '@/components/ui/calendar'
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel'
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart'
-import type { ChartConfig } from '@/components/ui/chart'
 import { Checkbox } from '@/components/ui/checkbox'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from '@/components/ui/combobox'
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from '@/components/ui/command'
-import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
-import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
-import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from '@/components/ui/input-otp'
-import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@/components/ui/item'
 import { Kbd, KbdGroup } from '@/components/ui/kbd'
-import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarShortcut, MenubarTrigger } from '@/components/ui/menubar'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
-import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, navigationMenuTriggerStyle } from '@/components/ui/navigation-menu'
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination'
 import { Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from '@/components/ui/popover'
 import { Progress } from '@/components/ui/progress'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable'
-import { ScrollArea } from '@/components/ui/scroll-area'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Segmented } from '@/components/ui/segmented'
-import { Separator } from '@/components/ui/separator'
-import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
 import { Slider } from '@/components/ui/slider'
-import { Spinner } from '@/components/ui/spinner'
 import { Switch } from '@/components/ui/switch'
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Textarea } from '@/components/ui/textarea'
 import { Toggle } from '@/components/ui/toggle'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import type { ComponentDoc } from './components'
 
 // shadcn/ui's other components, imported by scripts/import-shadcn.mjs and drawn
@@ -86,81 +63,9 @@ function SelectDemo() {
   )
 }
 
-function CalendarDemo() {
-  const [date, setDate] = useState<Date | undefined>(new Date(2026, 10, 14))
-  return <Calendar mode="single" selected={date} onSelect={setDate} defaultMonth={new Date(2026, 10, 1)} className="rounded-panel border-panel bg-panel-bg" />
-}
-
-const chartData = [
-  { month: 'Jun', spend: 420 },
-  { month: 'Jul', spend: 510 },
-  { month: 'Aug', spend: 470 },
-  { month: 'Sep', spend: 640 },
-  { month: 'Oct', spend: 580 },
-  { month: 'Nov', spend: 640 },
-]
-const chartConfig = { spend: { label: 'Spend', color: 'var(--chart-1)' } } satisfies ChartConfig
-
 const TAGS = Array.from({ length: 30 }, (_, i) => `v1.2.0-beta.${30 - i}`)
 
 type Entry = Omit<ComponentDoc, 'do' | 'dont' | 'motion' | 'a11y'> & { rules: [string, string, string, string] }
-// The Sidebar's own looks, one at a time: the trigger (or ⌘B) folds each to
-// its icons. Absolute rather than fixed, so it stays inside the preview.
-function SidebarDemo() {
-  const [look, setLook] = useState('sidebar')
-  const variant = look === 'floating' || look === 'inset' ? look : 'sidebar'
-  const side = look === 'right' ? 'right' : 'left'
-  return (
-    <div className="grid w-full max-w-xl justify-items-center gap-4">
-      <Segmented
-        label="Look"
-        value={look}
-        onChange={setLook}
-        options={[
-          { value: 'sidebar', label: 'Sidebar' },
-          { value: 'floating', label: 'Floating' },
-          { value: 'inset', label: 'Inset' },
-          { value: 'right', label: 'Right' },
-        ]}
-      />
-      <SidebarProvider key={look} className="relative h-80 min-h-0 w-full overflow-hidden rounded-panel border border-line bg-paper">
-        <Sidebar collapsible="icon" variant={variant} side={side} className="absolute h-full">
-          <SidebarContent>
-            <SidebarGroup>
-              <SidebarGroupLabel>Spending</SidebarGroupLabel>
-              <SidebarGroupContent>
-                <SidebarMenu>
-                  {[
-                    ['Home', Inbox],
-                    ['Calendar', CalendarIcon],
-                    ['Search', Search],
-                    ['Settings', Settings],
-                  ].map(([t, Icon]) => {
-                    const I = Icon as typeof Inbox
-                    return (
-                      <SidebarMenuItem key={t as string}>
-                        <SidebarMenuButton isActive={t === 'Home'} tooltip={t as string}>
-                          <I />
-                          <span>{t as string}</span>
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
-                    )
-                  })}
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </SidebarGroup>
-          </SidebarContent>
-        </Sidebar>
-        <SidebarInset>
-          <header className="flex items-center gap-2 border-b border-line p-2">
-            <SidebarTrigger />
-            <span className="t-small text-ink-soft">Your page</span>
-          </header>
-        </SidebarInset>
-      </SidebarProvider>
-    </div>
-  )
-}
 
 const entry = ({ rules: [d, dont, motion, a11y], ...e }: Entry): ComponentDoc => ({ ...e, do: d, dont, motion, a11y })
 
@@ -260,24 +165,6 @@ export const MORE: ComponentDoc[] = [
     rules: ['Name the thing in the title.', 'Ask for things that can be undone.', 'Fades and scales from 0.95 in 150 ms.', 'Focus starts on Cancel; Escape cancels.'],
   }),
   entry({
-    slug: 'aspect-ratio',
-    title: 'Aspect ratio',
-    lede: 'Keeps media to a shape.',
-    preview: () => (
-      <div className="w-72">
-        <AspectRatio ratio={16 / 9} className="grid place-items-center rounded-panel border-panel bg-wash">
-          <span className="t-small text-ink-soft">16 : 9</span>
-        </AspectRatio>
-      </div>
-    ),
-    files: src('aspect-ratio'),
-    usage: `<AspectRatio ratio={16 / 9}>
-  <img src="/cover.jpg" alt="" className="size-full object-cover" />
-</AspectRatio>`,
-    variants: [['ratio', 'any number, e.g. 16 / 9']],
-    rules: ['Use it for images and video.', 'Crop faces.', 'None.', 'Give images alt text.'],
-  }),
-  entry({
     slug: 'avatar',
     title: 'Avatar',
     lede: 'A person, as a picture or initials.',
@@ -305,127 +192,6 @@ export const MORE: ComponentDoc[] = [
     rules: ['Initials when there’s no photo.', 'Decorative avatars without a name nearby.', 'None.', 'The image needs alt text.'],
   }),
   entry({
-    slug: 'breadcrumb',
-    title: 'Breadcrumb',
-    lede: 'Where this page sits.',
-    preview: () => (
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink href="#">Home</BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbLink href="#">Components</BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
-    ),
-    files: src('breadcrumb'),
-    usage: `<Breadcrumb>
-  <BreadcrumbList>
-    <BreadcrumbItem><BreadcrumbLink href="/">Home</BreadcrumbLink></BreadcrumbItem>
-    <BreadcrumbSeparator />
-    <BreadcrumbItem><BreadcrumbPage>Breadcrumb</BreadcrumbPage></BreadcrumbItem>
-  </BreadcrumbList>
-</Breadcrumb>`,
-    variants: [['default', 'links, then the current page']],
-    rules: ['Three or four levels.', 'Use it on a one-level site.', 'None.', 'A nav landmark; the current page is marked.'],
-  }),
-  entry({
-    slug: 'button-group',
-    title: 'Button group',
-    lede: 'Buttons that belong together.',
-    preview: () =>
-      row(
-        <ButtonGroup>
-          <Button variant="outline">Archive</Button>
-          <Button variant="outline">Report</Button>
-          <Button variant="outline">Snooze</Button>
-        </ButtonGroup>,
-      ),
-    files: src('button-group'),
-    usage: `<ButtonGroup>
-  <Button variant="outline">Archive</Button>
-  <Button variant="outline">Report</Button>
-</ButtonGroup>`,
-    variants: [['horizontal', 'the default'], ['vertical', 'stacked']],
-    rules: ['Related actions only.', 'A primary inside a group.', 'Each button presses on its own.', 'A group role with a label.'],
-  }),
-  entry({
-    slug: 'calendar',
-    title: 'Calendar',
-    lede: 'Pick a date.',
-    preview: () => <CalendarDemo />,
-    files: src('calendar'),
-    usage: `const [date, setDate] = useState<Date>()
-
-<Calendar mode="single" selected={date} onSelect={setDate} />`,
-    variants: [['single', 'one day'], ['range', 'from and to'], ['multiple', 'any days']],
-    rules: ['Start on the month that matters.', 'Make people click back a year.', 'None.', 'Arrow keys move between days.'],
-  }),
-  entry({
-    slug: 'carousel',
-    title: 'Carousel',
-    lede: 'Swipe through a few things.',
-    preview: () => (
-      <Carousel className="w-60">
-        <CarouselContent>
-          {['Whisper Studio', 'BuddyVotes', 'FarmSense'].map((t) => (
-            <CarouselItem key={t}>
-              <div className="grid aspect-square place-items-center rounded-panel border-panel bg-panel-bg shadow-panel">
-                <span className="t-title">{t}</span>
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
-      </Carousel>
-    ),
-    files: src('carousel'),
-    usage: `<Carousel>
-  <CarouselContent>
-    <CarouselItem>…</CarouselItem>
-  </CarouselContent>
-  <CarouselPrevious />
-  <CarouselNext />
-</Carousel>`,
-    variants: [['horizontal', 'the default'], ['vertical', 'up and down']],
-    rules: ['Three to five slides.', 'Hide anything important on slide four.', 'Swipes follow your finger.', 'Buttons and arrow keys move it.'],
-  }),
-  entry({
-    slug: 'chart',
-    title: 'Chart',
-    lede: 'Numbers over time, with Recharts.',
-    preview: () => (
-      <ChartContainer config={chartConfig} className="h-48 w-full max-w-md">
-        <BarChart accessibilityLayer data={chartData}>
-          <CartesianGrid vertical={false} />
-          <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
-          <ChartTooltip content={<ChartTooltipContent />} />
-          <Bar dataKey="spend" fill="var(--color-spend)" radius={6} />
-        </BarChart>
-      </ChartContainer>
-    ),
-    files: src('chart'),
-    usage: `const config = { spend: { label: 'Spend', color: 'var(--chart-1)' } } satisfies ChartConfig
-
-<ChartContainer config={config} className="h-48">
-  <BarChart data={data}>
-    <XAxis dataKey="month" />
-    <ChartTooltip content={<ChartTooltipContent />} />
-    <Bar dataKey="spend" fill="var(--color-spend)" />
-  </BarChart>
-</ChartContainer>`,
-    variants: [['bar, line, area, pie', 'any Recharts chart']],
-    rules: ['One accent colour per series.', 'Pie charts with many slices.', 'Bars grow in once.', 'accessibilityLayer adds keyboard and labels.'],
-  }),
-  entry({
     slug: 'checkbox',
     title: 'Checkbox',
     lede: 'Yes or no, for one thing.',
@@ -450,34 +216,6 @@ export const MORE: ComponentDoc[] = [
 </div>`,
     variants: [['checked', 'the style’s “on”'], ['disabled', 'dimmed']],
     rules: ['A label you can click.', 'Use it for a choice of one; that’s a radio.', 'The tick appears at once.', 'Space toggles it.'],
-  }),
-  entry({
-    slug: 'collapsible',
-    title: 'Collapsible',
-    lede: 'Show more, in place.',
-    preview: () => (
-      <Collapsible className="grid w-72 gap-2">
-        <div className="flex items-center justify-between gap-4">
-          <span className="t-title">3 repositories</span>
-          <CollapsibleTrigger render={<Button variant="ghost" size="icon-sm" />}>
-            <ChevronsUpDown />
-            <span className="sr-only">Toggle</span>
-          </CollapsibleTrigger>
-        </div>
-        <div className="rounded-input border-input px-3.5 py-2 font-item">style-kit</div>
-        <CollapsibleContent className="grid gap-2">
-          <div className="rounded-input border-input px-3.5 py-2 font-item">subtrack</div>
-          <div className="rounded-input border-input px-3.5 py-2 font-item">desk-sync</div>
-        </CollapsibleContent>
-      </Collapsible>
-    ),
-    files: src('collapsible'),
-    usage: `<Collapsible>
-  <CollapsibleTrigger>Show more</CollapsibleTrigger>
-  <CollapsibleContent>…</CollapsibleContent>
-</Collapsible>`,
-    variants: [['default', 'open and closed']],
-    rules: ['Secondary detail.', 'Hide the main point.', 'Height eases out in 200 ms.', 'The trigger says if it’s open.'],
   }),
   entry({
     slug: 'combobox',
@@ -511,85 +249,6 @@ export const MORE: ComponentDoc[] = [
 </Combobox>`,
     variants: [['single', 'one value'], ['multiple', 'chips']],
     rules: ['Long lists people can name.', 'Five options; use a select.', 'Fades in 150 ms.', 'Arrow keys and Enter; announced as a combobox.'],
-  }),
-  entry({
-    slug: 'command',
-    title: 'Command',
-    lede: 'Search, then act.',
-    preview: () => (
-      <Command className="w-80 rounded-float border-float shadow-float">
-        <CommandInput placeholder="Type a command…" />
-        <CommandList>
-          <CommandEmpty>Nothing found.</CommandEmpty>
-          <CommandGroup heading="Suggestions">
-            <CommandItem>
-              <CalendarIcon />
-              Calendar
-            </CommandItem>
-            <CommandItem>
-              <Search />
-              Search subscriptions
-            </CommandItem>
-          </CommandGroup>
-          <CommandGroup heading="Settings">
-            <CommandItem>
-              <User />
-              Profile
-              <CommandShortcut>⌘P</CommandShortcut>
-            </CommandItem>
-            <CommandItem>
-              <Settings />
-              Settings
-              <CommandShortcut>⌘,</CommandShortcut>
-            </CommandItem>
-          </CommandGroup>
-        </CommandList>
-      </Command>
-    ),
-    files: src('command'),
-    usage: `<Command>
-  <CommandInput placeholder="Type a command…" />
-  <CommandList>
-    <CommandEmpty>Nothing found.</CommandEmpty>
-    <CommandGroup heading="Suggestions">
-      <CommandItem>Calendar</CommandItem>
-    </CommandGroup>
-  </CommandList>
-</Command>`,
-    variants: [['inline', 'in the page'], ['CommandDialog', 'over it, with ⌘K']],
-    rules: ['Verbs first.', 'Bury actions only here.', 'The dialog fades in 150 ms.', 'Arrow keys and Enter.'],
-  }),
-  entry({
-    slug: 'context-menu',
-    title: 'Context menu',
-    lede: 'Actions on right-click.',
-    floating: true,
-    preview: () => (
-      <ContextMenu>
-        <ContextMenuTrigger className="grid h-36 w-72 place-items-center rounded-panel border-2 border-dashed border-line t-small text-ink-soft">Right-click here</ContextMenuTrigger>
-        <ContextMenuContent className="w-52">
-          <ContextMenuItem>
-            Back
-            <ContextMenuShortcut>⌘[</ContextMenuShortcut>
-          </ContextMenuItem>
-          <ContextMenuItem>
-            Reload
-            <ContextMenuShortcut>⌘R</ContextMenuShortcut>
-          </ContextMenuItem>
-          <ContextMenuSeparator />
-          <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
-        </ContextMenuContent>
-      </ContextMenu>
-    ),
-    files: src('context-menu'),
-    usage: `<ContextMenu>
-  <ContextMenuTrigger>Right-click here</ContextMenuTrigger>
-  <ContextMenuContent>
-    <ContextMenuItem>Back</ContextMenuItem>
-  </ContextMenuContent>
-</ContextMenu>`,
-    variants: [['items', 'with shortcuts, checkboxes, radios, submenus']],
-    rules: ['Shortcuts for things also on screen.', 'Hide the only way to do something.', 'Fades and scales in 100 ms.', 'Also opens with Shift+F10.'],
   }),
   entry({
     slug: 'dialog',
@@ -636,141 +295,6 @@ export const MORE: ComponentDoc[] = [
 </Dialog>`,
     variants: [['default', 'with a close button'], ['showCloseButton={false}', 'without']],
     rules: ['One task.', 'A dialog on a dialog.', 'Fades and scales from 0.95 in 150 ms.', 'Keeps focus inside; Escape closes.'],
-  }),
-  entry({
-    slug: 'drawer',
-    title: 'Drawer',
-    lede: 'A panel from the edge you can drag.',
-    floating: true,
-    preview: () => (
-      <Drawer>
-        <DrawerTrigger render={<Button variant="outline" />}>Open drawer</DrawerTrigger>
-        <DrawerContent>
-          <div className="mx-auto w-full max-w-sm">
-            <DrawerHeader>
-              <DrawerTitle>Move goal</DrawerTitle>
-              <DrawerDescription>Set your daily activity goal.</DrawerDescription>
-            </DrawerHeader>
-            <DrawerFooter>
-              <Button>Save</Button>
-              <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
-            </DrawerFooter>
-          </div>
-        </DrawerContent>
-      </Drawer>
-    ),
-    files: src('drawer'),
-    usage: `<Drawer>
-  <DrawerTrigger render={<Button variant="outline" />}>Open</DrawerTrigger>
-  <DrawerContent>
-    <DrawerHeader>
-      <DrawerTitle>Move goal</DrawerTitle>
-    </DrawerHeader>
-  </DrawerContent>
-</Drawer>`,
-    variants: [['bottom', 'the default'], ['top, left, right', 'other edges']],
-    rules: ['Phones, for short tasks.', 'Long forms.', 'Follows your finger; flick to close.', 'Keeps focus inside; Escape closes.'],
-  }),
-  entry({
-    slug: 'dropdown-menu',
-    title: 'Dropdown menu',
-    lede: 'A short list of actions.',
-    floating: true,
-    preview: () => (
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="outline" />}>Options</DropdownMenuTrigger>
-        <DropdownMenuContent className="w-56">
-          <DropdownMenuGroup>
-            <DropdownMenuLabel>My account</DropdownMenuLabel>
-            <DropdownMenuItem>
-              <User />
-              Profile
-              <DropdownMenuShortcut>⌘P</DropdownMenuShortcut>
-            </DropdownMenuItem>
-            <DropdownMenuItem>
-              <CreditCard />
-              Billing
-              <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>
-            </DropdownMenuItem>
-            <DropdownMenuItem>
-              <Settings />
-              Settings
-              <DropdownMenuShortcut>⌘,</DropdownMenuShortcut>
-            </DropdownMenuItem>
-          </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive">
-            <LogOut />
-            Log out
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    ),
-    files: src('dropdown-menu'),
-    usage: `<DropdownMenu>
-  <DropdownMenuTrigger render={<Button variant="outline" />}>Options</DropdownMenuTrigger>
-  <DropdownMenuContent>
-    <DropdownMenuItem>Profile</DropdownMenuItem>
-    <DropdownMenuSeparator />
-    <DropdownMenuItem variant="destructive">Log out</DropdownMenuItem>
-  </DropdownMenuContent>
-</DropdownMenu>`,
-    variants: [['items', 'icons, shortcuts, checkboxes, radios, submenus'], ['destructive', 'for the last, dangerous one']],
-    rules: ['Five or six items.', 'Navigation; use links.', 'Fades and scales in 100 ms from the trigger.', 'Arrow keys, typeahead, Escape.'],
-  }),
-  entry({
-    slug: 'empty',
-    title: 'Empty',
-    lede: 'What to show when there’s nothing yet.',
-    preview: () => (
-      <Empty className="max-w-sm">
-        <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <Inbox />
-          </EmptyMedia>
-          <EmptyTitle>No subscriptions yet</EmptyTitle>
-          <EmptyDescription>Add one, or let us find them in your messages.</EmptyDescription>
-        </EmptyHeader>
-        <EmptyContent>
-          <Button>Add one</Button>
-        </EmptyContent>
-      </Empty>
-    ),
-    files: src('empty'),
-    usage: `<Empty>
-  <EmptyHeader>
-    <EmptyMedia variant="icon"><Inbox /></EmptyMedia>
-    <EmptyTitle>No subscriptions yet</EmptyTitle>
-    <EmptyDescription>Add one to start.</EmptyDescription>
-  </EmptyHeader>
-  <EmptyContent><Button>Add one</Button></EmptyContent>
-</Empty>`,
-    variants: [['icon', 'a small icon'], ['default', 'any picture']],
-    rules: ['Say how to fill it.', 'Blame the person.', 'None.', 'Real text, not an image.'],
-  }),
-  entry({
-    slug: 'hover-card',
-    title: 'Hover card',
-    lede: 'A preview on hover.',
-    floating: true,
-    preview: () => (
-      <HoverCard>
-        <HoverCardTrigger render={<Button variant="link" />}>@bernard</HoverCardTrigger>
-        <HoverCardContent className="w-72">
-          <div className="grid gap-1">
-            <span className="t-title">Bernard</span>
-            <span className="t-small text-ink-soft">Makes subtrack and desk-sync.</span>
-          </div>
-        </HoverCardContent>
-      </HoverCard>
-    ),
-    files: src('hover-card'),
-    usage: `<HoverCard>
-  <HoverCardTrigger render={<Button variant="link" />}>@bernard</HoverCardTrigger>
-  <HoverCardContent>…</HoverCardContent>
-</HoverCard>`,
-    variants: [['default', 'after a short delay']],
-    rules: ['Extra, not essential.', 'Put actions in it.', 'Waits 600 ms, fades in.', 'Also opens on keyboard focus.'],
   }),
   entry({
     slug: 'input-group',
@@ -824,34 +348,6 @@ export const MORE: ComponentDoc[] = [
     rules: ['Let it paste.', 'Auto-submit before the last digit.', 'The caret blinks in the active box.', 'One real input underneath.'],
   }),
   entry({
-    slug: 'item',
-    title: 'Item',
-    lede: 'A row with a title, a line and actions.',
-    preview: () => (
-      <Item variant="outline" className="w-96">
-        <ItemContent>
-          <ItemTitle>Netflix</ItemTitle>
-          <ItemDescription>GH₵ 140 · renews in 2 days</ItemDescription>
-        </ItemContent>
-        <ItemActions>
-          <Button variant="outline" size="sm">
-            Open
-          </Button>
-        </ItemActions>
-      </Item>
-    ),
-    files: src('item'),
-    usage: `<Item variant="outline">
-  <ItemContent>
-    <ItemTitle>Netflix</ItemTitle>
-    <ItemDescription>Renews in 2 days</ItemDescription>
-  </ItemContent>
-  <ItemActions><Button size="sm">Open</Button></ItemActions>
-</Item>`,
-    variants: [['default', 'plain'], ['outline', 'with the style’s edge'], ['muted', 'on a wash']],
-    rules: ['One thing per row.', 'Three actions on a row.', 'None.', 'Use a list for many.'],
-  }),
-  entry({
     slug: 'kbd',
     title: 'Kbd',
     lede: 'A key to press.',
@@ -874,42 +370,6 @@ export const MORE: ComponentDoc[] = [
     rules: ['Real shortcuts.', 'Decoration.', 'None.', 'A kbd element.'],
   }),
   entry({
-    slug: 'menubar',
-    title: 'Menubar',
-    lede: 'Menus along the top, like a desktop app.',
-    floating: true,
-    preview: () => (
-      <Menubar>
-        {['File', 'Edit', 'View'].map((m) => (
-          <MenubarMenu key={m}>
-            <MenubarTrigger>{m}</MenubarTrigger>
-            <MenubarContent>
-              <MenubarItem>
-                New tab<MenubarShortcut>⌘T</MenubarShortcut>
-              </MenubarItem>
-              <MenubarItem>
-                New window<MenubarShortcut>⌘N</MenubarShortcut>
-              </MenubarItem>
-              <MenubarSeparator />
-              <MenubarItem>Print…</MenubarItem>
-            </MenubarContent>
-          </MenubarMenu>
-        ))}
-      </Menubar>
-    ),
-    files: src('menubar'),
-    usage: `<Menubar>
-  <MenubarMenu>
-    <MenubarTrigger>File</MenubarTrigger>
-    <MenubarContent>
-      <MenubarItem>New tab</MenubarItem>
-    </MenubarContent>
-  </MenubarMenu>
-</Menubar>`,
-    variants: [['items', 'shortcuts, checkboxes, radios, submenus']],
-    rules: ['Tools with many commands.', 'Websites.', 'Fades in 100 ms.', 'Arrow keys move across and down.'],
-  }),
-  entry({
     slug: 'native-select',
     title: 'Native select',
     lede: 'The browser’s own select, styled.',
@@ -926,46 +386,6 @@ export const MORE: ComponentDoc[] = [
 </NativeSelect>`,
     variants: [['default', 'the phone’s own picker']],
     rules: ['Phones and long forms.', 'Style the options; browsers won’t.', 'None.', 'Fully native.'],
-  }),
-  entry({
-    slug: 'navigation-menu',
-    title: 'Navigation menu',
-    lede: 'Site links with panels.',
-    floating: true,
-    preview: () => (
-      <NavigationMenu>
-        <NavigationMenuList>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger>Get started</NavigationMenuTrigger>
-            <NavigationMenuContent>
-              <ul className="grid w-72 gap-1 p-1">
-                {['Introduction', 'Installation', 'The /style skill'].map((l) => (
-                  <li key={l}>
-                    <NavigationMenuLink href="#">{l}</NavigationMenuLink>
-                  </li>
-                ))}
-              </ul>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuLink className={navigationMenuTriggerStyle()} href="#">
-              Components
-            </NavigationMenuLink>
-          </NavigationMenuItem>
-        </NavigationMenuList>
-      </NavigationMenu>
-    ),
-    files: src('navigation-menu'),
-    usage: `<NavigationMenu>
-  <NavigationMenuList>
-    <NavigationMenuItem>
-      <NavigationMenuTrigger>Get started</NavigationMenuTrigger>
-      <NavigationMenuContent>…</NavigationMenuContent>
-    </NavigationMenuItem>
-  </NavigationMenuList>
-</NavigationMenu>`,
-    variants: [['trigger', 'opens a panel'], ['link', 'goes straight there']],
-    rules: ['A few top-level sections.', 'Phones; use a sheet.', 'Panels slide between triggers.', 'A nav landmark; arrow keys move.'],
   }),
   entry({
     slug: 'pagination',
@@ -1090,53 +510,6 @@ export const MORE: ComponentDoc[] = [
     rules: ['Show all options.', 'More than five; use a select.', 'The dot appears at once.', 'Arrow keys move between options.'],
   }),
   entry({
-    slug: 'resizable',
-    title: 'Resizable',
-    lede: 'Panels you drag to size.',
-    preview: () => (
-      <ResizablePanelGroup orientation="horizontal" className="h-40 max-w-md rounded-panel border-panel">
-        <ResizablePanel defaultSize="50%">
-          <div className="grid h-full place-items-center t-small">One</div>
-        </ResizablePanel>
-        <ResizableHandle withHandle />
-        <ResizablePanel defaultSize="50%">
-          <div className="grid h-full place-items-center t-small">Two</div>
-        </ResizablePanel>
-      </ResizablePanelGroup>
-    ),
-    files: src('resizable'),
-    usage: `<ResizablePanelGroup orientation="horizontal">
-  <ResizablePanel>One</ResizablePanel>
-  <ResizableHandle withHandle />
-  <ResizablePanel>Two</ResizablePanel>
-</ResizablePanelGroup>`,
-    variants: [['horizontal, vertical', 'which way it splits']],
-    rules: ['Tools people arrange.', 'Content pages.', 'Follows the pointer.', 'The handle takes arrow keys.'],
-  }),
-  entry({
-    slug: 'scroll-area',
-    title: 'Scroll area',
-    lede: 'A scrolling box with a quiet bar.',
-    preview: () => (
-      <ScrollArea className="h-48 w-56 rounded-panel border-panel">
-        <div className="p-4">
-          <div className="mb-3 t-eyebrow text-ink-soft">Tags</div>
-          {TAGS.map((t) => (
-            <div key={t} className="rule-b py-2 t-small">
-              {t}
-            </div>
-          ))}
-        </div>
-      </ScrollArea>
-    ),
-    files: src('scroll-area'),
-    usage: `<ScrollArea className="h-48">
-  …
-</ScrollArea>`,
-    variants: [['vertical, horizontal', 'one or both bars']],
-    rules: ['Boxes inside a page.', 'The page itself.', 'The bar fades when idle.', 'Scrolls with keys once focused.'],
-  }),
-  entry({
     slug: 'select',
     title: 'Select',
     lede: 'Pick one from a list.',
@@ -1155,53 +528,6 @@ export const MORE: ComponentDoc[] = [
     rules: ['Five or more options.', 'Two options; use a switch or radios.', 'Fades in 100 ms; the list sits on the value.', 'Arrow keys and typeahead.'],
   }),
   entry({
-    slug: 'separator',
-    title: 'Separator',
-    lede: 'A line between things.',
-    preview: () => (
-      <div className="grid w-72 gap-3">
-        <div className="t-title">style-kit</div>
-        <Separator />
-        <div className="flex h-5 items-center gap-3 t-small">
-          <span>Docs</span>
-          <Separator orientation="vertical" />
-          <span>Components</span>
-          <Separator orientation="vertical" />
-          <span>Create</span>
-        </div>
-      </div>
-    ),
-    files: src('separator'),
-    usage: `<Separator />
-<Separator orientation="vertical" />`,
-    variants: [['horizontal', 'the default'], ['vertical', 'between inline items']],
-    rules: ['Between groups.', 'Under every row; use spacing.', 'None.', 'Decorative unless it splits content.'],
-  }),
-  entry({
-    slug: 'sidebar',
-    title: 'Sidebar',
-    lede: 'An app’s side navigation.',
-    floating: true,
-    preview: () => <SidebarDemo />,
-    files: src('sidebar'),
-    usage: `<SidebarProvider>
-  <Sidebar collapsible="icon">
-    <SidebarContent>
-      <SidebarGroup>
-        <SidebarMenu>
-          <SidebarMenuItem><SidebarMenuButton>Home</SidebarMenuButton></SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarGroup>
-    </SidebarContent>
-  </Sidebar>
-  <SidebarInset>
-    <SidebarTrigger />
-  </SidebarInset>
-</SidebarProvider>`,
-    variants: [['collapsible', 'offcanvas, icon, none'], ['variant', 'sidebar, floating, inset'], ['side', 'left or right']],
-    rules: ['Apps with many sections.', 'Marketing pages.', 'Slides 200 ms; a sheet on phones.', 'A nav landmark; ⌘B toggles it.'],
-  }),
-  entry({
     slug: 'slider',
     title: 'Slider',
     lede: 'A value along a range.',
@@ -1218,21 +544,6 @@ export const MORE: ComponentDoc[] = [
     usage: `<Slider defaultValue={[60]} max={100} step={1} />`,
     variants: [['single', 'one thumb'], ['range', 'two thumbs']],
     rules: ['Rough values.', 'Exact numbers; use an input.', 'The thumb follows the pointer.', 'Arrow keys step; Page keys jump.'],
-  }),
-  entry({
-    slug: 'spinner',
-    title: 'Spinner',
-    lede: 'Busy, for a moment.',
-    preview: () =>
-      row(
-        <span className="flex items-center gap-2 t-small text-ink-soft">
-          <Spinner /> Loading
-        </span>,
-      ),
-    files: src('spinner'),
-    usage: `<Spinner />`,
-    variants: [['size', 'with size-* classes']],
-    rules: ['Waits under two seconds.', 'A known shape; use a skeleton.', 'Turns steadily; stops with reduced motion.', 'Has role="status".'],
   }),
   entry({
     slug: 'switch',
@@ -1403,28 +714,5 @@ export const MORE: ComponentDoc[] = [
 </ToggleGroup>`,
     variants: [['single', 'one on'], ['multiple', 'any on'], ['outline', 'with the style’s edge']],
     rules: ['Two to five icons.', 'Text-heavy choices; use Segmented.', 'Presses like a button.', 'Arrow keys move between items.'],
-  }),
-  entry({
-    slug: 'tooltip',
-    title: 'Tooltip',
-    lede: 'A name for an icon.',
-    floating: true,
-    preview: () => (
-      <TooltipProvider>
-        <Tooltip>
-          <TooltipTrigger render={<Button variant="outline" size="icon" aria-label="Add to library" />}>
-            <Plus />
-          </TooltipTrigger>
-          <TooltipContent>Add to library</TooltipContent>
-        </Tooltip>
-      </TooltipProvider>
-    ),
-    files: src('tooltip'),
-    usage: `<Tooltip>
-  <TooltipTrigger render={<Button variant="outline" size="icon" />}><Plus /></TooltipTrigger>
-  <TooltipContent>Add to library</TooltipContent>
-</Tooltip>`,
-    variants: [['side', 'top, right, bottom, left']],
-    rules: ['Name icon-only buttons.', 'Anything people need on a phone.', 'Waits 600 ms, then instant between tips.', 'Also shows on keyboard focus.'],
   }),
 ]

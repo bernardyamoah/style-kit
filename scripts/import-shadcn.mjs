@@ -11,6 +11,11 @@
 // rings the style's focus outline. Our own components (button, card, badge,
 // field, input, label, sheet, skeleton) are never overwritten. Hand-tuned
 // classes live in TUNE below, so a re-import keeps them.
+//
+// It only refreshes components the kit already ships. A shadcn component the
+// kit does not change is not copied in: the style's variables restyle it where
+// it is, so `npx shadcn add tooltip` is the whole story. Name one explicitly to
+// bring it in on purpose.
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
@@ -21,6 +26,8 @@ import { TUNE } from './shadcn-tune.mjs'
 const OURS = new Set(['button', 'card', 'badge', 'field', 'input', 'label', 'sheet', 'skeleton', 'toast'])
 // shadcn components the kit leaves out: the toast is Sileo (toast.tsx), not Sonner
 const SKIP = new Set(['sonner'])
+// what the kit ships today: a re-import refreshes these and nothing else
+const SHIPPED = new Set(JSON.parse(readFileSync(join(KIT, 'registry/registry.json'), 'utf8')).components.map((c) => c.name))
 
 // shadcn colour -> style-kit colour (both are CSS variables, so opacity suffixes still work)
 const COLOUR = {
@@ -246,7 +253,8 @@ if (from) {
   const done = []
   for (const f of readdirSync(from).filter((f) => f.endsWith('.tsx'))) {
     const name = basename(f, '.tsx')
-    if (OURS.has(name) || SKIP.has(name) || (only.length && !only.includes(name))) continue
+    if (OURS.has(name) || SKIP.has(name)) continue
+    if (only.length ? !only.includes(name) : !SHIPPED.has(name)) continue
     let src = restyleSource(readFileSync(join(from, f), 'utf8'))
     const tune = TUNE[name] ?? {}
     // whole class lists, by data-slot: everything in the cn(...) after data-slot="x" (or its first string)

@@ -12,6 +12,7 @@
     "jsx": "react-jsx",
     "types": ["vite/client"],
     "paths": {
+      "@/components/ui/tooltip": ["./src/shadcn/tooltip.tsx"],
       "@/components/ui/*": ["../registry/ui/*"],
       "@/hooks/*": ["../registry/hooks/*"],
       "@/*": ["./src/*"],

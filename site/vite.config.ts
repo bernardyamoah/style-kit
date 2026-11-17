@@ -11,6 +11,9 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: [
+      // the kit ships no tooltip; the site stands in for the project that
+      // installed shadcn's own. This must come before the folder alias below.
+      { find: /^@\/components\/ui\/tooltip$/, replacement: here('./src/shadcn/tooltip') },
       // the registry renders as it would in a project: @/components/ui/button
       { find: /^@\/components\/ui\//, replacement: here('../registry/ui') + '/' },
       { find: /^@\/hooks\//, replacement: here('../registry/hooks') + '/' },

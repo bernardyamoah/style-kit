@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { KIT, blocks, cssVars, darkVars, loadStyle, registry, styleNames } from '../lib/tokens.mjs'
+import { KIT, cssVars, darkVars, loadStyle, registry, styleNames } from '../lib/tokens.mjs'
 
 // Checks the kit without installing anything: every style fills the same
 // variables, text passes contrast in light and dark, and `new` leaves no
@@ -80,7 +80,7 @@ const TW = /^(tw$|tw-|spacing$|font-weight-|default-|color-|shadow-|radius-|ease
 // accordion height fallbacks shadcn keeps for other libraries
 const RUNTIME = /^(transform-origin|(anchor|available|popup|positioner|drawer|stack)-[a-z-]+|nested-drawers|peek|bleed|closed-transform|translate-[xy]|accordion-panel-height|(radix|bits|reka|kb|ngp)-accordion-content-height)$/
 const read = new Set()
-const sources = [join(KIT, 'lib/base.css'), join(KIT, 'css/components.css'), ...registry().flatMap((c) => [...c.files.map((x) => join(KIT, 'registry/ui', x)), ...(c.hooks ?? []).map((x) => join(KIT, 'registry/hooks', x))]), ...blocks().flatMap((b) => b.files.map((x) => join(KIT, 'registry/blocks', b.name, x)))]
+const sources = [join(KIT, 'lib/base.css'), join(KIT, 'css/components.css'), ...registry().flatMap((c) => [...c.files.map((x) => join(KIT, 'registry/ui', x)), ...(c.hooks ?? []).map((x) => join(KIT, 'registry/hooks', x))])]
 // and variables a component sets on itself ([--cell-size:…] or style={{ '--sidebar-width': … }})
 for (const f of sources) for (const m of readFileSync(f, 'utf8').matchAll(/\[--([a-z0-9-]+):|["']--([a-z0-9-]+)["']\s*:/g)) LOCAL.add(m[1] ?? m[2])
 for (const f of sources)

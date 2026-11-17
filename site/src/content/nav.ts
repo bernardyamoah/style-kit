@@ -27,10 +27,6 @@ export const NAV: NavGroup[] = [
     items: COMPONENTS.map((c) => ({ title: c.title, href: `/components/${c.slug}`, tag: c.home === 'desk' ? 'desk' : c.home === 'quiet-serif' ? 'serif' : c.slug === 'scribble' ? 'all' : undefined })),
   },
   {
-    title: 'Blocks',
-    items: [{ title: 'Sidebars', href: '/blocks/sidebar' }],
-  },
-  {
     title: 'Styles',
     items: [
       { title: 'Desk', href: '/styles/desk' },

@@ -440,11 +440,11 @@
       0.6
     ],
     "notes": [
-      "The desk's motion,           turned down: same blur-fade entrance,           softer blur,           springs that settle without bouncing.",
-      "Press: scale 0.97 in 120 ms,       back in 160 ms,       ease-out (Emil Kowalski’s press).",
+      "The desk's motion, turned down: same blur-fade entrance, softer blur, springs that settle without bouncing.",
+      "Press: scale 0.97 in 120 ms, back in 160 ms, ease-out (Emil Kowalski’s press).",
       "Lifting deepens the soft shadow; nothing grows a hard shadow.",
-      "The biro scribbles still draw themselves in,           but there is no boil.",
-      "Animate transform,           opacity and shadow only."
+      "The biro scribbles still draw themselves in, but there is no boil.",
+      "Animate transform, opacity and shadow only."
     ]
   },
   "accent": {
@@ -454,12 +454,12 @@
   "signature": "Biro-blue handwriting (Caveat) and circles over a grey, very calm page: the only ink that isn't black.",
   "rules": [
     "Grey paper (#F7F7F7); white cards with a 1px #E5E5E5 hairline and a soft two-layer shadow.",
-    "Geist for everything: 500 for headings and labels,           400 for running text. No bold.",
-    "One blue (#2A2AF5). If something is blue,           it is clickable or it is the pen.",
-    "Colour comes only from content. The UI itself is ink,           grey and white.",
-    "Tight tracking on big type (-1.5 at 52px),           none on body.",
+    "Geist for everything: 500 for headings and labels, 400 for running text. No bold.",
+    "One blue (#2A2AF5). If something is blue, it is clickable or it is the pen.",
+    "Colour comes only from content. The UI itself is ink, grey and white.",
+    "Tight tracking on big type (-1.5 at 52px), none on body.",
     "Pills for actions and chips; 16px corners for cards.",
-    "Handwritten notes in Caveat,           in grey (pencil) or blue (pen),           never both on one note.",
+    "Handwritten notes in Caveat, in grey (pencil) or blue (pen), never both on one note.",
     "No tilts beyond 2°. Quiet means things sit straight."
   ],
   "pencil": {

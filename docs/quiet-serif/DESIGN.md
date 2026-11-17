@@ -8,14 +8,14 @@ Source: portfolio/design/portfolio.pen: quiet-* variables plus quiet-serif, fram
 
 ## Rules
 
-- One page,           one column of reading width (~470px text,           980px content),           grey paper.
+- One page, one column of reading width (~470px text, 980px content), grey paper.
 - Newsreader at regular weight (400) for everything you read. Never bold; size and tracking carry the hierarchy.
-- Eyebrows,           dates and counts in JetBrains Mono 11px,           uppercase,           tracked 1.2.
-- Rows divided by 1px hairlines. No cards,           no shadows; media gets a 14px corner and a hairline.
-- Blue (#2A2AF5) only for the line,           stops,           links and the single primary button.
-- The primary button is the one Geist element: a blue pill,           Geist 500.
-- Handwriting (Caveat) only beside the pencil,           a few words at most.
-- Newest first. The line reads top to bottom,           the pencil marks where you are.
+- Eyebrows, dates and counts in JetBrains Mono 11px, uppercase, tracked 1.2.
+- Rows divided by 1px hairlines. No cards, no shadows; media gets a 14px corner and a hairline.
+- Blue (#2A2AF5) only for the line, stops, links and the single primary button.
+- The primary button is the one Geist element: a blue pill, Geist 500.
+- Handwriting (Caveat) only beside the pencil, a few words at most.
+- Newest first. The line reads top to bottom, the pencil marks where you are.
 
 ## The accent
 
@@ -147,10 +147,10 @@ Plain HTML can load the fonts from Google instead:
 - **Easings**: out `cubic-bezier(0.23, 1, 0.32, 1)`, inOut `cubic-bezier(0.77, 0, 0.175, 1)`, drawer `cubic-bezier(0.32, 0.72, 0, 1)` (`--ease-*`, `EASE`).
 - **Pen ease** (scribbles drawing in): `cubic-bezier(0.55, 0, 0.85, 0.6)`.
 
-- Scrolling inks the line: the solid part follows the reader,           the dashes ahead stay faint.
+- Scrolling inks the line: the solid part follows the reader, the dashes ahead stay faint.
 - The pencil slides to the stop in view on a slow spring; stops fill blue as they are passed.
-- Sections blur-fade in once,           no stagger inside a paragraph.
-- Reduced motion: the line is drawn to the current stop,           the pencil sits there,           nothing slides.
+- Sections blur-fade in once, no stagger inside a paragraph.
+- Reduced motion: the line is drawn to the current stop, the pencil sits there, nothing slides.
 
 ## Using it
 
