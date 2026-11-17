@@ -2,5 +2,7 @@
 @import 'tailwindcss' source(none);
 @import 'tw-animate-css';
 @import '../../css/tailwind.css';
+@import '../tokens.css';
+@import '../base.css' layer(base);
 @source '../../registry/**/*.tsx';
 @source './**/*.tsx';

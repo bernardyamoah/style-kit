@@ -38,7 +38,7 @@ export function ComponentPage({ c }: { c: ComponentDoc }) {
               ))}
             </div>
             <span className="eyebrow">
-              {STYLE_LABEL[shown]} · {mode}
+              {STYLE_LABEL[shown]}, {mode}
             </span>
           </div>
           {tab === 'preview' ? (

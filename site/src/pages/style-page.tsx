@@ -39,7 +39,7 @@ function Hero({ s }: { s: StyleName }) {
       <div className="style-hero__card">
         <Card render={<a href="#" />}>
           <CardHeader>
-            <CardEyebrow>My own thing · 2026</CardEyebrow>
+            <CardEyebrow>My own thing, 2026</CardEyebrow>
             <CardTitle>Whisper Studio</CardTitle>
             <CardDescription>Your Mac types out interviews and voice notes. Nothing leaves it.</CardDescription>
           </CardHeader>
@@ -53,7 +53,7 @@ function Hero({ s }: { s: StyleName }) {
         {s === 'desk' && <Sticker eyebrow="Fun fact #1">I’ve eaten jollof in every region of Ghana.</Sticker>}
         {s === 'quiet' && (
           <span className="t-h2">
-            <Scribble note="hey, it’s me →">Bernard.</Scribble>
+            <Scribble note="hey, it’s me">Bernard.</Scribble>
           </span>
         )}
         {s === 'quiet-serif' && (

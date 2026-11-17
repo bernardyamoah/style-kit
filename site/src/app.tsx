@@ -123,7 +123,7 @@ function Page({ path }: { path: string }) {
     <article className="main">
       <h1 className="h1">Not here</h1>
       <p className="lede soft">That page doesn’t exist.</p>
-      <a className="link" href="/docs/introduction" onClick={linkClick}>Introduction →</a>
+      <a className="link" href="/docs/introduction" onClick={linkClick}>Read the introduction</a>
     </article>
   )
 }

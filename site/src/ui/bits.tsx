@@ -7,12 +7,25 @@ import type { StyleName } from '@/lib/prefs'
 // Small pieces the docs pages share.
 
 /** Renders children in a style (and the current mode), however the chrome is styled. */
-export function Scope({ style, mode, className = '', children }: { style: StyleName; mode?: string; className?: string; children?: ReactNode }) {
+export function Scope({
+  style,
+  mode,
+  className = '',
+  as: Tag = 'div',
+  children,
+}: {
+  style: StyleName
+  mode?: string
+  className?: string
+  /** A band that is a section of the page should say so, for the outline. */
+  as?: 'div' | 'section'
+  children?: ReactNode
+}) {
   const prefs = usePrefs()
   return (
-    <div className={`scope sk-page ${className}`} data-style={style} data-mode={mode ?? prefs.mode}>
+    <Tag className={`scope sk-page ${className}`} data-style={style} data-mode={mode ?? prefs.mode}>
       {children}
-    </div>
+    </Tag>
   )
 }
 

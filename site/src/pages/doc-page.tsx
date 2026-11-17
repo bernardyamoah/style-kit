@@ -47,8 +47,8 @@ export function PrevNext({ href }: { href: string }) {
   const { prev, next } = neighbours(href)
   return (
     <nav className="prevnext" aria-label="Previous and next">
-      {prev ? <a href={prev.href} onClick={linkClick} className="soft">← {prev.title}</a> : <span />}
-      {next && <a href={next.href} onClick={linkClick} className="strong">{next.title} →</a>}
+      {prev ? <a href={prev.href} onClick={linkClick} className="soft">Back: {prev.title}</a> : <span />}
+      {next && <a href={next.href} onClick={linkClick} className="strong">Next: {next.title}</a>}
     </nav>
   )
 }
