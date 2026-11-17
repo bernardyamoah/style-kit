@@ -2,9 +2,13 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "style-kit",
   "compatibility_date": "2026-11-01",
+  "main": "./worker/index.ts",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // the SPA fallback answers 200 for every miss; the worker makes /r/ 404 instead
+    "run_worker_first": ["/r/*"]
   },
   // bernardyamoah.com is a zone in Bernard's Cloudflare account; deploy creates the DNS record
   "routes": [{ "pattern": "styles.bernardyamoah.com", "custom_domain": true }]
