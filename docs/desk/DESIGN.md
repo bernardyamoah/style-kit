@@ -75,6 +75,7 @@ Dark mode (`data-mode="dark"`, or `"auto"` to follow the system). From subtrack'
 | `--pencil-eraser` | `#26262B` |
 | `--control-line` | `#8E8E96` |
 | `--switch-off` | `#1C1C1F` |
+| `--focus-color` | `#5BC0EB` |
 | `--skullet-base` | `#F5F5F21F` |
 | `--skullet-highlight` | `#F5F5F20F` |
 
@@ -104,6 +105,7 @@ Extras for this style:
 | `--pencil-eraser` | `#FBE7C6` |
 | `--control-line` | `#1E1712` |
 | `--switch-off` | `#FFFFFF` |
+| `--focus-color` | `#1A7FB5` |
 
 ## Type
 
@@ -141,7 +143,7 @@ Plain HTML can load the fonts from Google instead:
 - Shadow at rest: `0 4px 0 var(--shadow-ink)`. Lifted: `0 12px 0 var(--shadow-ink)`. Sheets and dialogs: `0 18px 40px #1E171230, 0 2px 6px #1E171214`.
 - Card: edge border, md radius, rest shadow. Button: onAccent border, pill radius, rest shadow.
 - Press: `transform: translateY(4px)` onto `0 0 0 var(--shadow-ink)`, 120 ms down, 160 ms back.
-- Focus: `outline: 3px solid #5BC0EB`, offset 3px.
+- Focus: `outline: 3px solid var(--focus-color)`, offset 3px.
 
 ## Motion
 

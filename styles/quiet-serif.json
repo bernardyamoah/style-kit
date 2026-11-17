@@ -52,7 +52,8 @@
       "solid": "#EDEDED",
       "solid-ink": "#121212",
       "control-line": "#A3A3A3",
-      "switch-off": "#6B6B6B"
+      "switch-off": "#6B6B6B",
+      "focus-color": "#5555FF"
     },
     "shadows": {
       "sheet": "0 18px 40px #00000099, 0 2px 6px #00000066"
@@ -68,7 +69,8 @@
     "solid": "#1F1F1F",
     "solid-ink": "#F7F7F7",
     "control-line": "#6C6C6C",
-    "switch-off": "#D4D4D4"
+    "switch-off": "#D4D4D4",
+    "focus-color": "#2A2AF5"
   },
   "fonts": {
     "display": {
@@ -395,7 +397,7 @@
     }
   },
   "focus": {
-    "ring": "2px solid var(--accent)",
+    "ring": "2px solid var(--focus-color)",
     "offset": "3px"
   },
   "skeleton": {

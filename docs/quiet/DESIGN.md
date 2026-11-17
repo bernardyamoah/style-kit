@@ -74,6 +74,7 @@ Dark mode (`data-mode="dark"`, or `"auto"` to follow the system). New for the st
 | `--pencil-eraser` | `#242424` |
 | `--control-line` | `#A3A3A3` |
 | `--switch-off` | `#3F3F3F` |
+| `--focus-color` | `#5555FF` |
 | `--shadow-rest` | `0 1px 2px #00000080, 0 10px 24px -6px #00000066` |
 | `--shadow-lift` | `0 2px 4px #00000080, 0 18px 36px -8px #00000099` |
 | `--shadow-pressed` | `0 1px 2px #00000080, 0 10px 24px -6px #00000066` |
@@ -96,6 +97,7 @@ Extras for this style:
 | `--pencil-eraser` | `#EFEFEF` |
 | `--control-line` | `#6C6C6C` |
 | `--switch-off` | `#D4D4D4` |
+| `--focus-color` | `#2A2AF5` |
 
 ## Type
 
@@ -133,7 +135,7 @@ Plain HTML can load the fonts from Google instead:
 - Shadow at rest: `0 1px 2px #0000000D, 0 10px 24px -6px #0000000A`. Lifted: `0 2px 4px #00000010, 0 18px 36px -8px #00000014`. Sheets and dialogs: `0 18px 40px #0000001A, 0 2px 6px #0000000D`.
 - Card: hairline border, lg radius, rest shadow. Button: none border, pill radius, none shadow.
 - Press: `transform: scale(0.97)` onto `0 1px 2px #0000000D, 0 10px 24px -6px #0000000A`, 120 ms down, 160 ms back.
-- Focus: `outline: 2px solid var(--accent)`, offset 3px.
+- Focus: `outline: 2px solid var(--focus-color)`, offset 3px.
 
 ## Motion
 

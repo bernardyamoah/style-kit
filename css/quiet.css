@@ -29,6 +29,7 @@
   --pencil-eraser: #EFEFEF;
   --control-line: #6C6C6C;
   --switch-off: #D4D4D4;
+  --focus-color: #2A2AF5;
   --f-display: 'Geist Variable', 'Geist', system-ui, sans-serif;
   --f-body: 'Geist Variable', 'Geist', system-ui, sans-serif;
   --f-hand: 'Caveat', cursive;
@@ -217,7 +218,7 @@
   --chart-3: #8F8F8F;
   --chart-4: #BDBDBD;
   --chart-5: #2A2AF580;
-  --focus-ring: 2px solid var(--accent);
+  --focus-ring: 2px solid var(--focus-color);
   --focus-offset: 3px;
   --skullet-base: #1F1F1F0F;
   --skullet-highlight: #1F1F1F06;
@@ -268,6 +269,7 @@
   --pencil-eraser: #242424;
   --control-line: #A3A3A3;
   --switch-off: #3F3F3F;
+  --focus-color: #5555FF;
   --shadow-rest: 0 1px 2px #00000080, 0 10px 24px -6px #00000066;
   --shadow-lift: 0 2px 4px #00000080, 0 18px 36px -8px #00000099;
   --shadow-pressed: 0 1px 2px #00000080, 0 10px 24px -6px #00000066;
@@ -342,7 +344,7 @@
   --accordion-rule: var(--hairline);
   --chart-1: var(--accent);
   --chart-2: var(--ink);
-  --focus-ring: 2px solid var(--accent);
+  --focus-ring: 2px solid var(--focus-color);
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -372,6 +374,7 @@
     --pencil-eraser: #242424;
     --control-line: #A3A3A3;
     --switch-off: #3F3F3F;
+    --focus-color: #5555FF;
     --shadow-rest: 0 1px 2px #00000080, 0 10px 24px -6px #00000066;
     --shadow-lift: 0 2px 4px #00000080, 0 18px 36px -8px #00000099;
     --shadow-pressed: 0 1px 2px #00000080, 0 10px 24px -6px #00000066;
@@ -446,7 +449,7 @@
     --accordion-rule: var(--hairline);
     --chart-1: var(--accent);
     --chart-2: var(--ink);
-    --focus-ring: 2px solid var(--accent);
+    --focus-ring: 2px solid var(--focus-color);
     color-scheme: dark;
   }
 }

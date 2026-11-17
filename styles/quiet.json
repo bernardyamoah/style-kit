@@ -53,7 +53,8 @@
       "pencil-wood": "#CDBFA6",
       "pencil-eraser": "#242424",
       "control-line": "#A3A3A3",
-      "switch-off": "#3F3F3F"
+      "switch-off": "#3F3F3F",
+      "focus-color": "#5555FF"
     },
     "shadows": {
       "rest": "0 1px 2px #00000080, 0 10px 24px -6px #00000066",
@@ -73,7 +74,8 @@
     "pencil-wood": "#EDE4D6",
     "pencil-eraser": "#EFEFEF",
     "control-line": "#6C6C6C",
-    "switch-off": "#D4D4D4"
+    "switch-off": "#D4D4D4",
+    "focus-color": "#2A2AF5"
   },
   "fonts": {
     "display": {
@@ -364,7 +366,7 @@
     "chart-5": "#2A2AF580"
   },
   "focus": {
-    "ring": "2px solid var(--accent)",
+    "ring": "2px solid var(--focus-color)",
     "offset": "3px"
   },
   "skeleton": {

@@ -40,6 +40,7 @@
   --pencil-eraser: #FBE7C6;
   --control-line: #1E1712;
   --switch-off: #FFFFFF;
+  --focus-color: #1A7FB5;
   --f-display: 'Nunito', system-ui, sans-serif;
   --f-body: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
   --f-hand: 'Caveat', cursive;
@@ -229,7 +230,7 @@
   --chart-3: var(--sky);
   --chart-4: var(--grape);
   --chart-5: var(--bubble);
-  --focus-ring: 3px solid #5BC0EB;
+  --focus-ring: 3px solid var(--focus-color);
   --focus-offset: 3px;
   --skullet-base: #1E171214;
   --skullet-highlight: #1E171208;
@@ -282,6 +283,7 @@
   --pencil-eraser: #26262B;
   --control-line: #8E8E96;
   --switch-off: #1C1C1F;
+  --focus-color: #5BC0EB;
   --skullet-base: #F5F5F21F;
   --skullet-highlight: #F5F5F20F;
   --edge: 2px solid var(--line);
@@ -350,6 +352,7 @@
   --accordion-item-border: var(--edge);
   --accordion-item-shadow: var(--shadow-rest);
   --accordion-rule: var(--edge);
+  --focus-ring: 3px solid var(--focus-color);
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -380,6 +383,7 @@
     --pencil-eraser: #26262B;
     --control-line: #8E8E96;
     --switch-off: #1C1C1F;
+    --focus-color: #5BC0EB;
     --skullet-base: #F5F5F21F;
     --skullet-highlight: #F5F5F20F;
     --edge: 2px solid var(--line);
@@ -448,6 +452,7 @@
     --accordion-item-border: var(--edge);
     --accordion-item-shadow: var(--shadow-rest);
     --accordion-rule: var(--edge);
+    --focus-ring: 3px solid var(--focus-color);
     color-scheme: dark;
   }
 }

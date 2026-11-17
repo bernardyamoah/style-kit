@@ -28,6 +28,7 @@
   --solid-ink: #F7F7F7;
   --control-line: #6C6C6C;
   --switch-off: #D4D4D4;
+  --focus-color: #2A2AF5;
   --f-display: 'Newsreader Variable', 'Newsreader', Georgia, serif;
   --f-body: 'Newsreader Variable', 'Newsreader', Georgia, serif;
   --f-hand: 'Caveat', cursive;
@@ -216,7 +217,7 @@
   --chart-3: #9A9A9A;
   --chart-4: #C4C4C4;
   --chart-5: var(--accent);
-  --focus-ring: 2px solid var(--accent);
+  --focus-ring: 2px solid var(--focus-color);
   --focus-offset: 3px;
   --skullet-base: #1F1F1F0F;
   --skullet-highlight: #1F1F1F06;
@@ -266,6 +267,7 @@
   --solid-ink: #121212;
   --control-line: #A3A3A3;
   --switch-off: #6B6B6B;
+  --focus-color: #5555FF;
   --shadow-sheet: 0 18px 40px #00000099, 0 2px 6px #00000066;
   --skullet-base: #EDEDED1F;
   --skullet-highlight: #EDEDED0F;
@@ -329,7 +331,7 @@
   --accordion-rule: var(--hairline);
   --chart-1: var(--ink);
   --chart-5: var(--accent);
-  --focus-ring: 2px solid var(--accent);
+  --focus-ring: 2px solid var(--focus-color);
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -358,6 +360,7 @@
     --solid-ink: #121212;
     --control-line: #A3A3A3;
     --switch-off: #6B6B6B;
+    --focus-color: #5555FF;
     --shadow-sheet: 0 18px 40px #00000099, 0 2px 6px #00000066;
     --skullet-base: #EDEDED1F;
     --skullet-highlight: #EDEDED0F;
@@ -421,7 +424,7 @@
     --accordion-rule: var(--hairline);
     --chart-1: var(--ink);
     --chart-5: var(--accent);
-    --focus-ring: 2px solid var(--accent);
+    --focus-ring: 2px solid var(--focus-color);
     color-scheme: dark;
   }
 }

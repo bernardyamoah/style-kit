@@ -80,6 +80,7 @@ Dark mode (`data-mode="dark"`, or `"auto"` to follow the system). New for the st
 | `--solid-ink` | `#121212` |
 | `--control-line` | `#A3A3A3` |
 | `--switch-off` | `#6B6B6B` |
+| `--focus-color` | `#5555FF` |
 | `--shadow-sheet` | `0 18px 40px #00000099, 0 2px 6px #00000066` |
 | `--skullet-base` | `#EDEDED1F` |
 | `--skullet-highlight` | `#EDEDED0F` |
@@ -98,6 +99,7 @@ Extras for this style:
 | `--solid-ink` | `#F7F7F7` |
 | `--control-line` | `#6C6C6C` |
 | `--switch-off` | `#D4D4D4` |
+| `--focus-color` | `#2A2AF5` |
 
 ## Type
 
@@ -135,7 +137,7 @@ Plain HTML can load the fonts from Google instead:
 - Shadow at rest: `none`. Lifted: `none`. Sheets and dialogs: `0 18px 40px #0000001A, 0 2px 6px #0000000D`.
 - Card: hairline border, md radius, rest shadow. Button: none border, pill radius, none shadow.
 - Press: `transform: scale(0.97)` onto `none`, 120 ms down, 160 ms back.
-- Focus: `outline: 2px solid var(--accent)`, offset 3px.
+- Focus: `outline: 2px solid var(--focus-color)`, offset 3px.
 
 ## Motion
 

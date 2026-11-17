@@ -1,6 +1,7 @@
 /* Hallmark · shape: Specimen · genre: modern-minimal · theme: brand · redesign: full
  * paper: var(--paper) · accent: var(--accent) · display: var(--f-display) · body: var(--f-body) · hero: Settled · nav: kept · footer: two statements · signature: a full-bleed band per style, each in its own paper
  * axes: per-style/per-style/per-style · posture: Settled · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · 26a settled in the system: every style now names --focus-color, light and dark, and all twelve ring-on-surface pairs clear 3:1 */
 /* Hallmark · pre-emit critique: P3 H3 E2 S3 R3 V2 · weakest: E, the three dark papers are within two values of each other, so in dark mode the bands separate by type and shape alone; said so in the handoff rather than faking a difference the system does not have */
 /* Hallmark · waive 54, 64, 67 · .t-eyebrow is a type role in all three styles (docs/desk/DESIGN.md:127, lib/base.css:22); the locked system defines the site's own labels and Bernard chose it over the gate */
 /* Hallmark · waive 44c · the three styles sit full width under the headline, not beside it: set beside a left-aligned text block, one of three equals would read as the chosen one */
@@ -88,7 +89,7 @@ html[data-style='quiet-serif'] { --c-ui: var(--f-ui); --c-ui-w: 500; --c-text: v
 .sidebar { position: sticky; top: 104px; display: grid; align-content: start; gap: 20px; max-height: calc(100dvh - 120px); overflow: auto; padding-bottom: 40px; font-family: var(--c-ui); }
 .sidebar__filter { width: 100%; padding: 8px 10px; border: 1px solid var(--ink-faint); border-radius: 8px; background: var(--wash); font: 400 13px/1.2 var(--c-ui); color: var(--ink); outline: none; }
 .sidebar__filter::placeholder { color: var(--ink-soft); }
-.sidebar__filter:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sidebar__filter:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
 .sidebar__group { display: grid; }
 .sidebar__head { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 4px 10px 6px; border: 0; background: none; color: var(--ink-soft); text-align: left; cursor: pointer; }
 @media (hover: hover) and (pointer: fine) { .sidebar__head:hover { color: var(--ink); } }
@@ -264,21 +265,9 @@ html[data-style='quiet-serif'] { --c-ui: var(--f-ui); --c-ui-w: 500; --c-text: v
 }
 .pill:active { transform: scale(0.97); transition-duration: 120ms; }
 .pill:focus-visible, .install:focus-visible, .band__cmd:focus-visible {
-  outline: 2px solid var(--accent-text); outline-offset: 2px;
+  outline: var(--focus-ring); outline-offset: var(--focus-offset);
 }
 
-/* The docs chrome draws its own focus ring. Desk's --focus-ring is #5BC0EB,
-   which is 1.89:1 on its cream paper and 2.06:1 on white, under the 3:1 that
-   WCAG 1.4.11 asks of a control's focus indicator. --ink is the body contrast
-   by construction, so it clears it in every style and both modes. Fixed here
-   rather than in styles/*.json, because that file is the published system and
-   changing it moves every project that installed desk. */
-.topbar :focus-visible,
-.sidebar :focus-visible,
-.rail :focus-visible,
-.main :focus-visible {
-  outline: 2px solid var(--ink); outline-offset: 2px;
-}
 @media (hover: hover) and (pointer: fine) {
   .pill:hover { border-color: var(--ink-faint); }
   .install:hover, .band__cmd:hover { background: color-mix(in oklab, var(--wash), var(--ink) 4%); }

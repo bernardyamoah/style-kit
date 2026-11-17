@@ -54,7 +54,8 @@
       "pencil-wood": "#CDBFA6",
       "pencil-eraser": "#26262B",
       "control-line": "#8E8E96",
-      "switch-off": "#1C1C1F"
+      "switch-off": "#1C1C1F",
+      "focus-color": "#5BC0EB"
     }
   },
   "extras": {
@@ -79,7 +80,8 @@
     "pencil-wood": "#EDE4D6",
     "pencil-eraser": "#FBE7C6",
     "control-line": "#1E1712",
-    "switch-off": "#FFFFFF"
+    "switch-off": "#FFFFFF",
+    "focus-color": "#1A7FB5"
   },
   "fonts": {
     "display": {
@@ -392,7 +394,7 @@
     "chart-5": "var(--bubble)"
   },
   "focus": {
-    "ring": "3px solid #5BC0EB",
+    "ring": "3px solid var(--focus-color)",
     "offset": "3px"
   },
   "skeleton": {
