@@ -28,7 +28,7 @@ export default defineConfig({
       { find: /^skullet\/react$/, replacement: here('./node_modules/skullet/dist/react/index.mjs') },
       { find: /^cn$/, replacement: here('./node_modules/cn') },
       // the docs previews and the components share one copy of these
-      ...['recharts', 'lucide-react'].map((p) => ({ find: new RegExp(`^${p}$`), replacement: here(`../node_modules/${p}`) })),
+      { find: /^lucide-react$/, replacement: here('../node_modules/lucide-react') },
       { find: /^class-variance-authority$/, replacement: here('./node_modules/class-variance-authority') },
     ],
   },

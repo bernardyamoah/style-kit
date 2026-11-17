@@ -17,7 +17,6 @@
       "@/hooks/*": ["../registry/hooks/*"],
       "@/*": ["./src/*"],
       "cn": ["./node_modules/cn"],
-      "recharts": ["../node_modules/recharts"],
       "lucide-react": ["../node_modules/lucide-react"],
       "class-variance-authority": ["./node_modules/class-variance-authority"],
       "react": ["./node_modules/@types/react"],

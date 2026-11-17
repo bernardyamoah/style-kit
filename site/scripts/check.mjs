@@ -22,9 +22,6 @@ const ROUTES = [
     .filter((n) => n !== 'input' && n !== 'label')
     .map((s) => `/components/${s}`),
   ...STYLES.map((s) => `/styles/${s}`),
-  // the blocks gallery, and each block on its own
-  '/blocks/sidebar',
-  ...JSON.parse(readFileSync(new URL('../../registry/registry.json', import.meta.url), 'utf8')).blocks.map((b) => `/view/${b.name}`),
 ]
 // Nothing is exempt: every contrast issue fails.
 const KNOWN = []

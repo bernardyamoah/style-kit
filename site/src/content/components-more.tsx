@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { AlignCenter, AlignLeft, AlignRight, Bold, Calendar as CalendarIcon, ChevronsUpDown, CreditCard, Inbox, Info, Italic, LogOut, Plus, Search, Settings, TriangleAlert, User } from 'lucide-react'
-import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
