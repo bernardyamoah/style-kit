@@ -9,12 +9,15 @@
 /* Hallmark · reworded "The styles" to the three style names as the band heads · 58 names the screen budget and each band is now its own section */
 /* Hallmark · answered F18 · the "slot" is a shadcn Button, which carries data-slot; the page has no picture slots */
 
-/* The docs chrome. The style tabs set data-style on <html>, so the whole site
-   wears the picked style; previews nest their own data-style on top. These map
-   each style's faces onto the site's own text. */
-html[data-style='quiet'] { --c-ui: var(--f-ui); --c-ui-w: 500; --c-text: var(--f-ui); --c-title: var(--f-ui); --c-title-w: 500; --c-title-track: -1px; }
-html[data-style='desk'] { --c-ui: var(--f-body); --c-ui-w: 700; --c-text: var(--f-body); --c-title: var(--f-display); --c-title-w: 900; --c-title-track: -0.8px; }
-html[data-style='quiet-serif'] { --c-ui: var(--f-ui); --c-ui-w: 500; --c-text: var(--f-body); --c-title: var(--f-display); --c-title-w: 400; --c-title-track: -0.8px; }
+/* The docs chrome, always quiet. The style tabs change the previews, not the
+   page: a desk preview on desk's cream inside a page of the same cream has
+   nothing to stand against. Each preview is a .scope with its own data-style.
+   These map a style's faces onto the site's own text. They match any element
+   with data-style, not just <html>, so the home hero can wear the picked
+   style's display face while the chrome around it stays put. */
+[data-style='quiet'] { --c-ui: var(--f-ui); --c-ui-w: 500; --c-text: var(--f-ui); --c-title: var(--f-ui); --c-title-w: 500; --c-title-track: -1px; }
+[data-style='desk'] { --c-ui: var(--f-body); --c-ui-w: 700; --c-text: var(--f-body); --c-title: var(--f-display); --c-title-w: 900; --c-title-track: -0.8px; }
+[data-style='quiet-serif'] { --c-ui: var(--f-ui); --c-ui-w: 500; --c-text: var(--f-body); --c-title: var(--f-display); --c-title-w: 400; --c-title-track: -0.8px; }
 
 /* resets in the base layer, so Tailwind utilities (the components) win over them */
 @layer base {
@@ -174,9 +177,12 @@ html[data-style='quiet-serif'] { --c-ui: var(--f-ui); --c-ui-w: 500; --c-text: v
 
 /* previews */
 .scope { color: var(--ink); background: var(--paper); }
-.preview { border: var(--hairline); border-radius: 14px; overflow: hidden; background: var(--surface); scroll-margin-top: 96px; }
+.preview { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); scroll-margin-top: 96px; }
 .preview__bar { display: flex; justify-content: space-between; align-items: center; padding: 0 16px; border-bottom: var(--hairline); }
 .preview__stage { min-height: 280px; display: grid; place-items: center; padding: 40px 24px; }
+/* the stage is a .scope, so it carries the picked style's paper; the border
+   above is the docs' own, which is what gives the component an edge to sit on */
+.preview__stage.scope { border-top: 1px solid var(--line); }
 .tabs { display: flex; gap: 20px; }
 .tab { border: 0; background: none; padding: 12px 0; font: var(--c-ui-w) 13px/1 var(--c-ui); color: var(--ink-soft); border-bottom: 2px solid transparent; cursor: pointer; }
 .tab[aria-selected='true'] { color: var(--ink); border-bottom-color: var(--ink); }

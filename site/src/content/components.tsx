@@ -119,7 +119,7 @@ function SkeletonDemo() {
           <Skeleton data={data} sample={{ title: 'A title here', body: 'A line of text about this long, give or take.' }} label="Loading the card">
             {(d) => (
               <CardHeader>
-                <CardEyebrow>My own thing · 2026</CardEyebrow>
+                <CardEyebrow>My own thing, 2026</CardEyebrow>
                 <CardTitle>{d.title}</CardTitle>
                 <CardDescription>{d.body}</CardDescription>
               </CardHeader>
@@ -148,17 +148,17 @@ function LineDemo() {
   const [p, setP] = useState(0.3)
   return (
     <div style={{ display: 'grid', gap: 16, width: 'min(420px, 100%)' }}>
-      <Line progress={p} label="you are here →">
+      <Line progress={p} label="you are here">
         <Line.Item n={1} passed={p > 0.2} current={p <= 0.2}>
-          <span className="sk-eyebrow">My own thing · 2026</span>
+          <span className="sk-eyebrow">My own thing, 2026</span>
           <div className="t-title">Whisper Studio</div>
         </Line.Item>
         <Line.Item n={2} passed={p > 0.6} current={p > 0.2 && p <= 0.6}>
-          <span className="sk-eyebrow">Work · 2024 – now</span>
+          <span className="sk-eyebrow">Work, 2024 to now</span>
           <div className="t-title">BuddyVotes</div>
         </Line.Item>
         <Line.Item n={3} current={p > 0.6}>
-          <span className="sk-eyebrow">Work · 2023</span>
+          <span className="sk-eyebrow">Work, 2023</span>
           <div className="t-title">FarmSense</div>
         </Line.Item>
       </Line>
@@ -215,12 +215,12 @@ const OWN: ComponentDoc[] = [
       <div style={{ width: 320 }}>
         <Card render={<a href="#" />}>
           <CardHeader>
-            <CardEyebrow>My own thing · 2026</CardEyebrow>
+            <CardEyebrow>My own thing, 2026</CardEyebrow>
             <CardTitle>Whisper Studio</CardTitle>
             <CardDescription>Your Mac types out interviews and voice notes. Nothing leaves it.</CardDescription>
           </CardHeader>
           <CardContent>
-            <span className="sk-link">Open it ↗</span>
+            <span className="sk-link">Open it</span>
           </CardContent>
         </Card>
       </div>
@@ -362,7 +362,7 @@ toast.promise(save(), { loading: { title: 'Saving' }, success: { title: 'Saved' 
     lede: 'Shows where you are on a long page.',
     preview: () => <LineDemo />,
     files: [['line.tsx', lineSrc], ['line.css', lineCss]],
-    usage: `<Line progress={0.4} label="you are here →">
+    usage: `<Line progress={0.4} label="you are here">
   <Line.Item n={1} passed>Whisper Studio</Line.Item>
   <Line.Item n={2} current>BuddyVotes</Line.Item>
 </Line>`,
@@ -395,7 +395,7 @@ toast.promise(save(), { loading: { title: 'Saving' }, success: { title: 'Saved' 
     preview: () => (
       <div className="demo-row" style={{ gap: 64, paddingBottom: 24 }}>
         <span className="t-display">
-          <Scribble note="hey, it’s me →">Bernard.</Scribble>
+          <Scribble note="hey, it’s me">Bernard.</Scribble>
         </span>
         <span className="t-h2">
           <Scribble kind="underline">things I’ve built</Scribble>
@@ -403,7 +403,7 @@ toast.promise(save(), { loading: { title: 'Saving' }, success: { title: 'Saved' 
       </div>
     ),
     files: [['scribble.tsx', scribbleSrc], ['scribble.css', scribbleCss]],
-    usage: `<Scribble note="hey, it’s me →">Bernard.</Scribble>
+    usage: `<Scribble note="hey, it’s me">Bernard.</Scribble>
 <Scribble kind="underline">things I’ve built</Scribble>`,
     variants: [['circle', 'one word'], ['underline', 'a short phrase'], ['note', 'a few words']],
     do: 'Point at something real.',

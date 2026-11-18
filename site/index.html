@@ -14,7 +14,8 @@
         const q = new URLSearchParams(location.search), h = document.documentElement
         const pick = (v, ok, d) => (ok.includes(v) ? v : d)
         h.dataset.mode = pick(q.get('mode') || localStorage.getItem('sk:mode'), ['light', 'dark', 'auto'], 'auto')
-        h.dataset.style = pick(q.get('style') || localStorage.getItem('sk:style'), ['desk', 'quiet', 'quiet-serif'], 'quiet-serif')
+        // the chrome is always quiet; the picked style goes on the previews
+        h.dataset.style = 'quiet'
       } catch {}
     </script>
   </head>

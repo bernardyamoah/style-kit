@@ -87,12 +87,13 @@ function Band({ style }: { style: StyleName }) {
 
 export function Home() {
   const copy = useCopy()
-  const { mode } = usePrefs()
+  const { mode, style } = usePrefs()
   const cmd = 'npx shadcn@latest add @style-kit/quiet'
 
   return (
     <div className="home">
-      <section className="home__hero container">
+      {/* the hero wears the picked style's faces; the chrome around it does not */}
+      <section className="home__hero container" data-style={style}>
         <h1 className="home__title">Three styles. One kit.</h1>
         <p className="home__lede">
           For shadcn/ui, in light and dark. Install one and every component follows.

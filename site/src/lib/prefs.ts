@@ -33,13 +33,14 @@ const fromUrl = <T extends string>(key: string, allowed: readonly string[]) => (
 let style: StyleName = fromUrl<StyleName>('style', STYLES) ?? read('sk:style', 'quiet-serif', STYLES)
 let mode: Mode = fromUrl<Mode>('mode', ['light', 'dark', 'auto']) ?? read('sk:mode', 'auto', ['light', 'dark', 'auto'])
 document.documentElement.dataset.mode = mode
-document.documentElement.dataset.style = style
 
-// the picked style dresses the whole site, not just the previews
+// The picked style dresses the previews, not the chrome. When the chrome wore
+// it too, a desk preview sat on desk's cream inside a page of the same cream
+// and the component had nothing to stand against. The docs keep one look and
+// every preview is a Scope.
 export function setStyle(s: StyleName) {
   style = s
   write('sk:style', s)
-  document.documentElement.dataset.style = s
   listeners.forEach((l) => l())
 }
 
