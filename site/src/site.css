@@ -107,6 +107,7 @@ html[data-style='quiet-serif'] { --c-ui: var(--f-ui); --c-ui-w: 500; --c-text: v
 .sidebar__tag { font: 400 11px/1 var(--f-mono); letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-soft); }
 
 .main { display: grid; gap: 40px; min-width: 0; padding-bottom: 60px; font-family: var(--c-ui); }
+.main > * { min-width: 0; }
 .rail { position: sticky; top: 104px; align-self: start; display: grid; gap: 10px; font-family: var(--c-ui); }
 .rail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .rail a { font-size: 13px; color: var(--ink-soft); }
@@ -237,6 +238,12 @@ html[data-style='quiet-serif'] { --c-ui: var(--f-ui); --c-ui-w: 500; --c-text: v
    on it swaps the paper, the faces and every component inside it. The bands
    run edge to edge on purpose: a style you only ever see inside a card reads
    as a card, not as a style. */
+
+/* globals.css is ~780 lines: show it in full, but let it scroll in place
+   rather than push the rest of the page out of reach */
+.globals { min-width: 0; }
+.globals .code { max-width: 100%; }
+.globals .code__body { max-height: 60vh; }
 
 .home { display: grid; font-family: var(--c-ui); }
 

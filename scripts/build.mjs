@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { shadcnRegistry } from '../lib/shadcn.mjs'
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { globalsCss } from '../lib/globals.mjs'
 import {
   KIT,
   baseCss,
@@ -51,6 +52,8 @@ for (const s of styles) {
     write(`docs/${s.name}/DESIGN.md`, designMd(s)),
     write(`pencil/${s.name}.js`, pencilSnippet(s)),
     write(`motion/${s.name}.ts`, motionTs(s)),
+    // what `shadcn add` puts in a project's own stylesheet, readable on its own
+    write(`css/globals/${s.name}.css`, globalsCss(s.name)),
   )
 }
 

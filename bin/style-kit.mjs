@@ -22,6 +22,7 @@ const HELP = `style-kit: start from one of Bernard's styles
   style-kit list              the styles and components
   style-kit pencil <style>    the Pencil SetVariables call
   style-kit design <style>    the style's DESIGN.md
+  style-kit globals <style>   the style's globals.css, as shadcn would write it
 
 Options
   --style ${styleNames().join('|')}   --mode light|dark|auto
@@ -611,6 +612,11 @@ try {
     case 'design':
       process.stdout.write(designMd(loadStyle(args[0])))
       break
+    case 'globals': {
+      const { globalsCss } = await import('../lib/globals.mjs')
+      process.stdout.write(globalsCss(loadStyle(args[0]).name))
+      break
+    }
     default:
       console.log(HELP)
       if (cmd && cmd !== 'help' && cmd !== '--help') process.exitCode = 1

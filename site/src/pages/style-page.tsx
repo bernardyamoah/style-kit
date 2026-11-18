@@ -4,7 +4,7 @@ import { Card, CardDescription, CardEyebrow, CardHeader, CardTitle } from '@/com
 import { Line } from '@/components/ui/line'
 import { Scribble } from '@/components/ui/scribble'
 import { Sticker } from '@/components/ui/sticker'
-import { DESIGN_MD, TOKENS, itemUrl, pencilPrompt, shadcn } from '@/lib/kit'
+import { DESIGN_MD, GLOBALS_CSS, TOKENS, itemUrl, pencilPrompt, shadcn } from '@/lib/kit'
 import { useEffect } from 'react'
 import { STYLE_LABEL, setStyle, usePrefs } from '@/lib/prefs'
 import type { StyleName } from '@/lib/prefs'
@@ -115,9 +115,18 @@ export function StylePage({ s }: { s: StyleName }) {
           </div>
         </Section>
         <Section id="motion" title="Motion" lede={COPY[s].motion} />
+        <Section
+          id="globals-css"
+          title="globals.css"
+          lede={`Every variable, the theme and the base rules, exactly as the shadcn CLI writes them into your own stylesheet. ${GLOBALS_CSS[s].trimEnd().split('\n').length} lines.`}
+        >
+          <div className="globals">
+            <Code tabs={[['globals.css', GLOBALS_CSS[s]]]} copyLabel="globals.css copied" />
+          </div>
+        </Section>
         <PrevNext href={`/styles/${s}`} />
       </article>
-      <Rail items={['Installation', 'Rules', 'Colour', 'Motion']} />
+      <Rail items={['Installation', 'Rules', 'Colour', 'Motion', 'globals.css']} />
     </>
   )
 }

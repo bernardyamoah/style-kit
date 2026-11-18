@@ -4,6 +4,9 @@ import quietSerif from '../../../styles/quiet-serif.json'
 import deskMd from '../../../docs/desk/DESIGN.md?raw'
 import quietMd from '../../../docs/quiet/DESIGN.md?raw'
 import quietSerifMd from '../../../docs/quiet-serif/DESIGN.md?raw'
+import deskGlobals from '../../../css/globals/desk.css?raw'
+import quietGlobals from '../../../css/globals/quiet.css?raw'
+import quietSerifGlobals from '../../../css/globals/quiet-serif.css?raw'
 import registryJson from '../../../registry/registry.json'
 import deskPencil from '../../../pencil/desk.js?raw'
 import quietPencil from '../../../pencil/quiet.js?raw'
@@ -16,6 +19,13 @@ import type { StyleName } from './prefs'
 export type Tokens = typeof quiet & { extras: Record<string, string> }
 export const TOKENS: Record<StyleName, Tokens> = { desk: desk as unknown as Tokens, quiet: quiet as unknown as Tokens, 'quiet-serif': quietSerif as unknown as Tokens }
 export const DESIGN_MD: Record<StyleName, string> = { desk: deskMd, quiet: quietMd, 'quiet-serif': quietSerifMd }
+
+/** The stylesheet `shadcn add @style-kit/<style>` writes into a project. */
+export const GLOBALS_CSS: Record<StyleName, string> = {
+  desk: deskGlobals,
+  quiet: quietGlobals,
+  'quiet-serif': quietSerifGlobals,
+}
 export const REGISTRY = registryJson.components
 
 /** The Pencil SetVariables call for a style, with how to use it. */

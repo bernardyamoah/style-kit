@@ -64,6 +64,7 @@ For the rest: a Vite + Preact starter for Cloudflare, the Pencil variables and D
 style-kit new my-app --style quiet-serif   # Vite + Preact starter (asks for what you leave out; --next for Next.js)
 style-kit pencil quiet                     # SetVariables(...) for Pencil
 style-kit design desk                      # the DESIGN.md
+style-kit globals desk                     # the globals.css, as shadcn would write it
 style-kit list                             # styles and components
 ```
 
@@ -99,7 +100,7 @@ Not deployed. `wrangler.jsonc` has the route for styles.bernardyamoah.com commen
 - `registry/ui/`: the components, as React-API TSX in Tailwind classes (plus a small CSS file where motion or state needs one). The classes read only the kit's variables, so one component looks right in every style, and nesting one style inside another works (the docs site does it everywhere). `registry/registry.json` lists them.
 - `lib/base.css`: the page, type roles and focus ring every project gets.
 - `css/tailwind.css`: the Tailwind theme (tokens as utilities). `css/components.css`: the components' classes, compiled. `css/styles.css`: every style, base and every component, compiled, for apps without Tailwind; `css/kit.css` is the same minus the compiled classes. `css/<name>.css` is one style with everything; `css/tokens/<name>.css` is tokens and base only. `css/fonts/` has Fontsource and Google Fonts imports.
-- `docs/<name>/DESIGN.md`, `pencil/<name>.js`, `motion/<name>.ts`: generated per style.
+- `docs/<name>/DESIGN.md`, `pencil/<name>.js`, `motion/<name>.ts`, `css/globals/<name>.css`: generated per style. The last is the stylesheet `shadcn add` writes into a project, readable without installing anything; each style page shows it under globals.css.
 - `starter/`: the app `new` copies (`template/`) and its three pages (`pages/blank|app|portfolio.tsx`).
 - `skill/style/SKILL.md`: the `/style` skill.
 - `design/style-kit.pen`: the approved design, with a Pencil kit per style. Exports in `design/preview/`, the built site in `design/preview/built/`.
