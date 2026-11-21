@@ -1,0 +1,131 @@
+/* The style book. Every page root and every styled piece carries data-style
+   and data-mode, so the kit's own tokens (css/kit.css) do the theming: no
+   colours here except the six desk stickers' fixed ink on their labels. */
+
+.bk {
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
+  -webkit-font-smoothing: antialiased;
+}
+/* resets at zero specificity, so every class below wins over them */
+:where(.bk) :where(h1, h2, h3) { margin: 0; max-width: none; font-synthesis: none; text-wrap: balance; }
+:where(.bk) :where(p) { margin: 0; max-width: none; }
+:where(.bk) :where(ol, ul) { list-style: none; margin: 0; padding: 0; }
+:where(.bk) :where(figure) { margin: 0; }
+:where(.bk) :where(a) { color: inherit; text-decoration: none; }
+.bk :focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.bk-shot { display: block; width: 100%; height: auto; }
+.bk-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* dark-only and light-only pictures follow the mode, including "auto" */
+.only-dark { display: none !important; }
+[data-mode='dark'] .only-light { display: none !important; }
+[data-mode='dark'] .only-dark { display: block !important; }
+@media (prefers-color-scheme: dark) {
+  [data-mode='auto'] .only-light { display: none !important; }
+  [data-mode='auto'] .only-dark { display: block !important; }
+}
+
+.bk-eyebrow { font: 400 11px/1.3 var(--f-mono); letter-spacing: 1.2px; text-transform: uppercase; color: var(--ink-soft); }
+
+/* the mode button, round and quiet in every style */
+.bk-mode {
+  display: inline-grid; place-items: center; width: 36px; height: 36px; flex: none;
+  border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink-soft); cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+.bk-mode:active { transform: scale(0.96); }
+
+/* ---------- home: the book's own voice is quiet serif ---------- */
+
+.bk-bar { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 120px; border-bottom: 1px solid var(--line); }
+.bk-wordmark { font: 400 20px/1 var(--f-display); }
+.bk-nav { display: flex; align-items: center; gap: 28px; font: 400 17px/1 var(--f-display); color: var(--ink-soft); }
+@media (hover: hover) and (pointer: fine) { .bk-nav a:hover { color: var(--ink); } }
+
+.bkh-intro { display: grid; gap: 22px; padding: 104px 120px 72px; }
+.bkh-intro h1 { font: 400 60px/1.04 var(--f-display); letter-spacing: -1.4px; max-width: 920px; }
+.bkh-lede { font: 400 20px/1.55 var(--f-display); color: var(--ink-soft); max-width: 640px; }
+
+.bkh-entries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; padding: 8px 120px 0; align-items: stretch; }
+.bkh-entries > li { display: flex; flex-direction: column; gap: 16px; min-height: 600px; }
+.bkh-entries h2 { line-height: 1; }
+.bkh-moment { position: relative; flex: 1; }
+
+.bkh-desk {
+  padding: 30px; background: var(--paper); color: var(--ink); font-family: var(--f-body);
+  border: 2px solid var(--line); border-radius: 26px; box-shadow: 0 6px 0 var(--shadow-ink);
+}
+.bkh-desk .bk-eyebrow { font: 800 12px/1.3 var(--f-body); letter-spacing: 1px; }
+.bkh-desk h2 { font: 900 68px/1 var(--f-display); letter-spacing: -1.8px; }
+.bkh-desk .bkh-line { font: 500 17px/1.45 var(--f-body); }
+.bkh-desk .bkh-moment { min-height: 270px; }
+.bkh-hand { position: absolute; left: 4px; top: 0; font: 700 22px/1 var(--f-hand); color: var(--ink-soft); rotate: 4deg; }
+.bkh-phone { position: absolute; left: 34px; top: 30px; width: 236px; border: 2px solid var(--line); border-radius: 20px; box-shadow: 0 4px 0 var(--shadow-ink); rotate: 3deg; }
+.bkh-sticker {
+  position: absolute; left: 150px; top: 222px; padding: 8px 14px; border: 2px solid var(--line); border-radius: 999px;
+  background: var(--tomato); color: #1E1712; font: 900 14px/1 var(--f-display); box-shadow: 0 3px 0 var(--shadow-ink); rotate: -5deg;
+}
+
+.bkh-pill {
+  align-self: flex-start; display: inline-flex; padding: 13px 22px; border-radius: 999px;
+  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+.bkh-desk .bkh-pill { background: var(--sun); color: #1E1712; border: 2px solid #1E1712; box-shadow: 0 4px 0 #1E1712; font: 900 16px/1 var(--f-display); }
+.bkh-desk .bkh-pill:active { transform: translateY(4px); box-shadow: 0 0 0 #1E1712; }
+
+.bkh-quiet {
+  padding: 30px; background: var(--surface); color: var(--ink); font-family: var(--f-body);
+  border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 1px 2px #0000000d, 0 10px 24px -6px #0000000a;
+}
+.bkh-quiet .bk-eyebrow { font: 500 12px/1.3 var(--f-ui); letter-spacing: 1px; }
+.bkh-quiet h2 { font: 500 68px/1 var(--f-display); letter-spacing: -2px; }
+.bkh-quiet .bkh-line { font: 400 17px/1.45 var(--f-body); color: var(--ink-soft); }
+.bkh-frame { border: 1px solid var(--line); border-radius: 10px; }
+.bkh-pen { display: block; margin-top: 14px; text-align: right; font: 500 22px/1 var(--f-hand); color: var(--accent-text); rotate: 2deg; }
+.bkh-quiet .bkh-pill { background: var(--accent); color: var(--accent-ink); font: 500 15px/1 var(--f-ui); padding: 12px 20px; }
+.bkh-quiet .bkh-pill:active { transform: scale(0.97); }
+
+.bkh-serif { flex-direction: row !important; gap: 22px !important; padding: 30px 0; border-block: 1px solid var(--line); }
+.bkh-rail { position: relative; flex: none; width: 26px; display: flex; flex-direction: column; align-items: center; }
+.bkh-rail::after { content: ''; flex: 1; width: 2px; background: var(--mark); }
+.bkh-serif-body { display: flex; flex-direction: column; gap: 16px; flex: 1; min-width: 0; }
+.bkh-serif h2 { font: 400 58px/1.02 var(--f-display); letter-spacing: -1.3px; }
+.bkh-serif .bkh-line { font: 400 19px/1.5 var(--f-display); color: var(--ink-soft); }
+.bkh-serif .bkh-moment { flex: none; }
+.bkh-link { margin-top: auto; font: 400 19px/1.3 var(--f-display); color: var(--accent-text); }
+@media (hover: hover) and (pointer: fine) { .bkh-link:hover { text-decoration: underline; text-underline-offset: 3px; } }
+
+/* a numbered stop on the blue line */
+.bk-stop {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 999px;
+  border: 1.5px solid var(--mark); background: var(--paper); color: var(--mark); font: 400 11px/1 var(--f-mono);
+}
+.bk-stop[data-passed] { background: var(--mark); color: var(--mark-ink); }
+
+.bk-colophon { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 88px 120px 72px; font: 400 11px/1.3 var(--f-mono); letter-spacing: 1.2px; text-transform: uppercase; color: var(--ink-soft); }
+
+@media (max-width: 1100px) {
+  .bk-bar { padding: 18px 40px; }
+  .bkh-intro { padding: 72px 40px 56px; }
+  .bkh-entries { grid-template-columns: 1fr; padding: 0 40px; max-width: 640px; }
+  .bkh-entries > li { min-height: 0; }
+  .bk-colophon { padding: 64px 40px 56px; }
+}
+@media (max-width: 600px) {
+  .bk-bar { padding: 16px 20px; }
+  .bk-nav a { display: none; }
+  .bkh-intro { padding: 48px 20px 36px; gap: 16px; }
+  .bkh-intro h1 { font-size: 38px; letter-spacing: -0.9px; }
+  .bkh-lede { font-size: 17px; }
+  .bkh-entries { padding: 0 20px; gap: 28px; }
+  .bkh-desk, .bkh-quiet { padding: 22px; }
+  .bkh-desk h2, .bkh-quiet h2 { font-size: 52px; }
+  .bkh-serif h2 { font-size: 44px; }
+  .bkh-desk .bkh-moment { min-height: 240px; }
+  .bkh-phone { left: 24px; width: 220px; }
+  .bkh-sticker { left: 120px; top: 196px; }
+  .bk-colophon { flex-direction: column; padding: 48px 20px; }
+}

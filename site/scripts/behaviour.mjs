@@ -295,7 +295,7 @@ const TESTS = {
 
 export async function behaviours({ open, pass, fail }) {
   for (const [slug, test] of Object.entries(TESTS)) {
-    const { page, errors } = await open(`/components/${slug}?style=quiet&mode=light`)
+    const { page, errors } = await open(`/lab/${slug}?style=quiet&mode=light`)
     await wait(300)
     let result
     try {

@@ -4,24 +4,27 @@ import { preview } from 'vite'
 import puppeteer from 'puppeteer-core'
 import { behaviours } from './behaviour.mjs'
 
-// Drives the built site in Chrome: every route in every style and mode, an axe
-// accessibility scan (WCAG 2 A and AA), no sideways scroll on phones, and the
-// interactions that matter (style tabs, dark nesting, sheet, toast, segmented,
-// search, phone menu). Run with: npm run check
+// Drives the built site in Chrome: the style book's pages in both modes and
+// every component preview in every style and mode, an axe accessibility scan
+// (WCAG 2 A and AA), no sideways scroll on phones, and the interactions that
+// matter (old addresses, the blue line, the copy moments, dark nesting, sheet,
+// toast, segmented). Run with: npm run check
 
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 const PORT = Number(process.env.PORT ?? 4329)
 const BASE = `http://localhost:${PORT}`
 const STYLES = ['desk', 'quiet', 'quiet-serif']
-const ROUTES = [
-  '/',
-  ...['introduction', 'installation', 'colour', 'type', 'space', 'motion'].map((s) => `/docs/${s}`),
-  // every component with a page (input and label are documented on field's)
-  ...JSON.parse(readFileSync(new URL('../../registry/registry.json', import.meta.url), 'utf8'))
-    .components.map((c) => c.name)
-    .filter((n) => n !== 'input' && n !== 'label')
-    .map((s) => `/components/${s}`),
-  ...STYLES.map((s) => `/styles/${s}`),
+// the style book's pages carry their own style, so only the mode varies
+const BOOK = ['/', '/desk', '/quiet', '/quiet-serif']
+// every component with a preview (input and label are shown on field's), on
+// the unlinked /lab pages, in every style
+const LAB = JSON.parse(readFileSync(new URL('../../registry/registry.json', import.meta.url), 'utf8'))
+  .components.map((c) => c.name)
+  .filter((n) => n !== 'input' && n !== 'label')
+  .map((s) => `/lab/${s}`)
+const RUNS = [
+  ...BOOK.flatMap((r) => ['light', 'dark'].map((mode) => ({ route: r, style: 'book', mode, url: `${r}?mode=${mode}` }))),
+  ...LAB.flatMap((r) => STYLES.flatMap((style) => ['light', 'dark'].map((mode) => ({ route: r, style, mode, url: `${r}?style=${style}&mode=${mode}` })))),
 ]
 // Nothing is exempt: every contrast issue fails.
 const KNOWN = []
@@ -53,10 +56,10 @@ try {
   // 1. every route, every style, light and dark: errors and accessibility
   console.log('routes × styles × modes (axe WCAG 2 A/AA)')
   const seen = new Map()
-  for (const style of STYLES) {
-    for (const mode of ['light', 'dark']) {
-      for (const route of ROUTES) {
-        const { page, errors } = await open(`${route}?style=${style}&mode=${mode}`)
+  {
+    {
+      for (const { route, style, mode, url } of RUNS) {
+        const { page, errors } = await open(url)
         await wait(150)
         if (errors.length) fail(`${route} ${style}/${mode}: ${errors[0]}`)
         await page.addScriptTag({ content: axeSource })
@@ -79,34 +82,65 @@ try {
   const fresh = [...seen.values()].filter((x) => !x.known)
   const known = [...seen.values()].filter((x) => x.known)
   if (fresh.length) for (const x of fresh.slice(0, 40)) fail(x.text)
-  else pass(`axe: no violations across ${ROUTES.length} routes × 3 styles × 2 modes`)
+  else pass(`axe: no violations across ${BOOK.length} book pages × 2 modes and ${LAB.length} components × 3 styles × 2 modes`)
   if (known.length) warn(`axe: ${known.length} nodes with quiet’s known 4.43:1 grey (from the design)`)
 
   // 2. phones: no sideways scroll
   console.log('phone width')
-  for (const style of STYLES) {
-    for (const route of ROUTES) {
-      const { page } = await open(`${route}?style=${style}&mode=light`, { width: 375, height: 812 })
-      const w = await page.evaluate(() => document.documentElement.scrollWidth)
-      if (w > 375) fail(`375px: ${route} (${style}) is ${w}px wide`)
+  for (const { route, style, mode, url } of RUNS) {
+    if (mode !== 'light' && style !== 'book') continue
+    const { page } = await open(url, { width: 375, height: 812 })
+    const w = await page.evaluate(() => document.documentElement.scrollWidth)
+    if (w > 375) fail(`375px: ${route} (${style}/${mode}) is ${w}px wide`)
+    await page.close()
+  }
+  pass('375px: checked every book page and every component for sideways scroll')
+
+  // 3. the book: old addresses land on the right page
+  {
+    const r = []
+    for (const [from, to] of [['/styles/desk', '/desk'], ['/styles/quiet-serif', '/quiet-serif'], ['/docs/colour', '/'], ['/components/button', '/'], ['/nope', '/']]) {
+      const { page } = await open(from)
+      await wait(150)
+      const at = await page.evaluate(() => location.pathname)
+      if (at !== to) r.push(`${from} → ${at}`)
       await page.close()
     }
+    r.length ? fail(`old addresses: ${r.join(', ')}`) : pass('old addresses: /styles/<name> goes to /<name>; docs and components go home')
   }
-  pass('375px: checked every route in every style for sideways scroll')
 
-  // 3. the style tabs dress the whole site
+  // 3a. the quiet serif page: the blue line follows the reader
   {
-    const { page } = await open('/docs/motion?style=quiet&mode=light')
-    const tabs = await page.$$('.topbar .switcher__opt')
-    await tabs[0].click()
-    const r = await page.evaluate(() => ({ s: document.documentElement.dataset.style, font: getComputedStyle(document.querySelector('.h1')).fontFamily, paper: getComputedStyle(document.body).backgroundColor }))
-    r.s === 'desk' && r.font.includes('Nunito') && r.paper === 'rgb(255, 244, 224)' ? pass('style tabs: Desk restyles the whole page (Nunito titles, cream paper)') : fail(`style tabs: ${JSON.stringify(r)}`)
+    const { page } = await open('/quiet-serif?mode=light')
+    const at = () => page.evaluate(() => ({ passed: document.querySelectorAll('.bks-stop[data-passed]').length, pencil: getComputedStyle(document.querySelector('.bks-pencil')).opacity }))
+    const top = await at()
+    await page.evaluate(() => scrollTo(0, document.querySelectorAll('.bks-sec')[4].getBoundingClientRect().top + scrollY - 200))
+    await wait(500)
+    const mid = await at()
+    top.passed === 1 && top.pencil === '0' && mid.passed === 5 && mid.pencil === '1' ? pass('blue line: stops fill as you scroll and the pencil follows') : fail(`blue line: ${JSON.stringify({ top, mid })}`)
     await page.close()
   }
 
-  // 3b. utilities beat the resets: a desk button really has its fill, edge and padding
+  // 3b. the copy moments: each page's copy works, shows at once and is read out
   {
-    const { page } = await open('/components/button?style=desk&mode=light')
+    await browser.defaultBrowserContext().overridePermissions(BASE, ['clipboard-read', 'clipboard-write', 'clipboard-sanitized-write'])
+    const r = []
+    for (const [route, sel, name] of [['/desk', '.bkd-take', 'desk'], ['/quiet', '.bkq-take', 'quiet'], ['/quiet-serif', '.bks-take-row', 'quiet-serif']]) {
+      const { page, errors } = await open(`${route}?mode=light`)
+      const buttons = await page.$$(sel)
+      await buttons[2].click()
+      await wait(100)
+      const got = await page.evaluate(async (sel) => ({ clip: await navigator.clipboard.readText(), taken: document.querySelectorAll(`${sel}[data-taken]`).length, live: [...document.querySelectorAll('.bk-live')].map((e) => e.textContent).join('') }), sel)
+      const ok = got.clip === `npx shadcn@latest add https://styles.bernardyamoah.com/r/${name}.json` && got.taken === 1 && /copied/i.test(got.live) && !errors.length
+      if (!ok) r.push(`${route}: ${JSON.stringify({ ...got, errors })}`)
+      await page.close()
+    }
+    r.length ? fail(`copy moments: ${r.join(' · ')}`) : pass('copy moments: desk, quiet and quiet serif copy the shadcn command, mark it at once and read it out')
+  }
+
+  // 3c. utilities beat the resets: a desk button really has its fill, edge and padding
+  {
+    const { page } = await open('/lab/button?style=desk&mode=light')
     const r = await page.evaluate(() => { const c = getComputedStyle(document.querySelector('.preview__stage [data-slot=button]')); return { bg: c.backgroundColor, border: c.borderTopWidth, pad: c.paddingLeft } })
     r.bg === 'rgb(255, 210, 63)' && r.border === '2px' && r.pad === '34px' ? pass('button: Tailwind utilities win over the resets (sun fill, 2px edge, 34px padding)') : fail(`button styles: ${JSON.stringify(r)}`)
     await page.close()
@@ -114,7 +148,7 @@ try {
 
   // 4. dark mode never leaks between nested styles
   {
-    const { page } = await open('/components/button?style=quiet&mode=dark')
+    const { page } = await open('/lab/button?style=quiet&mode=dark')
     const papers = await page.evaluate(() => [...document.querySelectorAll('.every .scope')].map((s) => [s.getAttribute('data-style'), getComputedStyle(s).getPropertyValue('--paper').trim()]))
     const desk = papers.find(([s]) => s === 'desk')
     desk?.[1] === '#121214' ? pass('dark nesting: a desk preview in a quiet page keeps desk’s dark') : fail(`dark nesting: ${JSON.stringify(papers)}`)
@@ -123,7 +157,7 @@ try {
 
   // 5. sheet: opens, holds focus, Escape closes it and focus returns
   {
-    const { page } = await open('/components/sheet?style=quiet&mode=light')
+    const { page } = await open('/lab/sheet?style=quiet&mode=light')
     const trigger = await page.$('.preview__stage button')
     await trigger.click()
     await wait(700)
@@ -143,7 +177,7 @@ try {
 
   // 6. toast: appears, pauses while hovered, then leaves on its own
   {
-    const { page } = await open('/components/toast?style=desk&mode=light')
+    const { page } = await open('/lab/toast?style=desk&mode=light')
     const save = (await page.$$('.preview__stage button'))[0]
     await save.click()
     await wait(600)
@@ -161,7 +195,7 @@ try {
 
   // 7. segmented: click and arrow keys move the choice; the clip lands on it
   {
-    const { page } = await open('/components/segmented?style=desk&mode=light')
+    const { page } = await open('/lab/segmented?style=desk&mode=light')
     await page.click('.preview__stage [data-value="light"]')
     await page.keyboard.press('ArrowRight')
     await wait(500)
@@ -178,72 +212,7 @@ try {
     await page.close()
   }
 
-  // 8. search: ⌘K opens it, typing filters, Enter goes there
-  {
-    const { page } = await open('/?style=quiet&mode=light')
-    await page.keyboard.down('Meta')
-    await page.keyboard.press('k')
-    await page.keyboard.up('Meta')
-    await page.keyboard.type('sheet')
-    await page.keyboard.press('Enter')
-    await wait(300)
-    const path = await page.evaluate(() => location.pathname)
-    path === '/components/sheet' ? pass('search: ⌘K, type, Enter opens the page') : fail(`search ended on ${path}`)
-    await page.close()
-  }
-
-  // 9. phone menu: the kit's own sheet, and it closes after you pick a page
-  {
-    const { page } = await open('/docs/colour?style=quiet-serif&mode=light', { width: 375, height: 812 })
-    await page.click('[aria-label="Menu"]')
-    await wait(700)
-    const bottom = await page.evaluate(() => Math.round(document.querySelector('.sk-sheet__panel').getBoundingClientRect().bottom))
-    await page.evaluate(() => [...document.querySelectorAll('.sk-sheet .sidebar__item')].find((a) => a.textContent.startsWith('Toast')).click())
-    await wait(400)
-    const r = await page.evaluate(() => ({ path: location.pathname, closed: !document.querySelector('.sk-sheet') }))
-    bottom === 812 && r.path === '/components/toast' && r.closed ? pass('phone menu: a bottom sheet; picking a page navigates and closes it') : fail(`phone menu: ${JSON.stringify({ bottom, ...r })}`)
-    await page.close()
-  }
-
-  // 10. the docs navigation hides and shows, and the choice survives a reload
-  {
-    const { page } = await open('/docs/colour?style=quiet&mode=light')
-    await page.click('.nav-toggle')
-    await wait(400)
-    const state = () => page.evaluate(() => ({ nav: document.querySelector('.layout').dataset.nav, inert: document.querySelector('#docs-nav').inert, width: Math.round(document.querySelector('#docs-nav').getBoundingClientRect().width), label: document.querySelector('.nav-toggle').getAttribute('aria-label') }))
-    const closed = await state()
-    await page.reload({ waitUntil: 'networkidle0' })
-    const kept = await state()
-    await page.click('.nav-toggle')
-    await wait(400)
-    const opened = await state()
-    await page.evaluate(() => localStorage.removeItem('sk:nav'))
-    const ok = closed.nav === 'closed' && closed.inert && closed.width === 0 && closed.label === 'Show navigation' && kept.nav === 'closed' && opened.nav === 'open' && !opened.inert && opened.width > 150
-    ok ? pass('navigation: hides to nothing, out of the tab order, remembered; shows again') : fail(`navigation: ${JSON.stringify({ closed, kept, opened })}`)
-    await page.close()
-  }
-
-  // 11. the navigation's groups fold, and the filter narrows it
-  {
-    const { page } = await open('/components/button?style=quiet&mode=light')
-    const heads = await page.$$('.layout__nav .sidebar__head')
-    await heads[0].click() // Get started
-    await wait(400)
-    const folded = await page.$eval('.layout__nav .sidebar__group', (g) => ({ open: g.hasAttribute('data-open'), h: Math.round(g.querySelector('.sidebar__fold').getBoundingClientRect().height) }))
-    // the group with the current page can't fold away
-    const comps = await page.$$eval('.layout__nav .sidebar__group', (gs) => gs.find((g) => g.textContent.includes('Accordion')).hasAttribute('data-open'))
-    await page.click('.layout__nav .sidebar__filter')
-    await page.keyboard.type('dock')
-    await wait(100)
-    const hits = await page.$$eval('.layout__nav .sidebar__item', (els) => els.map((e) => e.textContent))
-    await page.keyboard.press('Escape')
-    const all = await page.$$eval('.layout__nav .sidebar__item', (els) => els.length)
-    await page.evaluate(() => localStorage.clear())
-    !folded.open && folded.h === 0 && comps && hits.length === 1 && hits[0] === 'Dock' && all > 60 ? pass('navigation: groups fold, the current one stays open, the filter narrows it') : fail(`navigation groups: ${JSON.stringify({ folded, comps, hits, all })}`)
-    await page.close()
-  }
-
-  // 12. every interactive component, used with the mouse and keyboard
+  // 8. every interactive component, used with the mouse and keyboard
   await behaviours({ open, pass, fail })
 } finally {
   await browser.close()

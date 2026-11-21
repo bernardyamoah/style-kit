@@ -14,6 +14,12 @@ export function navigate(to: string) {
   if (!to.includes('#')) scrollTo(0, 0)
 }
 
+/** Swap the address without a history entry: for pages that moved. */
+export function replace(to: string) {
+  history.replaceState(null, '', to)
+  listeners.forEach((l) => l())
+}
+
 export function usePath() {
   const [path, setPath] = useState(location.pathname)
   useEffect(() => {
